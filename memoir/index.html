@@ -57,23 +57,10 @@ h1{margin:22px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;lette
 .when{margin:4px 0 0;color:var(--ember);font-size:12.5px;font-weight:700}
 .proj p{margin:8px 0 0;color:var(--ink2);font-size:15px}
 .closing-note{margin:8px 0 0;padding:16px 18px;border-radius:18px;border:1px solid rgba(242,182,97,.28);background:linear-gradient(160deg,rgba(242,182,97,.1),transparent 55%),var(--panel);color:var(--ink2)}
-.panel h2.sec{margin:8px 0 0;font-family:var(--serif);font-size:28px;letter-spacing:.1em}
-.intro{color:var(--ink2);font-size:15px}
-.chapters{display:flex;flex-direction:column;gap:12px;margin-top:18px}
-.piece{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
-.piece summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;font-family:var(--serif);font-weight:900;letter-spacing:.08em;font-size:20px}
-.piece summary::-webkit-details-marker{display:none}
-.piece summary:focus-visible{outline:2px solid var(--lamp2);outline-offset:-2px}
-.wait{flex:none;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--rose);border:1px solid rgba(240,180,176,.45);border-radius:999px;padding:2px 8px}
-.shape{margin:0;padding:0 18px 16px;display:grid;gap:10px}
-.shape div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.shape dt{color:var(--ink3);font-size:13px}
-.shape dd{margin:0;font-size:15px}
-.shape dd.gap{color:var(--rose)}
 .edu{max-width:40em}
-.edu-nav,.emo-nav{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
-.edu-nav button,.emo-nav button{font:inherit;font-size:14px;color:var(--ink2);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
-.edu-nav button:focus-visible,.emo-nav button:focus-visible{outline:2px solid var(--lamp2);outline-offset:3px}
+.edu-nav,.emo-nav,.hobby-nav{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.edu-nav button,.emo-nav button,.hobby-nav button{font:inherit;font-size:14px;color:var(--ink2);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.edu-nav button:focus-visible,.emo-nav button:focus-visible,.hobby-nav button:focus-visible{outline:2px solid var(--lamp2);outline-offset:3px}
 .role-block{margin:0 0 14px;color:var(--ink2);font-size:14.5px;max-width:46em}
 .role-block p{margin:0 0 8px}
 .stage-body > p{margin:8px 0 0}
@@ -113,7 +100,6 @@ html:not(.gate-open) .to-top{display:none !important}
   .stage{grid-template-columns:1fr;gap:4px;scroll-margin-top:calc(var(--tabs-h) + 12px)}
   .year{position:static;font-size:26px}
   .stage-body h2{font-size:22px}
-  .shape div{grid-template-columns:1fr;gap:2px}
   .edu > h2{font-size:26px}
   .edu-phase h2{font-size:32px;letter-spacing:.1em}
   .edu-piece{font-size:18px}
@@ -449,13 +435,13 @@ html:not(.gate-open) .to-top{display:none !important}
     <p>大一暑假，我在济南大观园齐鲁商会大厦打工，打电锤、走电线管，干了一个暑假。2008 年五一，我和 <a class="who" href="#person-lj">LJ</a> 又到峨庄土泉，住了几天。2008 年 8 月，大二暑假，我去县城的利民驾校学车，晒得很黑，理了个近乎光头。住处和练车的地方不在一起，理论也一起学，后来到潍坊考试，倒桩、进库、坡道起步。</p>
     <p>2009 年夏天，属于我们的大学时代结束了。</p>
     <div class="edu-phase" id="edu-later">
-      <p class="edu-years">2010 · 2024</p>
+      <p class="edu-years">2010</p>
       <h2>毕业后学习</h2>
     </div>
     <p>大学学业在 2009 年夏天结束。毕业证是 2010 年领取的。当时算预科录取，后来单独学习，又考了一次，所以晚了一年。</p>
     <p>大约 2009 年夏天，我去西安金亚学院，待了大约半年。离开的时候，离 2010 年元旦可能还有一段时间，离春节大约还有一个多月。这一段只这样写，不再另外说成工作或者学习。</p>
     <p>从西安回来，到过春节，再到 2011 年去做设计，中间还有影楼修图、烟台、威海、保险和送饼干。那些是找工作和谋生，写在工作这一卷里。</p>
-    <p>2024 年，我开始用 AI、学 AI。报评职称不是学历，也不算继续教育证书，不写在这里。</p>
+    <p>用 AI 的事，写在<a class="who" href="#hobby-ai">爱好</a>这一卷。报评职称不是学历，也不算继续教育证书，不写在这里。</p>
     <aside class="addendum">
       <p class="kicker">多年以后</p>
       <h3>2026年11月补记</h3>
@@ -574,44 +560,31 @@ html:not(.gate-open) .to-top{display:none !important}
     <p>2013 年，我们买过房。2014 年 2 月 10 日（农历正月十一）结婚，之后回到济南。2016 年 12 月 7 日，女儿<a class="who" href="#person-sunjiayan">孙嘉妍</a>出生。先去了山东林海装饰，后来进了济南林海。工作上的事，写在工作那一卷里。</p>
   </section>
 
-  <section class="panel" id="panel-aihao" role="tabpanel" aria-labelledby="tab-aihao" hidden>
-    <h2 class="sec">爱好</h2>
-    <p class="intro">只写首页已经出现过的学习。阅读和生活里的其他兴趣，还没有记录，就空着。</p>
-    <div class="chapters">
-      <details class="piece" open>
-        <summary><span>AI 探索</span><span class="wait">部分待补充</span></summary>
-        <dl class="shape">
-          <div><dt>年份</dt><dd>2024 年开始用 AI、学 AI。约 2026 年 9 月接触济南「AI 家长联盟」，月份是大约。</dd></div>
-          <div><dt>地点</dt><dd>联盟写的是济南。学习发生的其他地点，待补充。</dd></div>
-          <div><dt>人物</dt><dd class="gap">待补充。首页只写了「之前在得到学习的一群朋友」。</dd></div>
-          <div><dt>经过</dt><dd>开始用、开始学。在联盟里做了什么，待补充，不假设职务。</dd></div>
-          <div><dt>当时的感受</dt><dd class="gap">待补充</dd></div>
-          <div><dt>如今的理解</dt><dd class="gap">待补充</dd></div>
-        </dl>
-      </details>
-      <details class="piece">
-        <summary><span>阅读学习</span><span class="wait">待补充</span></summary>
-        <dl class="shape">
-          <div><dt>年份</dt><dd class="gap">待补充</dd></div>
-          <div><dt>地点</dt><dd class="gap">待补充</dd></div>
-          <div><dt>人物</dt><dd class="gap">待补充</dd></div>
-          <div><dt>经过</dt><dd class="gap">待补充。还没有可写的书单或课程。</dd></div>
-          <div><dt>当时的感受</dt><dd class="gap">待补充</dd></div>
-          <div><dt>如今的理解</dt><dd class="gap">待补充</dd></div>
-        </dl>
-      </details>
-      <details class="piece">
-        <summary><span>生活兴趣</span><span class="wait">待补充</span></summary>
-        <dl class="shape">
-          <div><dt>年份</dt><dd class="gap">待补充</dd></div>
-          <div><dt>地点</dt><dd class="gap">待补充</dd></div>
-          <div><dt>人物</dt><dd class="gap">待补充</dd></div>
-          <div><dt>经过</dt><dd class="gap">待补充</dd></div>
-          <div><dt>当时的感受</dt><dd class="gap">待补充</dd></div>
-          <div><dt>如今的理解</dt><dd class="gap">待补充</dd></div>
-        </dl>
-      </details>
-    </div>
+  <section class="panel edu" id="panel-aihao" role="tabpanel" aria-labelledby="tab-aihao" hidden>
+    <h2>爱好</h2>
+    <p>这一卷是爬山、开车与摩托、拍照、阅读、影视，还有和朋友一起用 AI。</p>
+    <nav class="hobby-nav" aria-label="爱好">
+      <button type="button" data-hobby="hobby-hike">爬山</button>
+      <button type="button" data-hobby="hobby-ride">开车与摩托</button>
+      <button type="button" data-hobby="hobby-photo">拍照</button>
+      <button type="button" data-hobby="hobby-read">阅读</button>
+      <button type="button" data-hobby="hobby-film">影视</button>
+      <button type="button" data-hobby="hobby-ai">AI</button>
+    </nav>
+    <h3 id="hobby-hike">爬山</h3>
+    <p>从 2022 年端午节开始，我去龙洞爬山，后来有空就去。喜欢一个人早上去，感觉整座山都是自己的，也很安静。在山里得以放松，从物理环境的高大空旷中，来放松紧张的心情。</p>
+    <h3 id="hobby-ride">开车与摩托</h3>
+    <p>2022 年考了摩托车驾驶证，当时觉得摩托车太贵，一直没买。现在觉得时间不多了，所以在 2026 年 6 月买了摩托车。这是我的第一辆踏板摩托。从 6 月买到 2026 年 11 月，已经骑了 3500 公里。喜欢开车，喜欢在不堵的路上开车，听着歌，一个人思绪乱飞。听一些老歌，老歌能把思绪一下子拉回去。</p>
+    <h3 id="hobby-photo">拍照</h3>
+    <p>平时也喜欢拍照。2026 年换了一部手机，OPPO Find X8 Ultra，拍照还可以。喜欢用 3 倍焦段，3 倍焦段拍得还是比较清晰。不是说要有多好的构图、多好的色彩，就是记录当下，用自己的视角去记录一些主观的东西。用眼睛去发现，用头脑去拍摄。</p>
+    <h3 id="hobby-read">阅读</h3>
+    <p>比较喜欢读的书是路遥的《平凡的世界》，读过几遍。有了 AI 之后，看书就看得比较少了。最近看的一本是刘震云的《咸的玩笑》。我感觉在这里面都能找到自己，每个人可能都会找到自己。看别人，看自己，笑别人，看别人笑自己。</p>
+    <h3 id="hobby-film">影视</h3>
+    <p>印象比较深的几部国外电影，一个是《怒海潜将》，真实故事改编，讲述的是黑人被歧视的时代。韩国电影也挺好看，宋康昊、河正宇、黄政民拍的一些片子。比较好看的美剧是《疑犯追踪》。电影《三傻大闹宝莱坞》，差不多每年都要看一次。中国连续剧《天道》，前几天刚又重新看了一遍，里面重点说的就是强势文化和弱势文化。</p>
+    <h3 id="hobby-ai">AI</h3>
+    <p>2023 年 2 月开始，在群里一块玩。最开始玩 GPT 的，就是之前在得到学习的那一群朋友。没有学，就是和朋友一起用。那时候 GPT 刚出来，还没有 App，是网页版。应该是到 2023 年 4、5 月份出现了 App，然后推出了 Plus 付费版，于是就开始通过苹果设备的美区 Apple Store 充值礼品卡，在手机上开通 Plus 会员，从那时候一直用。</p>
+    <p>后来记不清确切时间，开始用谷歌 Gemini 的 Nano Banana 模型，因为它的作图能力当时比较强。也用过 Claude，但它老是封号，被封过两次就不再用了。豆包、DeepSeek、Kimi 也用过。DeepSeek 应该是 2025 年春节。2026 年春节豆包很火。现在 DeepSeek、Kimi 用得比较少了。现在用得比较多的是豆包工作和腾讯 WorkBuddy。豆包工作是豆包的一个单独 App。</p>
+    <p>约 2026 年 9 月，接触济南「AI 家长联盟」。</p>
   </section>
   <footer>整段人生的里程碑仍在<a href="/#timeline">首页前半生</a>。</footer>
 </div>
@@ -746,6 +719,7 @@ html:not(.gate-open) .to-top{display:none !important}
   bindJump(document.querySelector('.years'), 'data-jump');
   bindJump(document.querySelector('.edu-nav'), 'data-edu');
   bindJump(document.querySelector('.emo-nav'), 'data-emo');
+  bindJump(document.querySelector('.hobby-nav'), 'data-hobby');
   var wrap = document.querySelector('.wrap');
   if (wrap) {
     wrap.addEventListener('click', function (e) {

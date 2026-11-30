@@ -35,7 +35,11 @@ async function anchorClearance(page, selector) {
 async function expectAnchorClear(page, selector) {
   const box = await anchorClearance(page, selector);
   expect(box.top + 1).toBeGreaterThanOrEqual(box.cover);
-  expect(box.top).toBeLessThan(box.cover + 28);
+  const atEnd = await page.evaluate(() => {
+    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    return Math.abs(window.scrollY - max) <= 2;
+  });
+  expect(box.top < box.cover + 28 || atEnd).toBe(true);
 }
 
 async function visibleGateText(page) {
@@ -89,10 +93,11 @@ test('tabs, deeplinks, and only confirmed facts', async ({ page }) => {
   await page.getByRole('tab', { name: '情感' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#panel-aihao')).toBeVisible();
-  await expect(page.getByText('阅读学习').first()).toBeVisible();
-  await expect(page.locator('#panel-aihao')).toContainText('待补充');
+  await expect(page.getByRole('heading', { name: '阅读', exact: true })).toBeVisible();
+  await expect(page.locator('#panel-aihao')).not.toContainText('待补充');
   expect(await page.locator('#panel-aihao').innerText()).not.toContain('摄影');
   expect(await page.locator('#panel-aihao').innerText()).not.toContain('旅行');
+  expect(await page.locator('#panel-aihao').innerText()).not.toContain('学 AI');
 
   await page.goto('/memoir/#work');
   await expect(page.locator('#gate')).toBeHidden();
@@ -140,6 +145,21 @@ test('homepage entry, back, and the three existing cards', async ({ page }) => {
   await expect(page.locator('#timeline')).toContainText('2026 年已报评副高，这批材料未记载评审结果');
   await expect(page.locator('#timeline')).toContainText('去西安金亚学院待了约半年');
   await expect(page.locator('#timeline')).toContainText('第一辆踏板摩托');
+  await expect(page.locator('.intro')).toContainText('2023 年 2 月起，和之前在得到学习的一群朋友一起用 AI');
+  await expect(page.locator('.intro')).not.toContainText('学 AI');
+  await expect(page.locator('.intro')).not.toContainText('2024 年开始');
+  await expect(page.getByRole('heading', { name: '用 AI，重新出发' })).toBeVisible();
+  await expect(page.locator('#timeline')).toContainText('2023 — 2026');
+  await expect(page.locator('#timeline')).toContainText('2023 · 2 月');
+  await expect(page.locator('#timeline')).toContainText('和之前在得到学习的朋友一起用 GPT');
+  await expect(page.locator('#timeline')).toContainText('没有学，就是和朋友一起用');
+  await expect(page.locator('#timeline')).toContainText('2026 · 约 9 月');
+  await expect(page.locator('#timeline')).toContainText('济南「AI 家长联盟」');
+  await expect(page.locator('#timeline')).toContainText('2022 年考了摩托车驾驶证');
+  await expect(page.locator('#timeline')).toContainText('觉得时间不多了');
+  await expect(page.locator('#timeline')).toContainText('约 3500 公里');
+  await expect(page.locator('#timeline')).not.toContainText('学 AI');
+  await expect(page.locator('#timeline')).not.toContainText('2024 年开始用 AI');
   await expect(page.locator('#timeline')).not.toContainText('留级');
   await expect(page.locator('#timeline')).not.toContainText('悦江');
   await expect(page.locator('#timeline')).not.toContainText('中国人寿');
@@ -199,6 +219,15 @@ test('public memoir text has no Work label or private details', async () => {
   expect(html).not.toContain('>IC</a>');
   expect(html).not.toContain('>B218</a>');
   expect(html).not.toContain('>老板</a>');
+  expect(html).not.toContain('学 AI');
+  expect(html).not.toContain('待补充');
+  expect(html).not.toContain('2024 年开始用 AI');
+  expect(home).not.toContain('学 AI');
+  expect(home).not.toContain('2024 年开始用 AI');
+  expect(home).not.toContain('AI 学习者');
+  expect(home).toContain('2023 年 2 月起，和之前在得到学习的一群朋友一起用 AI');
+  expect(html).toContain('用 AI 的事，写在');
+  expect(html).toContain('hobby-ai');
 });
 
 test('education deeplink, stages, and no raw names', async ({ page }) => {
@@ -217,7 +246,11 @@ test('education deeplink, stages, and no raw names', async ({ page }) => {
   await expect(page.locator('#panel-education')).toContainText('初一，也就是六年级');
   await expect(page.locator('#panel-education')).toContainText('1997年香港回归');
   await expect(page.locator('#panel-education')).toContainText('到 2010 年才拿到');
-  await expect(page.locator('#panel-education')).toContainText('2024 年，我开始用 AI、学 AI');
+  await expect(page.locator('#panel-education')).toContainText('用 AI 的事，写在爱好这一卷');
+  await expect(page.locator('#panel-education')).toContainText('报评职称不是学历，也不算继续教育证书，不写在这里');
+  await expect(page.locator('#panel-education')).not.toContainText('学 AI');
+  await expect(page.locator('#panel-education')).not.toContainText('2024 年，我开始');
+  await expect(page.locator('#edu-later .edu-years')).toHaveText('2010');
   await expect(page.locator('#panel-education')).toContainText('宋家台小学');
   await expect(page.locator('#panel-education')).toContainText('付家庄初级中学');
   await expect(page.locator('#panel-education')).toContainText('转到冶源镇初级中学，降到了初二');
@@ -357,6 +390,119 @@ test('people index, kinship word, and cross-volume hashes', async ({ page }) => 
   const peopleOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(peopleOverflow).toBeLessThanOrEqual(1);
   await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_people_mobile.png') });
+  expect(errors).toEqual([]);
+});
+
+test('hobby chapters follow the oral account', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  await arm(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/memoir/#education');
+  await unlock(page);
+  await page.locator('#panel-education a[href="#hobby-ai"]').click();
+  await expect(page).toHaveURL(/#hobby-ai$/);
+  await expect(page.locator('#panel-aihao')).toBeVisible();
+  await expect(page.locator('#panel-education')).toBeHidden();
+  await expectAnchorClear(page, '#hobby-ai');
+
+  await page.goto('/memoir/#aihao');
+  await expect(page.locator('#panel-aihao')).toBeVisible();
+  await expect(page.locator('.hobby-nav')).toHaveCSS('position', 'static');
+  const hobby = page.locator('#panel-aihao');
+  for (const title of ['爬山', '开车与摩托', '拍照', '阅读', '影视', 'AI']) {
+    await expect(hobby.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  }
+  for (const phrase of [
+    '龙洞',
+    '感觉整座山都是自己的',
+    '从物理环境的高大空旷中，来放松紧张的心情',
+    '第一辆踏板摩托',
+    '2026 年 6 月',
+    '已经骑了 3500 公里',
+    '喜欢在不堵的路上开车',
+    '老歌能把思绪一下子拉回去',
+    'OPPO Find X8 Ultra',
+    '3 倍焦段',
+    '用眼睛去发现，用头脑去拍摄',
+    '平凡的世界',
+    '咸的玩笑',
+    '看别人，看自己，笑别人，看别人笑自己',
+    '怒海潜将',
+    '宋康昊、河正宇、黄政民',
+    '三傻大闹宝莱坞',
+    '天道',
+    '强势文化和弱势文化',
+    '2023 年 2 月开始',
+    '没有学，就是和朋友一起用',
+    'Nano Banana',
+    'WorkBuddy',
+    '豆包工作是豆包的一个单独 App',
+    '2026 年春节豆包很火',
+    '2025 年春节',
+    '约 2026 年 9 月，接触济南「AI 家长联盟」',
+  ]) {
+    await expect(hobby, phrase).toContainText(phrase);
+  }
+  const hobbyText = await hobby.innerText();
+  for (const banned of ['待补充', '学 AI', '摄影', '旅行', '冠名', '闲的玩笑', '口述', '老娘', '娘娘']) {
+    expect(hobbyText, banned).not.toContain(banned);
+  }
+  await page.locator('.hobby-nav button', { hasText: '阅读' }).click();
+  await expect(page).toHaveURL(/#hobby-read$/);
+  await expectAnchorClear(page, '#hobby-read');
+  await expect(page.locator('.tabs')).toHaveCSS('position', 'sticky');
+  const tabsTop = await page.locator('.tabs').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  expect(tabsTop).toBeLessThanOrEqual(1);
+  await expect(page.locator('#toTop')).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_hobby_scrolled_desktop.png') });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.hobby-nav button', { hasText: '影视' }).click();
+  await expectAnchorClear(page, '#hobby-film');
+  await expect(page.locator('#toTop')).toBeVisible();
+  const phoneTabs = await page.locator('.tabs').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  expect(phoneTabs).toBeLessThanOrEqual(1);
+  const phoneOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(phoneOverflow).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_hobby_scrolled_mobile.png') });
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('#gate')).toBeHidden();
+  const stage = page.locator('#timeline .stage').nth(4);
+  await stage.scrollIntoViewIfNeeded();
+  await page.evaluate(() => {
+    const el = document.querySelectorAll('#timeline .stage')[4];
+    const y = el.getBoundingClientRect().top + window.scrollY - 12;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+  });
+  await expect(stage.getByRole('heading', { name: '用 AI，重新出发' })).toBeInViewport();
+  await expect(stage).toContainText('2023 · 2 月');
+  const motoInView = await stage.locator('.ev', { hasText: '约 3500 公里' }).evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return r.top >= 0 && r.bottom <= window.innerHeight;
+  });
+  await page.screenshot({ path: path.join(ARTIFACTS, 'home_stage_2023_desktop.png') });
+  if (!motoInView) {
+    await stage.locator('.ev', { hasText: '约 3500 公里' }).scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(ARTIFACTS, 'home_moto_desktop.png') });
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => {
+    const el = document.querySelectorAll('#timeline .stage')[4];
+    const y = el.getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+  });
+  await expect(stage.getByRole('heading', { name: '用 AI，重新出发' })).toBeInViewport();
+  await expect(stage).toContainText('2023 · 2 月');
+  await page.screenshot({ path: path.join(ARTIFACTS, 'home_stage_2023_mobile.png') });
+  await stage.locator('.ev', { hasText: '约 3500 公里' }).scrollIntoViewIfNeeded();
+  await expect(stage.locator('.ev', { hasText: '约 3500 公里' })).toBeVisible();
+  await page.screenshot({ path: path.join(ARTIFACTS, 'home_moto_mobile.png') });
   expect(errors).toEqual([]);
 });
 
