@@ -104,6 +104,9 @@ ol.steps li .st{font-weight:600}
 ol.steps li .sd{color:var(--text2);font-size:14px}
 .callout{background:var(--info-bg);border-radius:var(--radius);padding:14px 16px;font-size:14px}
 .callout b{display:block;margin-bottom:4px}
+.callout p{margin:0 0 8px}
+.callout ul{margin:6px 0 0;padding-left:1.25em}
+.callout li{margin:6px 0}
 .links{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
 @media (max-width:640px){.links{grid-template-columns:1fr}}
 .links a{display:block;background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text)}
@@ -190,13 +193,13 @@ input[type=text],.field{width:100%;margin-top:4px;font:inherit;font-size:15px;co
   <p class="summary">按《中国居民膳食指南（2022）》的每日推荐量和《你是你吃出来的》的七大营养素，把家常菜和汤归类：可按冰箱里的现有食材配菜，也可按 3 天做一次来准备上班午饭；同类食材可互换，选一餐、勾一天，马上看出哪种营养素还缺。</p>
   <span class="edition">指南版本：现行为2022版；第六版修订中尚未发布（截至2026-11）。</span>
   <nav class="toc" aria-label="目录">
-    <a class="featured" href="#lunch">上班带午饭</a><a class="featured" href="#fridge">冰箱里有啥</a><a href="#overview">营养素框架总览</a><a href="#swap">同类食材怎么互换</a><a href="#meal">一餐搭配器</a><a href="#today">今天吃了什么</a><a href="#library">菜谱库</a><a href="#detail">查看一道菜的做法</a><a href="#sources">数据来源与说明</a>
+    <a class="featured" href="#lunch">上班带午饭</a><a class="featured" href="#fridge">冰箱里有啥</a><a href="#overview">营养素框架总览</a><a href="#diff">指南与书的区别</a><a href="#swap">同类食材怎么互换</a><a href="#meal">一餐搭配器</a><a href="#today">今天吃了什么</a><a href="#library">菜谱库</a><a href="#detail">查看一道菜的做法</a><a href="#sources">数据来源与说明</a>
   </nav>
 </header>
 
 <section id="lunch">
   <h2>上班带午饭 · 3 天做一次</h2>
-  <p class="lead">一次做完，趁热分装进 3 个单人饭盒，每天只带当天那一份去公司加热。同一份不要反复加热；剩下的继续放冰箱，不要整批拿出来回温。</p>
+  <p class="lead">一次做完，趁热分装进 3 个单人饭盒，每天只带当天那一份去公司加热。同一份不要反复加热；剩下的继续放冰箱，不要整批拿出来回温。指南准则六把午餐放在全天能量的 30%–40%，并写明在家吃或自带午餐，更容易搭配食物、控制烹调油和盐。成人每天烹调油 25–30g、食盐不超过 5g（准则五）；做 3 天份时请按 3 份一起算，不要每份都按“再炒一盘”加一遍油盐。午饭可再配一份水果（约 100g），果汁不能代替鲜果。</p>
   <div class="card safe-card" id="lunchSafety">
     <h3>保存和加热怎么做更稳妥</h3>
     <ul>
@@ -209,7 +212,7 @@ input[type=text],.field{width:100%;margin-top:4px;font:inherit;font-size:15px;co
       <li>绿叶菜清炒和酥炸的菜复热后口感差，本页优先选焖、炖、汤，以及西兰花、包菜、胡萝卜、土豆、西红柿、茄子、豆角、菌菇等耐放蔬菜；鸡肉、瘦猪肉、牛肉片、豆腐，以及西红柿炒鸡蛋、蒸蛋等也相对耐热。整颗蛋不要微波。</li>
       <li>路上若不能一直放冰箱，请用冰袋保温，到公司有冰箱就先放进去，午饭时再加热。</li>
     </ul>
-    <p class="note" style="margin-bottom:0">依据：<a href="https://www.cfs.gov.hk/sc_chi/consumer_zone/safefood_all/five_keys_apply_leftovers.html" target="_blank" rel="noopener noreferrer">香港食安中心《处理剩余食物》</a>（2 小时内冷藏、彻底加热且只加热一次、超过 3 天丢弃）；<a href="https://www.cfs.gov.hk/sc_chi/programme/programme_rafs/programme_rafs_fc_02_22.html" target="_blank" rel="noopener noreferrer">香港食安中心关于剩菜和午餐饭盒的说明</a>（中心温度达 75℃、2 小时内入冰箱、3 天内吃完）；<a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety" target="_blank" rel="noopener noreferrer">USDA FSIS《Leftovers and Food Safety》</a>（冷藏 3–4 天，复热至 165°F）。</p>
+    <p class="note" style="margin-bottom:0">依据：《中国居民膳食指南（2022）》准则八（食物制备生熟分开，熟食二次加热要热透）；<a href="https://www.cfs.gov.hk/sc_chi/consumer_zone/safefood_all/five_keys_apply_leftovers.html" target="_blank" rel="noopener noreferrer">香港食安中心《处理剩余食物》</a>（2 小时内冷藏、彻底加热且只加热一次、超过 3 天丢弃）；<a href="https://www.cfs.gov.hk/sc_chi/programme/programme_rafs/programme_rafs_fc_02_22.html" target="_blank" rel="noopener noreferrer">香港食安中心关于剩菜和午餐饭盒的说明</a>（中心温度达 75℃、2 小时内入冰箱、3 天内吃完）；<a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety" target="_blank" rel="noopener noreferrer">USDA FSIS《Leftovers and Food Safety》</a>（冷藏 3–4 天，复热至 165°F）。</p>
   </div>
 
   <div class="sched" aria-label="3 天时间安排">
@@ -280,7 +283,19 @@ input[type=text],.field{width:100%;margin-top:4px;font:inherit;font-size:15px;co
 <section id="overview">
   <h2>营养素框架总览</h2>
   <div class="tbl wide-tbl"><table id="overviewTbl"></table></div>
-  <p>餐盘原则：每餐有谷薯、蔬菜、鱼禽肉蛋或豆制品，水果和一杯奶在一天内补齐。书中建议动物蛋白占一半、脂类动物和植物各一半，并按一周平衡，不必每天精确到克。</p>
+  <p>餐盘原则（2022）：每餐有谷薯、蔬菜、鱼禽肉蛋或豆制品，水果和一杯奶在一天内补齐。指南还建议平均每天吃 12 种以上食物，每周 25 种以上。</p>
+  <div class="callout" id="diff">
+    <b>指南与书的区别</b>
+    <p>本页的七大营养素框架来自夏萌《你是你吃出来的》（2017）PART 02：碳水化合物、蛋白质、脂类、维生素、矿物质、膳食纤维、水。书中的具体建议是作者的临床通俗观点，和《中国居民膳食指南（2022）》并不完全相同。数量一律以 2022 版指南为准，书中观点单独标明，不混在一起。</p>
+    <ul>
+      <li>供能比：指南是碳水化合物 50%–65%、蛋白质 10%–15%、脂肪 20%–30%，并写明成年人脂肪供能应在总能量的 30% 以下。书中则主张脂类不要低于总能量的 30%（取上限），碳水化合物尽量取范围低值。本页不采用“脂肪不能低于 30%”作为推荐。</li>
+      <li>动物和植物：书中建议动物类食物约占一天食物的 35%、植物类约占 65%，动物蛋白约占蛋白质的一半，脂类也按动物、植物大约各一半。指南没有采用这个 35%/65% 的分法，而是按宝塔给出谷薯、蔬果、动物性食物、奶类、大豆坚果和烹调油的克数。</li>
+      <li>三餐比例：指南建议早餐占全天能量的 25%–30%、午餐 30%–40%、晚餐 30%–35%。书中更强调早餐至少占 1/3，晚上吃得少时甚至到 1/2。本页的带午饭按指南的午餐比例来理解。</li>
+      <li>奶和豆：书中强调豆浆不能代替牛奶，豆类代替不了肉蛋奶鱼。指南同时建议每天饮奶（或相当量奶制品）并经常吃豆制品，二者都要有，并不把豆浆当作牛奶的替代。</li>
+      <li>平衡周期：书中说不必每天精确到克，可按一周做“饮食修补”。指南的鱼、畜禽肉、蛋也给了每周量，日常仍以宝塔的每日范围作参考。</li>
+    </ul>
+    <p>该书 2017 年出版，引用的是 2016 版指南（例如食盐不超过 6g、谷薯类 250–400g、奶 300g）。现行以 2022 版为准：食盐不超过 5g，谷类 200–300g，奶及奶制品 300–500g。本页按成人一般人群（宝塔对应约 1600–2400kcal）来写；学龄儿童（6–不满 18 岁）在指南中有专章，强调吃好早餐、天天喝奶、不喝含糖饮料，各年龄份量与成人不同，本页不展开儿童模块。</p>
+  </div>
 </section>
 
 <section id="swap">
@@ -290,11 +305,11 @@ input[type=text],.field{width:100%;margin-top:4px;font:inherit;font-size:15px;co
     <div class="card"><h3>碳水：每份约20g</h3><div class="tbl" style="border:none"><table id="carbTbl"></table></div></div>
   </div>
   <div class="rows">
-    <div class="r"><div class="t">脂类：每份约10g</div><div class="d">植物油10g = 猪油10g ≈ 花生或核桃约20g（坚果指南建议每天约10g，别吃过量）</div></div>
-    <div class="r"><div class="t">豆制品（指南原文）</div><div class="d">20g大豆 ≈ 北豆腐60g ≈ 南豆腐110g ≈ 内酯豆腐140g ≈ 豆浆300g ≈ 豆腐干45g</div></div>
-    <div class="r"><div class="t">注意</div><div class="d">按蛋白质能互换，但书中强调豆浆不能代替牛奶，豆类代替不了肉蛋奶鱼；补钙首选奶</div></div>
+    <div class="r"><div class="t">脂类：每份约10g</div><div class="d">植物油10g = 猪油10g ≈ 花生或核桃约20g（指南：坚果每周 50–70g，约每天 10g，别吃过量）</div></div>
+    <div class="r"><div class="t">豆制品（2022 版附录一）</div><div class="d">黄豆 20g ≈ 北豆腐 60g ≈ 南豆腐 110g ≈ 内酯豆腐 120g ≈ 豆浆 360–380ml ≈ 豆腐干 45g</div></div>
+    <div class="r"><div class="t">注意</div><div class="d">按蛋白质能互换，但书中强调豆浆不能代替牛奶，豆类代替不了肉蛋奶鱼，补钙首选奶。指南则同时建议每天饮奶并经常吃豆制品，二者都要有。</div></div>
   </div>
-  <p class="note">除豆制品一行来自中国营养学会原文外，其余换算是按《中国食物成分表》常见值估算，误差约20%，只用于判断“这类有没有吃到”。</p>
+  <p class="note">豆制品、蛋类、乳类和瘦肉的标准份量优先采用《中国居民膳食指南（2022）》附录一。豆浆、内酯豆腐以该附录为准（学会“增豆”材料里曾写豆浆 300g、内酯豆腐 140g，与附录不一致）。蛋白质表按约 7g 蛋白一份（与指南蛋类、大豆类标准份一致）；牛奶标准份是 200–250ml（约 5–6g 蛋白）。碳水表按约 20g 碳水化合物估算，大约相当于指南谷类标准份（生重 50–60g，约 40g 碳水）的一半；薯类一份约 80–100g。其余换算误差约 20%，只用于判断“这类有没有吃到”。</p>
 </section>
 
 <section id="meal">
@@ -342,7 +357,7 @@ input[type=text],.field{width:100%;margin-top:4px;font:inherit;font-size:15px;co
 
 <section id="sources">
   <h2>数据来源与说明</h2>
-  <div class="callout"><b>核实情况</b>宝塔各层推荐量、饮水量、豆制品换算均来自中国营养学会官方页面。七大营养素的列法与书中目录（博客来）一致，具体说法来自读书笔记转述，未逐字核对原书。该书引用的是2016版指南。现行指南为2022版；第六版修订中尚未发布（截至2026-11）。</div>
+  <div class="callout"><b>核实情况</b>宝塔各层推荐量、饮水量、标准份量和准则条文，已对照《中国居民膳食指南（2022）》（中国营养学会编著，人民卫生出版社，ISBN 978-7-117-31404-6）中的平衡膳食宝塔、准则一至六和准则八，以及附录一「常见食物的份量」。七大营养素的列法与具体观点，已对照夏萌《你是你吃出来的》（江西科学技术出版社，2017 年 9 月第 1 版，ISBN 978-7-5390-6045-3）原书 PART 02 及有关章节；书中引用的是 2016 版指南。数量以 2022 版为准，书中与指南不同的地方见上方「指南与书的区别」。现行指南为 2022 版；第六版修订中尚未发布（截至 2026-11）。2022 版平衡膳食准则八条是：食物多样，合理搭配；吃动平衡，健康体重；多吃蔬果、奶类、全谷、大豆；适量吃鱼、禽、蛋、瘦肉；少盐少油，控糖限酒；规律进餐，足量饮水；会烹会选，会看标签；公筷分餐，杜绝浪费。本页仅供家庭饮食参考，不构成医疗建议，也不采用书中针对肿瘤等疾病的饮食说法。</div>
   <div class="links" id="links"></div>
 </section>
 
@@ -378,7 +393,7 @@ var FOOD={};FOODS.forEach(function(f){FOOD[f.id]=f;});
 var GROUPS=["谷薯","蔬菜","水果","鱼禽肉蛋","奶","大豆坚果","水"];
 var SUG={
  C:"加一份主食：米饭、馒头、玉米或红薯",
- P:"任选其一：鸡蛋1个、瘦肉/鸡肉/鱼虾一掌心、牛奶300ml、豆腐100g",
+ P:"任选其一：鸡蛋1个、瘦肉/鸡肉/鱼虾一掌心、牛奶一杯（200–250ml）、豆腐100g",
  F:"做菜正常用油即可，或加一小把坚果(约10g)",
  V:"加一盘深色蔬菜(西兰花/菠菜/小油菜)或一个水果",
  M:"喝一杯牛奶(钙)，或吃瘦肉(铁锌)、豆腐、紫菜木耳",
@@ -451,13 +466,12 @@ var D=[
  {n:"茄子炖土豆",c:"蔬菜",f:["veg","tuber","oil"],ing:"茄子、土豆（可加肉丝、青椒）",t:45,s:["茄子、土豆切块，可选肉切丝、青椒切块","热油可先爆香青椒，有肉丝就下锅翻炒","下土豆、茄子翻炒，加酱油和盐","加水盖盖焖至汤汁将收干，下蒜拌匀"],gh:"vegetable_dish/茄子炖土豆.md",bq:"茄子炖土豆"}
 ];
 var SOURCES=[
+ {title:"《中国居民膳食指南（2022）》",site:"中国营养学会编著，人民卫生出版社，ISBN 978-7-117-31404-6",href:"https://www.cnsoc.org/notice/442220200.html"},
  {title:"中国居民平衡膳食宝塔、餐盘（2022）图示修订和解析说明",site:"中国营养学会",href:"https://www.cnsoc.org/notice/152220200.html"},
  {title:"《中国居民膳食指南（2022）》一图读懂",site:"中国营养学会",href:"https://www.cnsoc.org/notice/442220200.html"},
  {title:"准则六 规律进餐，足量饮水",site:"中国居民膳食指南",href:"http://dg.cnsoc.org/article/04/wDCyy7cWSJCN6pwKHOo5Dw.html"},
- {title:"中国居民增豆核心信息十条（豆制品互换）",site:"中国营养学会",href:"https://www.cnsoc.org/ctransmissions/0524102014.html?num=10"},
- {title:"你是你吃出來的（书目与目录）",site:"博客來",href:"https://www.books.com.tw/products/0010981102"},
- {title:"《你是你吃出来的》读书笔记",site:"简书",href:"https://www.jianshu.com/p/0b7240a50382"},
- {title:"《你是你吃出来的》读书笔记",site:"太傅博客",href:"https://taifua.com/how-to-eat-notes.html"},
+ {title:"中国居民增豆核心信息十条（豆制品互换，部分数值与2022附录一不同，本页以附录为准）",site:"中国营养学会",href:"https://www.cnsoc.org/ctransmissions/0524102014.html?num=10"},
+ {title:"《你是你吃出来的》",site:"夏萌著，江西科学技术出版社，2017年9月第1版，ISBN 978-7-5390-6045-3",href:"https://www.books.com.tw/products/0010981102"},
  {title:"HowToCook 程序员做饭指南（文字菜谱）",site:"GitHub",href:"https://github.com/Anduin2017/HowToCook"},
  {title:"处理剩余食物（2小时内冷藏、只加热一次、超过3天丢弃）",site:"香港食物安全中心",href:"https://www.cfs.gov.hk/sc_chi/consumer_zone/safefood_all/five_keys_apply_leftovers.html"},
  {title:"剩菜与午餐饭盒：中心温度75℃、2小时内入冰箱、3天内吃完",site:"香港食物安全中心",href:"https://www.cfs.gov.hk/sc_chi/programme/programme_rafs/programme_rafs_fc_02_22.html"},
@@ -465,14 +479,14 @@ var SOURCES=[
 ];
 var OVERVIEW=[
  ["碳水化合物","给细胞提供能量","米饭、馒头、面条、小米、燕麦、玉米、红薯、土豆、藕","谷类200–300g（全谷和杂豆50–150g）+ 薯类50–100g"],
- ["蛋白质","构成细胞结构，参与调节代谢","鸡蛋、瘦猪肉/牛肉、鸡肉、鱼虾、牛奶、豆腐","鱼禽肉蛋共120–200g（每天1个鸡蛋）；奶300ml以上；大豆15–25g"],
- ["脂类","构成细胞(细胞膜)，供能，帮助吸收维生素A、D、E、K","植物油、猪油等动物油、坚果、蛋黄、鱼","烹调油25–30g；坚果每周约70g（每天约10g）"],
- ["维生素","调节细胞代谢","深色蔬菜、西红柿、水果、鸡蛋、全谷物","蔬菜至少300g（深色占一半）；水果200–350g"],
- ["矿物质","调节细胞代谢","牛奶(钙)、瘦肉(铁锌)、豆腐、绿叶菜、紫菜木耳","奶300ml以上；食盐不超过5g"],
+ ["蛋白质","构成细胞结构，参与调节代谢","鸡蛋、瘦猪肉/牛肉、鸡肉、鱼虾、牛奶、豆腐","鱼禽肉蛋共120–200g（每天1个鸡蛋，每周至少2次水产品；畜肉每周不宜超过500g）；奶及奶制品300–500g（相当于每天300ml以上液态奶）；大豆15–25g（每周105–175g）"],
+ ["脂类","构成细胞膜，供能，帮助吸收维生素A、D、E、K","植物油、猪油等动物油、坚果、蛋黄、鱼","烹调油25–30g；坚果每周50–70g（约每天10g）；脂肪供能占20%–30%，且应在30%以下"],
+ ["维生素","调节细胞代谢","深色蔬菜、西红柿、水果、鸡蛋、全谷物","蔬菜300–500g（不少于300g，深色占一半）；水果200–350g（果汁不能代替鲜果）"],
+ ["矿物质","调节细胞代谢","牛奶(钙)、瘦肉(铁锌)、豆腐、绿叶菜、紫菜木耳","奶及奶制品300–500g（相当于300ml以上液态奶）；食盐不超过5g"],
  ["膳食纤维","喂养肠道菌群","蔬菜、水果、全谷杂粮、薯类、菌藻","靠全谷+薯类+蔬果达成（指南未单列克数）"],
- ["水","书中单列“水平衡”，看口渴和尿色判断","白开水、茶水、汤粥","低身体活动成年男1700ml、女1500ml"]
+ ["水","书中单列“水平衡”，也可看口渴和尿色","白开水、茶水、汤粥","低身体活动成年男1700ml、女1500ml（宝塔写作1500–1700ml）"]
 ];
-var PROT=[["鸡蛋","1个（约50g，约6g蛋白）"],["瘦猪肉 / 牛肉","35g"],["鸡胸肉","35g"],["鱼、虾","40g"],["牛奶","230ml"],["北豆腐","60g"],["南豆腐","110g"],["豆浆","300g"],["豆腐干","45g"]];
+var PROT=[["鸡蛋","1个（约50g，约7g蛋白，指南标准份）"],["瘦猪肉 / 牛肉","约40g（指南瘦肉标准份40–50g）"],["鸡胸肉","约40g"],["鱼、虾","40–50g（指南标准份）"],["牛奶","200–250ml（指南标准份，约5–6g蛋白）"],["北豆腐","60g"],["南豆腐","110g"],["内酯豆腐","120g"],["豆浆","360–380ml"],["豆腐干","45g"]];
 var CARB=[["大米 / 小米（生）","26g"],["米饭（熟）","75g"],["馒头","45g"],["挂面（生）","27g"],["燕麦片","30g"],["鲜玉米（可食部）","90g"],["土豆","110g"],["莲藕","120g"],["红薯","80–130g（品种差异大）"]];
 
 function $(id){return document.getElementById(id);}
