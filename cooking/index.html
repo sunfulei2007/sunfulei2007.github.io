@@ -10,7 +10,7 @@ html.gate-open .gate-root{display:none!important}
 #gate-noscript{display:none}
 </style>
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="按《中国居民膳食指南（2022）》和《你是你吃出来的》七大营养素整理的家常菜和汤：可按冰箱里现有食材配菜，同类食材可互换，选一餐、勾一天，看哪种营养素还缺。">
+<meta name="description" content="按《中国居民膳食指南（2022）》和《你是你吃出来的》七大营养素整理的家常菜和汤：可按冰箱里现有食材配菜，也可按 3 天做一次准备上班午饭；同类食材可互换，选一餐、勾一天，看哪种营养素还缺。">
 <title>七大营养素家常菜搭配（第一版）</title>
 <style>
 :root{
@@ -34,8 +34,8 @@ body{margin:0;background:var(--bg);color:var(--text);
   font-size:15px;line-height:1.65}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.site-home{margin:0 0 8px;font-size:14px}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.site-home{margin:0 0 8px;font-size:14px}
 header h1{font-size:28px;line-height:1.3;margin:0 0 10px}
 header .summary{color:var(--text2);margin:0 0 8px;font-size:16px}
 header .edition{display:inline-block;font-size:13px;color:var(--text2);background:var(--neutral-bg);border-radius:8px;padding:4px 10px;margin:4px 0 0}
@@ -143,6 +143,25 @@ input[type=text],.field{width:100%;margin-top:4px;font:inherit;font-size:15px;co
 .fallback{background:var(--warn-bg);border-radius:var(--radius);padding:14px 16px;margin-top:14px}
 .fallback b{display:block;margin-bottom:4px}
 
+/* lunch / meal-prep module */
+#lunch .lead{color:var(--text2);margin:0 0 14px}
+.safe-card ul{margin:8px 0 0;padding-left:1.25em}
+.safe-card li{margin:6px 0}
+.sched{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media (max-width:640px){.sched{grid-template-columns:1fr}}
+.sched .box{background:var(--neutral-bg);border-radius:12px;padding:12px 14px;font-size:14px}
+.sched .box b{display:block;margin-bottom:4px}
+.buy-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.buy-chips span{font-size:13px;border:1px solid var(--border2);background:var(--paper);border-radius:999px;padding:3px 10px;color:var(--text2)}
+.plan-stack{display:flex;flex-direction:column;gap:16px;margin-top:14px}
+.plan-card h3{margin:0 0 6px;font-size:18px}
+.plan-card .plan-meta{color:var(--text2);font-size:14px;margin:0 0 10px}
+.plan-card .props{margin-top:12px}
+.lunch-build{margin-top:16px}
+.lunch-build .sels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+@media (max-width:640px){.lunch-build .sels{grid-template-columns:1fr}}
+#lunchBuildOut{margin-top:12px}
+
 </style>
 <link rel="stylesheet" href="/gate.css">
 <script src="/gate.js"></script>
@@ -168,12 +187,64 @@ input[type=text],.field{width:100%;margin-top:4px;font:inherit;font-size:15px;co
 <header>
   <p class="site-home"><a id="homeLink" href="/">返回首页</a></p>
   <h1>七大营养素家常菜搭配（第一版）</h1>
-  <p class="summary">按《中国居民膳食指南（2022）》的每日推荐量和《你是你吃出来的》的七大营养素，把家常菜和汤归类：可按冰箱里的现有食材配菜；同类食材可互换，选一餐、勾一天，马上看出哪种营养素还缺。</p>
+  <p class="summary">按《中国居民膳食指南（2022）》的每日推荐量和《你是你吃出来的》的七大营养素，把家常菜和汤归类：可按冰箱里的现有食材配菜，也可按 3 天做一次来准备上班午饭；同类食材可互换，选一餐、勾一天，马上看出哪种营养素还缺。</p>
   <span class="edition">指南版本：现行为2022版；第六版修订中尚未发布（截至2026-11）。</span>
   <nav class="toc" aria-label="目录">
-    <a class="featured" href="#fridge">冰箱里有啥</a><a href="#overview">营养素框架总览</a><a href="#swap">同类食材怎么互换</a><a href="#meal">一餐搭配器</a><a href="#today">今天吃了什么</a><a href="#library">菜谱库</a><a href="#detail">查看一道菜的做法</a><a href="#sources">数据来源与说明</a>
+    <a class="featured" href="#lunch">上班带午饭</a><a class="featured" href="#fridge">冰箱里有啥</a><a href="#overview">营养素框架总览</a><a href="#swap">同类食材怎么互换</a><a href="#meal">一餐搭配器</a><a href="#today">今天吃了什么</a><a href="#library">菜谱库</a><a href="#detail">查看一道菜的做法</a><a href="#sources">数据来源与说明</a>
   </nav>
 </header>
+
+<section id="lunch">
+  <h2>上班带午饭 · 3 天做一次</h2>
+  <p class="lead">一次做完，趁热分装进 3 个单人饭盒，每天只带当天那一份去公司加热。同一份不要反复加热；剩下的继续放冰箱，不要整批拿出来回温。</p>
+  <div class="card safe-card" id="lunchSafety">
+    <h3>保存和加热怎么做更稳妥</h3>
+    <ul>
+      <li>做好后尽快降温，<b>2 小时内</b>放进冰箱，冰箱保持 <b>≤4℃</b>。大份要分成小盒、用浅容器，才冷得快。</li>
+      <li>本页按 <b>3 天做一次</b> 来规划，落在常见官方剩菜期限内：香港食安中心建议冰箱里超过 3 天的剩菜要丢掉；美国 USDA/FSIS 常见说法是冷藏 3–4 天。请在饭盒上标明做饭日期。</li>
+      <li><b>第 1 天可以是做饭当天，也可以是第二天。</b>例如周日晚上做、当天不吃，冷藏午饭覆盖周一至周三；周三晚上做，则覆盖周四至周六。若当晚先吃多做的那一顿，剩下的午饭仍要从做饭当日起 3 天内吃完。</li>
+      <li>想做下半周或一次做两批，请把后一半<b>直接冷冻</b>。解冻放冰箱里化，不要放在桌上。本页按更稳妥的带饭做法：解冻后 <b>1 天内吃完，只加热一次</b>。（USDA 对解冻后冷藏还给出 3–4 天，带饭不按这个更宽的期限来。）</li>
+      <li>加热要热透，中心大约 <b>75℃ / 165°F</b>，汤汁应烫手或微沸。公司有微波炉时：加一点点水、加盖（留缝）、中途搅拌再加热。有开水炉时，密封不漏的饭盒可以坐在深碗里用刚接的开水烫热，仍要确认中心热透。整颗水煮蛋（去壳、带壳都不行）不要用微波炉，有爆裂烫伤风险。</li>
+      <li>鱼虾等水产优先 1–2 天内吃完，或做好后冷冻，不要当成 3 天冷藏的常规选项。</li>
+      <li>绿叶菜清炒和酥炸的菜复热后口感差，本页优先选焖、炖、汤，以及西兰花、包菜、胡萝卜、土豆、西红柿、茄子、豆角、菌菇等耐放蔬菜；鸡肉、瘦猪肉、牛肉片、豆腐，以及西红柿炒鸡蛋、蒸蛋等也相对耐热。整颗蛋不要微波。</li>
+      <li>路上若不能一直放冰箱，请用冰袋保温，到公司有冰箱就先放进去，午饭时再加热。</li>
+    </ul>
+    <p class="note" style="margin-bottom:0">依据：<a href="https://www.cfs.gov.hk/sc_chi/consumer_zone/safefood_all/five_keys_apply_leftovers.html" target="_blank" rel="noopener noreferrer">香港食安中心《处理剩余食物》</a>（2 小时内冷藏、彻底加热且只加热一次、超过 3 天丢弃）；<a href="https://www.cfs.gov.hk/sc_chi/programme/programme_rafs/programme_rafs_fc_02_22.html" target="_blank" rel="noopener noreferrer">香港食安中心关于剩菜和午餐饭盒的说明</a>（中心温度达 75℃、2 小时内入冰箱、3 天内吃完）；<a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety" target="_blank" rel="noopener noreferrer">USDA FSIS《Leftovers and Food Safety》</a>（冷藏 3–4 天，复热至 165°F）。</p>
+  </div>
+
+  <div class="sched" aria-label="3 天时间安排">
+    <div class="box"><b>周日晚上做</b>冷藏 3 份午饭：周一、周二、周三各带一份。想覆盖周四到周六，周日再做一批并冷冻，或周三晚上再做一次。</div>
+    <div class="box"><b>周三晚上做</b>冷藏 3 份午饭：周四、周五、周六。下周一到周三的，请另做一批冷冻或周日再做。</div>
+  </div>
+
+  <div class="card" style="margin-top:16px" id="lunchBuy">
+    <h3>常见好买食材（盒马、美团小象、京东七鲜）</h3>
+    <p class="note">济南这几家生鲜平台通常都能买到下列食材，但有货和价格会随门店、时段变化，请以对应 App 当日页面为准。本页不提供实时库存或价格，也没有核对某个具体商品当天是否在售。</p>
+    <div class="buy-chips" id="lunchBuyChips"></div>
+  </div>
+
+  <h3 style="margin-top:22px">现成的 3 天午饭方案</h3>
+  <p class="note">三份都按蔬菜 + 蛋白质 + 主食来配，家常一锅一锅就能做完。方案 B 不用猪肉；方案 C 更清淡，以汤和豆腐蛋为主。</p>
+  <div class="seg" id="lunchPlanTabs"></div>
+  <div id="lunchPlan"></div>
+
+  <div class="card lunch-build" id="lunchBuilder">
+    <h3>自己搭</h3>
+    <p class="note">选一种蛋白质、一两种耐放蔬菜和主食，再选冷藏还是冷冻，生成 3 天午饭的搭配、购物清单和加热说明。上次的选择会记在这台设备的浏览器里。</p>
+    <div class="sels">
+      <label class="sel">蛋白质<select id="lunchProtein"></select></label>
+      <label class="sel">耐放蔬菜<select id="lunchVeg1"></select></label>
+      <label class="sel">第二样蔬菜（可选）<select id="lunchVeg2"></select></label>
+      <label class="sel">主食<select id="lunchStaple"></select></label>
+    </div>
+    <div class="seg" id="lunchStoreSeg"></div>
+    <div class="btns">
+      <button type="button" class="btn primary" id="lunchBuildBtn">生成 3 天午饭</button>
+    </div>
+    <div id="lunchBuildOut"></div>
+  </div>
+</section>
+
 
 <section id="fridge">
   <h2>冰箱里有啥 · 按现有食材配菜</h2>
@@ -373,6 +444,11 @@ var D=[
  {n:"蛋炒饭",c:"谷薯",f:["rice","egg","oil"],ing:"剩米饭、鸡蛋",t:25,s:["冷饭先铲散成小块，鸡蛋打散，配菜切丁","热油先炒蛋，盛出","原锅下配菜略炒，再下米饭大火翻炒散开","蛋和饭拌匀，加盐、生抽，最后下葱花"],gh:"staple/蛋炒饭.md",bq:"蛋炒饭",tip:"隔夜冷饭最好炒；有胡萝卜、黄瓜或剩菜都可以一起下。"},
  {n:"炒方便面",c:"谷薯",f:["rice","egg","oil"],ing:"方便面、鸡蛋",t:15,s:["水完全煮沸后下面饼，煮约45秒挑散即捞出，过凉水沥干","留少许面汤把调料包化开，粉包少放以免过咸","热油炒蛋盛出，可加火腿肠略炒","下面条和调料翻炒，再下鸡蛋炒匀"],gh:"staple/炒方便面/炒方便面.md",bq:"炒方便面"},
  {n:"汤面",c:"谷薯",f:["rice","water"],ing:"面条（可加菜、蛋或肉）",t:20,s:["菜切小块；有生肉可先焯水去沫","水烧开，先下耐煮的食材，再下面条煮约5分钟","快熟时下青菜或叶菜烫熟","加盐、胡椒、香油，按家里现有荤素自由搭配"],gh:"staple/汤面.md",bq:"家常汤面",tip:"挂面、鲜切面或泡面面饼都可以；剩菜和鸡蛋最适合下锅。"}
+,
+ {n:"黄焖鸡",c:"肉禽",f:["poultry","fungi","oil"],ing:"鸡腿、香菇（可加土豆、青椒）",t:40,s:["鸡腿切块，干香菇提前泡发，青椒和土豆切块","可选炒糖色：油加白糖小火炒至深棕色，也可用老抽上色代替","下鸡块大火翻炒，烹料酒，加姜片、干辣椒和酱油","加香菇水和香菇、盐、胡椒，可加土豆，盖盖中小火焖15–20分钟","汤汁浓稠后下青椒略炒即可"],gh:"meat_dish/黄焖鸡.md",bq:"黄焖鸡"},
+ {n:"茶树菇焖鸡",c:"肉禽",f:["poultry","fungi","oil"],ing:"鸡腿、茶树菇",t:40,s:["鸡腿切块，可选焯水去沫；干茶树菇提前泡发洗净","姜蒜爆香，下鸡块炒至变色，加料酒、生抽、可加少许老抽","下茶树菇，加水没过，小火焖20–25分钟至鸡肉软烂","收汁后加盐出锅，不要把汤汁收太干，方便分装和复热"],bq:"茶树菇焖鸡",tip:"暂无文字菜谱，步骤为通用家常做法。没有茶树菇可用香菇，做法接近黄焖鸡。"},
+ {n:"西红柿牛腩",c:"肉禽",f:["meat","veg","oil"],ing:"牛腩、西红柿",t:90,s:["牛腩切块，冷水下锅焯约2分钟，冲洗干净","葱姜、八角、料酒加水，炖至筷子能插透（砂锅约1小时，高压锅约45分钟）","西红柿切块炒出红汁（可去皮）","下入牛腩和原汤，加盐、糖、生抽，收至中等粘稠"],gh:"meat_dish/西红柿牛腩/西红柿牛腩.md",bq:"西红柿牛腩"},
+ {n:"茄子炖土豆",c:"蔬菜",f:["veg","tuber","oil"],ing:"茄子、土豆（可加肉丝、青椒）",t:45,s:["茄子、土豆切块，可选肉切丝、青椒切块","热油可先爆香青椒，有肉丝就下锅翻炒","下土豆、茄子翻炒，加酱油和盐","加水盖盖焖至汤汁将收干，下蒜拌匀"],gh:"vegetable_dish/茄子炖土豆.md",bq:"茄子炖土豆"}
 ];
 var SOURCES=[
  {title:"中国居民平衡膳食宝塔、餐盘（2022）图示修订和解析说明",site:"中国营养学会",href:"https://www.cnsoc.org/notice/152220200.html"},
@@ -382,7 +458,10 @@ var SOURCES=[
  {title:"你是你吃出來的（书目与目录）",site:"博客來",href:"https://www.books.com.tw/products/0010981102"},
  {title:"《你是你吃出来的》读书笔记",site:"简书",href:"https://www.jianshu.com/p/0b7240a50382"},
  {title:"《你是你吃出来的》读书笔记",site:"太傅博客",href:"https://taifua.com/how-to-eat-notes.html"},
- {title:"HowToCook 程序员做饭指南（文字菜谱）",site:"GitHub",href:"https://github.com/Anduin2017/HowToCook"}
+ {title:"HowToCook 程序员做饭指南（文字菜谱）",site:"GitHub",href:"https://github.com/Anduin2017/HowToCook"},
+ {title:"处理剩余食物（2小时内冷藏、只加热一次、超过3天丢弃）",site:"香港食物安全中心",href:"https://www.cfs.gov.hk/sc_chi/consumer_zone/safefood_all/five_keys_apply_leftovers.html"},
+ {title:"剩菜与午餐饭盒：中心温度75℃、2小时内入冰箱、3天内吃完",site:"香港食物安全中心",href:"https://www.cfs.gov.hk/sc_chi/programme/programme_rafs/programme_rafs_fc_02_22.html"},
+ {title:"Leftovers and Food Safety（冷藏3–4天，复热至165°F）",site:"USDA FSIS",href:"https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"}
 ];
 var OVERVIEW=[
  ["碳水化合物","给细胞提供能量","米饭、馒头、面条、小米、燕麦、玉米、红薯、土豆、藕","谷类200–300g（全谷和杂豆50–150g）+ 薯类50–100g"],
@@ -600,7 +679,11 @@ var INGS={
   "杂菜汤":{main:[["西红柿","土豆","青椒","黄瓜","茄子","包菜","白菜","生菜","菠菜","韭菜","芹菜","西兰花","菜心","青菜","胡萝卜","洋葱","南瓜","冬瓜","丝瓜","白萝卜","莲藕","豆角","山药","香菇","木耳","金针菇","蘑菇","菌菇"]]},
   "蛋炒饭":{main:["米饭","鸡蛋"],opt:["黄瓜","胡萝卜","火腿肠","青菜"]},
   "炒方便面":{main:["方便面"],opt:["鸡蛋","火腿肠"]},
-  "汤面":{main:["面条"],opt:["鸡蛋","青菜","猪肉","西红柿","菠菜"]}
+  "汤面":{main:["面条"],opt:["鸡蛋","青菜","猪肉","西红柿","菠菜"]},
+  "黄焖鸡":{main:["鸡肉","香菇"],opt:["青椒","土豆","干辣椒"]},
+  "茶树菇焖鸡":{main:["鸡肉","茶树菇"]},
+  "西红柿牛腩":{main:["牛肉","西红柿"]},
+  "茄子炖土豆":{main:["茄子","土豆"],opt:["猪肉","青椒"]}
 };
 D.forEach(function(d){
   var x=INGS[d.n];
@@ -651,6 +734,7 @@ var CANON={
   "小米":"小米",
   "方便面":"方便面","泡面":"方便面",
   "香菇":"香菇","干香菇":"香菇","冬菇":"香菇",
+  "茶树菇":"茶树菇","干茶树菇":"茶树菇",
   "木耳":"木耳","干木耳":"木耳","黑木耳":"木耳",
   "金针菇":"金针菇",
   "紫菜":"紫菜",
@@ -684,7 +768,7 @@ var CHIP_GROUPS=[
   {lab:"肉蛋",items:["鸡蛋","猪肉","排骨","牛肉","鸡肉","鸡翅","鱼","虾","皮蛋","火腿肠"]},
   {lab:"豆奶",items:["豆腐","香干","牛奶","豆浆","燕麦"]},
   {lab:"主食",items:["米饭","面条","面粉","馒头","红薯","玉米","小米","方便面"]},
-  {lab:"菌菇",items:["香菇","木耳","金针菇","紫菜","蘑菇"]},
+  {lab:"菌菇",items:["香菇","茶树菇","木耳","金针菇","紫菜","蘑菇"]},
   {lab:"调料干货",items:["花生","黄酱","干辣椒","蚝油","豆瓣酱","可乐","红茶"]}
 ];
 var PANTRY={"油":1,"盐":1,"酱油":1,"生抽":1,"老抽":1,"醋":1,"葱":1,"姜":1,"蒜":1,"大蒜":1,"小葱":1,"大葱":1,"葱花":1,"淀粉":1,"生粉":1,"糖":1,"料酒":1,"香油":1,"食用油":1,"植物油":1,"胡椒粉":1};
@@ -984,6 +1068,428 @@ $("fridgeSwap").addEventListener("click",function(){
 $("exFridge1").addEventListener("click",function(){fridge.have=[];addTokens("西红柿 鸡蛋 米饭");});
 $("exFridge2").addEventListener("click",function(){fridge.have=[];addTokens("土豆 剩米饭 青菜");});
 renderFridge();
+
+/* lunch / meal-prep module */
+var LUNCH_KEY="nutritionLunchV1";
+var LUNCH_BUY=["鸡腿/鸡胸","鸡蛋","豆腐","西红柿","西兰花","包菜","胡萝卜","土豆","茄子","豆角","南瓜","香菇/茶树菇","牛肉/牛腩","瘦猪肉","大米","挂面","红薯","葱姜蒜"];
+var LUNCH_REHEAT_BASE="加热前只取出当天那一份。微波炉：加一点水或汤汁，加盖留缝，中途搅拌，加热至整体滚烫、中心大约 75℃ / 165°F。开水炉：密封不漏的饭盒可坐在深碗里，用刚接的开水反复烫热，仍要确认中心热透。同一份只加热一次。整颗水煮蛋不要用微波炉。路上若没有冰箱，用冰袋保冷。";
+
+var LUNCH_PLANS=[
+  {
+    id:"A",
+    name:"方案 A · 黄焖鸡腿饭",
+    blurb:"最常做的下饭组合：一锅焖鸡、一盘西兰花、一次把饭煮好。不用猪肉。约 70 分钟，电饭锅煮米饭的同时炒焖。",
+    time:"约 70 分钟",
+    tools:"电饭锅 + 一口炒锅；西兰花可蒸可焯，能共用一口锅先后做。",
+    pork:false,
+    freezeOk:true,
+    dishes:["黄焖鸡","蒜蓉西兰花","米饭"],
+    tags:["蛋白质","蔬菜","碳水","脂类"],
+    shop:[
+      ["鸡腿","约 700g（3–4 只）","买鲜的。3 份午饭够用；当晚要再吃一顿，再加 1 只，约 900g。也可买冷冻鸡腿，提前放到冰箱化开。"],
+      ["干香菇","8–10 朵（或鲜香菇约 150g）","干货随时能买；也可用茶树菇代替，做法见「茶树菇焖鸡」。"],
+      ["西兰花","约 500–600g（1 大棵或 2 小棵）","买鲜的。"],
+      ["大米","生米约 270g","3 份午饭；当晚要吃饭再加约 90g。生米和冷冻米都能买。"],
+      ["土豆","1 个（约 150g，可选）","买鲜的，焖进鸡里更耐放。"],
+      ["青椒","1–2 个（可选）","复热后会变软，可少放或不放。"]
+    ],
+    steps:[
+      "大米淘洗后上电饭锅，煮饭和做菜同时进行。",
+      "干香菇提前泡发；鸡腿切块，可选焯水去沫；西兰花切小朵，盐水短泡。",
+      "按黄焖鸡做法焖 15–20 分钟。炒糖色对新手有点难，可用老抽上色代替。没有香菇时，用茶树菇同样焖。",
+      "另起锅把西兰花焯熟或蒸熟，蒜蓉爆香后拌匀；也可少放一点油和盐直接拌。",
+      "饭和菜都晾到不烫手（尽量 2 小时内完成），分成 3 个饭盒，每盒一份鸡、一份西兰花、一份饭，标上做饭日期。当晚要吃的那份可另外盛出热吃，不要从已分装的午饭盒里舀。",
+      "凉透后放进冰箱（≤4℃）。若有一批是留给下半周的，分装后直接冷冻。"
+    ],
+    store:"黄焖鸡：冷藏 3 天，也适合冷冻。米饭：冷藏 3 天，也很适合冷冻。蒜蓉西兰花：优先冷藏 3 天，冷冻后会更软，仍能吃。鱼虾不要放进这一套。",
+    reheat:"黄焖鸡和米饭一起加热，米饭再洒一点水，避免发干。西兰花也加几滴水，加热时间稍短，以免发黄。"+LUNCH_REHEAT_BASE,
+    swap:"不吃鸡：改用北豆腐 400–500g 或瘦猪肉约 500g，仍按焖煮做法，加香菇和同样的调味。没有西兰花：可换成包菜、胡萝卜或茄子炖土豆（可不放肉）。"
+  },
+  {
+    id:"B",
+    name:"方案 B · 西红柿牛腩饭",
+    blurb:"不用猪肉。牛腩和西红柿一锅收汁，很耐复热；再配西兰花和米饭。砂锅大约 90 分钟，有高压锅可以把炖肉缩短到 45 分钟左右。",
+    time:"约 90 分钟（高压锅约 60–70 分钟）",
+    tools:"电饭锅 + 一口炖锅或高压锅 + 一口锅做西兰花。",
+    pork:false,
+    freezeOk:true,
+    dishes:["西红柿牛腩","蒜蓉西兰花","米饭"],
+    tags:["蛋白质","蔬菜","碳水","脂类"],
+    shop:[
+      ["牛腩","500–600g","买鲜的或已切块的；冷冻牛腩需先放到冰箱化开。当晚再吃一顿用 700–800g。"],
+      ["西红柿","5–6 个（约 1–1.2kg）","买鲜的。"],
+      ["西兰花","约 500–600g","买鲜的。"],
+      ["大米","生米约 270g","3 份午饭；当晚要吃饭再加约 90g。"],
+      ["土豆","1–2 个（可选）","可和牛腩一起炖，更能带。"]
+    ],
+    steps:[
+      "牛腩切块，冷水下锅焯 2 分钟，冲洗干净。",
+      "葱姜、八角、料酒加水，把牛腩炖到筷子能插透（砂锅约 1 小时，高压锅约 45 分钟）。同时煮饭。",
+      "西红柿切块炒出红汁（有时间可去皮），下入牛腩和原汤，加盐、糖、生抽，收至中等粘稠。可同时下土豆块一起收汁。",
+      "另做蒜蓉西兰花。",
+      "晾到不烫手，2 小时内分成 3 个饭盒，标上做饭日期。多做的当晚热吃，不要动已经分好的午饭盒。",
+      "凉透后冷藏；留给下半周的直接冷冻。牛腩和米饭都适合冷冻。"
+    ],
+    store:"西红柿牛腩：冷藏 3 天，很适合冷冻。米饭：冷藏 3 天或冷冻。西兰花：优先冷藏。",
+    reheat:"牛腩连汤汁一起加热，米饭洒一点水。汤汁多时，加热后应烫手或微沸。"+LUNCH_REHEAT_BASE,
+    swap:"不吃牛肉：改用方案 A 的鸡腿，或用北豆腐 400–500g 按同样的西红柿收汁做法焖。没有西兰花：可换成茄子、胡萝卜或包菜。"
+  },
+  {
+    id:"C",
+    name:"方案 C · 豆腐蛋汤配西兰花饭",
+    blurb:"更清淡、更好做：一锅西红柿豆腐蛋汤、一盘蒜蓉西兰花、一次把饭煮好。不用猪肉，大约 50–60 分钟。想更扛饿，可再做一块葱煎豆腐。",
+    time:"约 50–60 分钟",
+    tools:"电饭锅 + 一口汤锅 + 一口锅做西兰花（可先后共用）。",
+    pork:false,
+    freezeOk:true,
+    dishes:["西红柿豆腐蛋汤","蒜蓉西兰花","米饭"],
+    tags:["蛋白质","蔬菜","碳水","脂类","水"],
+    shop:[
+      ["西红柿","4 个（约 600–800g）","买鲜的。"],
+      ["北豆腐","1 块，约 400g","买鲜的，3 份午饭够用。想更扛饿再加 1 块做葱煎豆腐。"],
+      ["鸡蛋","3–4 个","买鲜的。是打进汤里的蛋花，不是整颗水煮蛋。"],
+      ["西兰花","约 500–600g","买鲜的。"],
+      ["大米","生米约 270g","3 份午饭；当晚要吃饭再加约 90g。"]
+    ],
+    steps:[
+      "先煮饭。",
+      "按西红柿豆腐蛋汤做成稍浓一点的汤，更好分装、也不容易洒。鸡蛋打散淋进汤里，不要做成整颗蛋。",
+      "另做蒜蓉西兰花。想加葱煎豆腐，就在这步多煎一块豆腐。",
+      "每盒一份饭、一份西兰花、一份汤。汤用单独密封盒或防漏格子，避免泡烂米饭。2 小时内晾凉并标上做饭日期。",
+      "凉透后冷藏。汤和米饭都可以冷冻；西兰花优先冷藏。豆腐汤解冻后口感会稍变，但仍能吃，解冻后 1 天内加热一次吃完。"
+    ],
+    store:"西红柿豆腐蛋汤：冷藏 3 天，可以冷冻（豆腐质地会变）。米饭：冷藏 3 天或冷冻。西兰花：优先冷藏 3 天。不要用微波炉加热整颗蛋；如果另带茶叶蛋，只用开水泡热。",
+    reheat:"汤和饭分开加热更不容易洒。汤要加热到烫手或微沸，中途搅拌。米饭洒一点水。"+LUNCH_REHEAT_BASE,
+    swap:"想增加蛋白质：加葱煎豆腐，或改用方案 A 的鸡腿。不吃鸡蛋：汤里只放豆腐，蛋白质仍然够用，也可再加北豆腐。没有西兰花：可换成清蒸南瓜或茄子炖土豆（可不放肉）。"
+  }
+];
+
+var LUNCH_PROTEINS=[
+  {id:"鸡肉",label:"鸡腿 / 鸡胸"},
+  {id:"牛肉",label:"牛肉 / 牛腩"},
+  {id:"猪肉",label:"瘦猪肉"},
+  {id:"排骨",label:"排骨"},
+  {id:"鸡蛋",label:"鸡蛋"},
+  {id:"豆腐",label:"豆腐"}
+];
+var LUNCH_VEGS=[
+  {id:"西兰花",label:"西兰花"},
+  {id:"西红柿",label:"西红柿"},
+  {id:"土豆",label:"土豆"},
+  {id:"胡萝卜",label:"胡萝卜"},
+  {id:"包菜",label:"包菜"},
+  {id:"茄子",label:"茄子"},
+  {id:"豆角",label:"豆角"},
+  {id:"香菇",label:"香菇"},
+  {id:"茶树菇",label:"茶树菇"},
+  {id:"南瓜",label:"南瓜"},
+  {id:"白菜",label:"白菜"}
+];
+var LUNCH_STAPLES=[
+  {id:"米饭",label:"米饭"},
+  {id:"面条",label:"面条"},
+  {id:"红薯",label:"红薯"}
+];
+
+var lunchBuild={protein:"鸡肉",veg1:"西兰花",veg2:"",staple:"米饭",storage:"fridge"};
+
+function loadLunch(){
+  try{
+    var raw=localStorage.getItem(LUNCH_KEY);
+    if(!raw)return;
+    var o=JSON.parse(raw);
+    if(!o)return;
+    if(o.protein)lunchBuild.protein=o.protein;
+    if(typeof o.veg1==="string")lunchBuild.veg1=o.veg1;
+    if(typeof o.veg2==="string")lunchBuild.veg2=o.veg2;
+    if(o.staple)lunchBuild.staple=o.staple;
+    if(o.storage==="freeze"||o.storage==="fridge")lunchBuild.storage=o.storage;
+  }catch(e){}
+}
+function saveLunch(){
+  try{localStorage.setItem(LUNCH_KEY,JSON.stringify(lunchBuild));}catch(e){}
+}
+
+function lunchDishBlock(names){
+  return names.map(function(n){
+    var d=byName(n);
+    if(!d)return "<li>"+esc(n)+"</li>";
+    return "<li><b>"+esc(d.n)+"</b> · "+tagPills(plateTags(d))+" · 约 "+d.t+" 分钟<br><span class=\"note\">主要食材："+esc(d.ing)+" · "+dishLinks(d)+"</span></li>";
+  }).join("");
+}
+
+function renderLunchPlan(plan){
+  var shop="<ul class=\"shop\">"+plan.shop.map(function(row){
+    return "<li><b>"+esc(row[0])+"</b>　"+esc(row[1])+"<div class=\"note\">"+esc(row[2])+"</div></li>";
+  }).join("")+"<li class=\"note\">家里常备、不必专门买：食用油、盐、酱油、醋、糖、料酒、淀粉、葱姜蒜、白胡椒。有八角、蚝油更好，没有也能做。</li></ul>";
+  var steps="<ol class=\"steps\">"+plan.steps.map(function(s){return "<li><div class=\"sd\">"+esc(s)+"</div></li>";}).join("")+"</ol>";
+  var dishNames=plan.dishes.map(function(n){var d=byName(n);return d?d.n:n;}).join("、");
+  return '<article class="card plan-card" id="lunchPlan'+esc(plan.id)+'" data-plan="'+esc(plan.id)+'">'
+    +"<h3>"+esc(plan.name)+"</h3>"
+    +'<div class="plan-meta">'+esc(plan.blurb)+"</div>"
+    +"<div>"+plan.tags.map(function(t){return pill(t,t==="蛋白质"||t==="蔬菜"?"ok":(t==="碳水"?"neutral":"warn"));}).join(" ")+"</div>"
+    +'<div class="props">'
+    +'<div class="p"><div class="k">搭配菜品</div><div class="v">'+esc(dishNames)+(plan.pork?"":"（不含猪肉）")+"</div></div>"
+    +'<div class="p"><div class="k">预估用时</div><div class="v">'+esc(plan.time)+"。"+esc(plan.tools)+"</div></div>"
+    +'<div class="p"><div class="k">产量</div><div class="v">3 份午饭。可以多做当晚一顿，但要另外盛出，不要从已分装的午饭盒里再舀。</div></div>'
+    +"</div>"
+    +"<h3 style=\"margin-top:16px\">购物清单（3 份午饭）</h3>"+shop
+    +"<h3 style=\"margin-top:16px\">一次做完 / 分装</h3>"+steps
+    +"<h3 style=\"margin-top:16px\">怎么保存</h3><p>"+esc(plan.store)+"</p>"
+    +"<h3 style=\"margin-top:16px\">怎么加热</h3><p>"+esc(plan.reheat)+"</p>"
+    +"<h3 style=\"margin-top:16px\">食材替换</h3><p>"+esc(plan.swap)+"</p>"
+    +"<h3 style=\"margin-top:16px\">菜谱链接</h3><ol>"+lunchDishBlock(plan.dishes)+"</ol>"
+    +"</article>";
+}
+
+function renderLunchPlans(which){
+  var plan=null,i;
+  for(i=0;i<LUNCH_PLANS.length;i++){if(LUNCH_PLANS[i].id===which){plan=LUNCH_PLANS[i];break;}}
+  if(!plan)plan=LUNCH_PLANS[0];
+  $("lunchPlan").innerHTML=renderLunchPlan(plan);
+  var tabs=$("lunchPlanTabs");
+  if(tabs){
+    tabs.querySelectorAll("button").forEach(function(b){
+      var on=b.getAttribute("data-v")===plan.id;
+      b.className=on?"on":"";
+      b.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+}
+
+function pickProteinDish(protein,vegs){
+  var has=function(n){return vegs.indexOf(n)>=0;};
+  if(protein==="鸡肉"){
+    if(has("茶树菇"))return "茶树菇焖鸡";
+    return "黄焖鸡";
+  }
+  if(protein==="牛肉"){
+    if(has("西红柿"))return "西红柿牛腩";
+    return "西红柿土豆炖牛肉";
+  }
+  if(protein==="排骨"){
+    if(has("土豆"))return "土豆炖排骨";
+    return "玉米排骨汤";
+  }
+  if(protein==="猪肉"){
+    if(has("茄子")||has("土豆"))return "茄子炖土豆";
+    if(has("西红柿"))return "鱼香肉丝";
+    return "青椒土豆炒肉";
+  }
+  if(protein==="鸡蛋"){
+    if(has("西红柿"))return "西红柿炒鸡蛋";
+    return "鸡蛋羹";
+  }
+  if(protein==="豆腐"){
+    if(has("西红柿"))return "西红柿豆腐蛋汤";
+    if(has("白菜"))return "白菜豆腐汤";
+    return "葱煎豆腐";
+  }
+  return "黄焖鸡";
+}
+
+function pickVegDish(veg,used){
+  var map={
+    "西兰花":"蒜蓉西兰花",
+    "茄子":"茄子炖土豆",
+    "土豆":"茄子炖土豆",
+    "南瓜":"清蒸南瓜",
+    "包菜":"手撕包菜",
+    "西红柿":"西红柿炒鸡蛋",
+    "白菜":"白菜豆腐汤",
+    "香菇":"菌菇汤",
+    "茶树菇":"茶树菇焖鸡"
+  };
+  var name=map[veg];
+  if(!name)return null;
+  if(used[name])return null;
+  return name;
+}
+
+function pickStapleDish(staple){
+  if(staple==="面条")return "汤面";
+  if(staple==="红薯")return "蒸红薯";
+  return "米饭";
+}
+
+function shopFor(name,qtyNote){
+  return {name:name,note:qtyNote||""};
+}
+
+function buildLunchCombo(){
+  var protein=lunchBuild.protein;
+  var vegs=[lunchBuild.veg1,lunchBuild.veg2].filter(Boolean);
+  var staple=lunchBuild.staple;
+  var storage=lunchBuild.storage;
+  var main=pickProteinDish(protein,vegs);
+  var used={};used[main]=1;
+  var vegDishes=[],i,vd,v;
+  for(i=0;i<vegs.length;i++){
+    v=vegs[i];
+    vd=pickVegDish(v,used);
+    if(vd){vegDishes.push(vd);used[vd]=1;}
+  }
+  if(!vegDishes.length && vegs.indexOf("西兰花")<0){
+    /* still add a sturdy veg if the main doesn't cover greens */
+    if(!used["蒜蓉西兰花"] && vegs.length){
+      /* carrot / beans / cabbage may only go into the braise */
+    }
+  }
+  var stapleDish=pickStapleDish(staple);
+  var names=[main].concat(vegDishes);
+  if(names.indexOf(stapleDish)<0)names.push(stapleDish);
+
+  /* unique */
+  var seen={},list=[];
+  names.forEach(function(n){if(n&&!seen[n]){seen[n]=1;list.push(n);}});
+
+  var shopMap={},order=[];
+  function addShop(item,note){
+    if(!item)return;
+    if(PANTRY[item])return;
+    if(!shopMap[item]){shopMap[item]=note||"";order.push(item);}
+  }
+  /* protein amounts */
+  var protShop={
+    "鸡肉":["鸡腿或鸡胸","约 700g，买鲜的或冷冻（冷冻的先放到冰箱化开）"],
+    "牛肉":["牛腩或牛肉","约 500–600g，买鲜的或冷冻"],
+    "猪肉":["瘦猪肉","约 450–500g，买鲜的"],
+    "排骨":["排骨","约 600–700g，买鲜的"],
+    "鸡蛋":["鸡蛋","6 个左右（3 份午饭；做汤或炒蛋，不要做成整颗蛋去微波）"],
+    "豆腐":["北豆腐","约 400–500g（1–2 块），买鲜的"]
+  };
+  if(protShop[protein])addShop(protShop[protein][0],protShop[protein][1]);
+  vegs.forEach(function(v){
+    if(v==="香菇")addShop("香菇","干香菇 8–10 朵，或鲜香菇约 150g");
+    else if(v==="茶树菇")addShop("茶树菇","干茶树菇约 80–100g，提前泡发；也可用香菇代替");
+    else if(v==="西红柿")addShop("西红柿","4–6 个，买鲜的");
+    else if(v==="西兰花")addShop("西兰花","约 500–600g，买鲜的");
+    else if(v==="土豆")addShop("土豆","2–3 个，买鲜的");
+    else if(v==="茄子")addShop("茄子","2–3 个，买鲜的");
+    else if(v==="胡萝卜")addShop("胡萝卜","2 根，买鲜的，可直接焖进主菜");
+    else if(v==="包菜")addShop("包菜","半颗到 1 颗，买鲜的");
+    else if(v==="豆角")addShop("豆角","约 300–400g，买鲜的，可和主菜一起焖");
+    else if(v==="南瓜")addShop("南瓜","约 500g，买鲜的");
+    else if(v==="白菜")addShop("白菜","约半颗，买鲜的，宜煮汤或焖，不要只做清炒叶菜");
+  });
+  if(staple==="米饭")addShop("大米","生米约 270g，3 份午饭；也可买真空熟米饭应急，仍要热透");
+  if(staple==="面条")addShop("挂面","约 300g，3 份午饭");
+  if(staple==="红薯")addShop("红薯","约 750g–1kg（3 份），买鲜的，很适合冷冻");
+  /* mushrooms for 黄焖鸡 if not chosen */
+  if(main==="黄焖鸡"&&!shopMap["香菇"]&&!shopMap["茶树菇"])addShop("香菇","干香菇 8–10 朵（黄焖鸡常用）；也可用茶树菇");
+  if(main==="西红柿牛腩"||main==="西红柿土豆炖牛肉"){
+    if(!shopMap["西红柿"])addShop("西红柿","5–6 个，买鲜的");
+  }
+
+  var parts=list.map(function(n){return byName(n);}).filter(Boolean);
+  var ids=[];
+  parts.forEach(function(d){(d.f||[]).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id);});});
+  if(ids.indexOf("oil")<0)ids.push("oil");
+  var cov=nutsOf(ids);
+  var tags=NUTS.filter(function(x){return cov.indexOf(x.k)>=0;}).map(function(x){return NUT_NAME[x.k];});
+  var miss=NUTS.filter(function(x){return cov.indexOf(x.k)<0;});
+  var missNote=miss.length?("还缺："+miss.map(function(x){return x.name+"（"+SUG[x.k]+"）";}).join("；")):"七大营养素里，这一餐常见的几类都覆盖到了。水果和奶类仍建议在一天里另外补上。";
+
+  var freezeWell=["黄焖鸡","茶树菇焖鸡","西红柿牛腩","西红柿土豆炖牛肉","土豆炖排骨","米饭","蒸红薯","玉米排骨汤","西红柿豆腐蛋汤","菌菇汤","白菜豆腐汤"];
+  var fridgePrefer=["蒜蓉西兰花","葱煎豆腐","手撕包菜","清蒸南瓜","鸡蛋羹","西红柿炒鸡蛋"];
+  var storeBits=[];
+  list.forEach(function(n){
+    if(freezeWell.indexOf(n)>=0)storeBits.push(n+"：冷藏 3 天，也适合冷冻");
+    else if(fridgePrefer.indexOf(n)>=0)storeBits.push(n+"：优先冷藏 3 天，冷冻后口感会变差");
+    else storeBits.push(n+"：按剩菜冷藏 3 天；汤、焖炖类可以冷冻");
+  });
+  if(protein==="鱼"||protein==="虾")storeBits.push("水产请在 1–2 天内吃完，或做好后冷冻，不要按 3 天冷藏来安排。");
+
+  var reheat="米饭、面条、红薯加热时都加一点水。炒菜类（如青椒土豆炒肉、鱼香肉丝）复热后会干一些，多留汤汁或加热时加一点水。"+LUNCH_REHEAT_BASE;
+  if(list.indexOf("鸡蛋羹")>=0||list.indexOf("西红柿炒鸡蛋")>=0){
+    reheat="蛋羹和炒蛋可以微波，但要搅拌、加热至热透；不要把整颗蛋放进微波炉。"+reheat;
+  }
+  var storeText=storage==="freeze"
+    ?("你选择了冷冻。分装后直接冷冻，吃前一天放到冰箱化开，解冻后 1 天内吃完，只加热一次。"+storeBits.join("。")+"。")
+    :("你选择了冷藏。2 小时内入冰箱，≤4℃，3 天内吃完，饭盒写上做饭日期。想做下半周，把那一批直接冷冻。"+storeBits.join("。")+"。");
+
+  var caution=[];
+  if(list.indexOf("手撕包菜")>=0||list.indexOf("青椒土豆炒肉")>=0||list.indexOf("鱼香肉丝")>=0){
+    caution.push("清炒、滑炒类复热后口感会差一些，尽量多留一点汤汁。绿叶菜清炒和酥炸不适合作为 3 天带饭主力。");
+  }
+  if(staple==="面条")caution.push("面条容易吸汤变软：可以汤和面分开装，或面稍煮硬一点再分装。公司有开水时，也可只带浇头，面到公司再烫。");
+  if(vegs.indexOf("豆角")>=0||vegs.indexOf("胡萝卜")>=0){
+    caution.push("胡萝卜、豆角没有单独成菜时，切块和主菜一起焖即可，同样耐放。");
+  }
+
+  return {
+    names:list,
+    shop:order.map(function(item){return [item,shopMap[item]];}),
+    tags:tags,
+    missNote:missNote,
+    store:storeText,
+    reheat:reheat,
+    caution:caution,
+    storage:storage,
+    protein:protein,
+    vegs:vegs,
+    staple:staple
+  };
+}
+
+function renderLunchBuild(){
+  var c=buildLunchCombo();
+  var shop="<ul class=\"shop\">"+c.shop.map(function(row){
+    return "<li><b>"+esc(row[0])+"</b>　"+esc(row[1])+"</li>";
+  }).join("")+"<li class=\"note\">家里常备、不必专门买：食用油、盐、酱油、醋、糖、料酒、淀粉、葱姜蒜。</li></ul>";
+  var extra=c.caution.length?"<p class=\"note\">"+esc(c.caution.join(""))+"</p>":"";
+  $("lunchBuildOut").innerHTML='<div class="combo-card" id="lunchBuildCard"><h3>3 天午饭搭配</h3><ol>'
+    +lunchDishBlock(c.names)+"</ol><div>本餐覆盖："+tagPills(c.tags)+'</div><div class="combo-note">'+esc(c.missNote)+"</div>"
+    +extra
+    +"<h3 style=\"margin-top:14px\">购物清单（3 份午饭）</h3>"+shop
+    +"<h3 style=\"margin-top:14px\">怎么保存</h3><p>"+esc(c.store)+"</p>"
+    +"<h3 style=\"margin-top:14px\">怎么加热</h3><p>"+esc(c.reheat)+"</p></div>";
+}
+
+$("lunchBuyChips").innerHTML=LUNCH_BUY.map(function(x){return "<span>"+esc(x)+"</span>";}).join("");
+$("lunchPlanTabs").innerHTML=LUNCH_PLANS.map(function(p){
+  return '<button type="button" data-v="'+esc(p.id)+'">'+esc(p.name)+"</button>";
+}).join("");
+$("lunchPlanTabs").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-v]");if(!b)return;
+  renderLunchPlans(b.getAttribute("data-v"));
+  goTo("lunchPlan");
+});
+renderLunchPlans("A");
+
+loadLunch();
+$("lunchProtein").innerHTML=LUNCH_PROTEINS.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.label)+"</option>";}).join("");
+$("lunchProtein").value=lunchBuild.protein;
+$("lunchVeg1").innerHTML=LUNCH_VEGS.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.label)+"</option>";}).join("");
+$("lunchVeg1").value=lunchBuild.veg1||"西兰花";
+$("lunchVeg2").innerHTML='<option value="">不需要</option>'+LUNCH_VEGS.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.label)+"</option>";}).join("");
+$("lunchVeg2").value=lunchBuild.veg2||"";
+$("lunchStaple").innerHTML=LUNCH_STAPLES.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.label)+"</option>";}).join("");
+$("lunchStaple").value=lunchBuild.staple||"米饭";
+segmented($("lunchStoreSeg"),[{value:"fridge",label:"冷藏（3 天内吃完）"},{value:"freeze",label:"冷冻（提前做下半周）"}],lunchBuild.storage,function(v){
+  lunchBuild.storage=v;saveLunch();
+});
+["lunchProtein","lunchVeg1","lunchVeg2","lunchStaple"].forEach(function(id){
+  $(id).addEventListener("change",function(){
+    lunchBuild.protein=$("lunchProtein").value;
+    lunchBuild.veg1=$("lunchVeg1").value;
+    lunchBuild.veg2=$("lunchVeg2").value;
+    lunchBuild.staple=$("lunchStaple").value;
+    saveLunch();
+  });
+});
+$("lunchBuildBtn").addEventListener("click",function(){
+  lunchBuild.protein=$("lunchProtein").value;
+  lunchBuild.veg1=$("lunchVeg1").value;
+  lunchBuild.veg2=$("lunchVeg2").value;
+  lunchBuild.staple=$("lunchStaple").value;
+  saveLunch();
+  renderLunchBuild();
+  goTo("lunchBuildOut");
+});
+/* restore last combo preview if we have stored selections */
+renderLunchBuild();
+
 })();
 </script>
 </body>

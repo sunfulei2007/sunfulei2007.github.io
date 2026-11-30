@@ -178,7 +178,27 @@ test('public memoir text has no Work label or private details', async () => {
     const plain = page.replaceAll('一家装修公司', '').replaceAll('齐鲁商会', '');
     expect(plain).not.toContain('家装');
     expect(plain).not.toContain('鲁商');
+    expect(page).not.toContain('老娘');
+    expect(page).not.toContain('娘娘');
+    expect(page).not.toContain('初恋');
+    expect(page).not.toContain('点此');
   }
+  expect(html).toContain('姥娘就是姥姥');
+  expect(html).toContain('姥娘家');
+  expect(html).toContain('三大娘');
+  expect(html).toContain('新白娘子传奇');
+  expect(html).toContain('婶子、大娘');
+  expect(home.replace(/<[^>]+>/g, '')).toContain('姥娘就是姥姥');
+  expect(home).toContain('第七次人口普查口径');
+  expect(html).not.toContain('口径');
+  expect(html).not.toContain('不写死');
+  expect(html).toContain('id="emo-people"');
+  expect(html).not.toContain('id="person-qq"');
+  expect(html).not.toContain('href="#person-qq"');
+  expect(html).not.toContain('>CAD</a>');
+  expect(html).not.toContain('>IC</a>');
+  expect(html).not.toContain('>B218</a>');
+  expect(html).not.toContain('>老板</a>');
 });
 
 test('education deeplink, stages, and no raw names', async ({ page }) => {
@@ -231,6 +251,112 @@ test('education deeplink, stages, and no raw names', async ({ page }) => {
   const primaryTop = await page.locator('#edu-primary').evaluate((el) => Math.round(el.getBoundingClientRect().top));
   expect(primaryTop).toBeGreaterThan(-8);
   expect(primaryTop).toBeLessThan(80);
+  const stageSize = await page.locator('#edu-primary h2').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  const chapterSize = await page.locator('#panel-education h3', { hasText: '午饭和提篮' }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(stageSize).toBeGreaterThan(chapterSize + 8);
+  await expect(page.locator('#edu-primary h2')).toHaveText('小学');
+  await expect(page.locator('#edu-junior h2')).toHaveText('初中');
+  await expect(page.locator('#edu-high h2')).toHaveText('高中');
+  await expect(page.locator('#edu-college h2')).toHaveText('大学');
+  await expect(page.locator('#edu-later h2')).toHaveText('毕业后学习');
+  await expect(page.getByRole('heading', { name: '山上的那些年' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('people index, kinship word, and cross-volume hashes', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  await page.addInitScript(() => {
+    window.__panelPaint = [];
+    const sample = () => {
+      const root = document.documentElement;
+      if (!root || !root.classList.contains('gate-open')) return;
+      const shown = ['work', 'education', 'qinggan', 'aihao'].filter((id) => {
+        const el = document.getElementById('panel-' + id);
+        return el && getComputedStyle(el).display !== 'none';
+      });
+      const key = shown.join(',');
+      if (window.__panelPaint[window.__panelPaint.length - 1] !== key) window.__panelPaint.push(key);
+    };
+    const boot = () => {
+      sample();
+      new MutationObserver(sample).observe(document.documentElement, {
+        attributes: true,
+        subtree: true,
+        attributeFilter: ['class', 'hidden'],
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  });
+  await arm(page);
+  await page.goto('/memoir/#education');
+  await unlock(page);
+  await expect(page.locator('#panel-education')).toBeVisible();
+  await expect(page.locator('#panel-work')).toBeHidden();
+  await expect.poll(async () => page.evaluate(() => window.__panelPaint.length)).toBeGreaterThan(0);
+  const eduPaint = await page.evaluate(() => window.__panelPaint);
+  for (const shown of eduPaint) expect(shown).toBe('education');
+
+  await page.goto('/memoir/#work');
+  await expect(page.locator('#panel-work')).toBeVisible();
+  await expect(page.locator('#panel-education')).toBeHidden();
+  await expect(page.locator('#panel-qinggan')).toBeHidden();
+  const workPaint = await page.evaluate(() => window.__panelPaint);
+  expect(workPaint.length).toBeGreaterThan(0);
+  for (const shown of workPaint) expect(shown.split(',').filter(Boolean)).toHaveLength(1);
+  expect(workPaint[workPaint.length - 1]).toBe('work');
+
+  await page.goto('/memoir/#person-lj');
+  await expect(page.locator('#panel-qinggan')).toBeVisible();
+  await expect(page.locator('#panel-education')).toBeHidden();
+  await expect.poll(async () => page.locator('#person-lj').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeLessThan(140);
+  const ljTop = await page.locator('#person-lj').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  expect(ljTop).toBeGreaterThan(-8);
+
+  await page.goto('/memoir/#edu-primary');
+  await expect(page.locator('#panel-education')).toBeVisible();
+  await expect(page.locator('#panel-qinggan')).toBeHidden();
+  await expect.poll(async () => page.locator('#edu-primary').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeLessThan(80);
+
+  await page.locator('#panel-education a[href="#person-lj"]').first().click();
+  await expect(page).toHaveURL(/#person-lj$/);
+  await expect(page.locator('#panel-qinggan')).toBeVisible();
+  await expect(page.locator('#panel-education')).toBeHidden();
+  await expect(page.locator('#panel-work')).toBeHidden();
+  await expect.poll(async () => page.locator('#person-lj').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeLessThan(140);
+
+  await page.locator('#person-lj a[href="#edu-high"]').click();
+  await expect(page).toHaveURL(/#edu-high$/);
+  await expect(page.locator('#panel-education')).toBeVisible();
+  await expect(page.locator('#panel-qinggan')).toBeHidden();
+  await expect.poll(async () => page.locator('#edu-high').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeLessThan(140);
+
+  await page.getByRole('tab', { name: '情感' }).click();
+  await page.locator('.emo-nav button').first().click();
+  await expect(page.locator('.emo-nav button').first()).toHaveText('与我有关的一些人');
+  await expect(page.locator('#emo-people')).toBeVisible();
+  await expect(page.locator('#panel-qinggan')).toContainText('家里的人');
+  await expect(page.locator('#panel-qinggan')).toContainText('同学与老师');
+  await expect(page.locator('#panel-qinggan')).toContainText('友情与爱情');
+  await expect(page.locator('#panel-qinggan')).toContainText('高中到大学：与 LJ');
+  await expect(page.locator('#panel-qinggan')).toContainText('毕业以后');
+  await expect(page.locator('#panel-qinggan')).toContainText('与赵媛媛');
+  await expect(page.locator('#person-laoniang')).toContainText('姥娘就是姥姥');
+  await expect(page.locator('#person-zhaoyuanyuan')).toContainText('赵媛媛');
+  await expect(page.locator('#person-sunjiayan')).toContainText('孙嘉妍');
+  await expect(page.locator('#person-qq')).toHaveCount(0);
+  const peopleText = await page.locator('#emo-people').innerText();
+  expect(peopleText).not.toContain('初恋');
+  expect(peopleText).not.toContain('待补充');
+  expect(peopleText).not.toContain('老娘');
+  expect(peopleText).not.toContain('娘娘');
+  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_people_desktop.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.emo-nav button').first().click();
+  const peopleOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(peopleOverflow).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_people_mobile.png') });
   expect(errors).toEqual([]);
 });
 
@@ -322,7 +448,7 @@ test('sticky volume tabs, anchors, and back to top on desktop', async ({ page })
   expect(button.overlap).toBe(false);
   expect(button.overflow).toBeLessThanOrEqual(1);
   await expect(page.locator('#edu-college')).toBeVisible();
-  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_education_scrolled_desktop.png') });
+  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_study_scrolled_desktop.png') });
 
   await page.locator('.edu-nav button', { hasText: '初中' }).click();
   await expectAnchorClear(page, '#edu-junior');
@@ -330,15 +456,15 @@ test('sticky volume tabs, anchors, and back to top on desktop', async ({ page })
   await expect(page.locator('#panel-qinggan')).toBeVisible();
   await expect(page.locator('#panel-education')).toBeHidden();
   await expect(page).toHaveURL(/\/memoir\/#qinggan$/);
-  const family = await page.locator('#emo-family').evaluate((el) => {
+  const people = await page.locator('#emo-people').evaluate((el) => {
     const r = el.getBoundingClientRect();
     const bar = document.querySelector('.tabs').getBoundingClientRect().bottom;
     return { top: r.top, bottom: r.bottom, bar, vh: window.innerHeight };
   });
-  expect(family.top).toBeGreaterThanOrEqual(family.bar - 2);
-  expect(family.bottom).toBeLessThanOrEqual(family.vh + 2);
-  await page.locator('.emo-nav button', { hasText: '与 LJ' }).click();
-  await expectAnchorClear(page, '#emo-lj');
+  expect(people.top).toBeGreaterThanOrEqual(people.bar - 2);
+  expect(people.bottom).toBeLessThanOrEqual(people.vh + 2);
+  await page.locator('.emo-nav button', { hasText: '家里的人' }).click();
+  await expectAnchorClear(page, '#emo-family');
 
   await page.getByRole('tab', { name: '工作' }).click();
   await expect(page.locator('#panel-work')).toBeVisible();
@@ -398,7 +524,7 @@ test('sticky volume tabs and back to top on a phone', async ({ page }) => {
   expect(phone.btnRight).toBeLessThanOrEqual(phone.vw - 8);
   expect(phone.btnBottom).toBeLessThanOrEqual(phone.vh - 8);
   expect(phone.overflow).toBeLessThanOrEqual(1);
-  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_education_scrolled_mobile.png') });
+  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_study_scrolled_mobile.png') });
 
   await page.locator('.edu-nav button', { hasText: '高中' }).click();
   await expectAnchorClear(page, '#edu-high');
@@ -456,7 +582,7 @@ test('homepage timeline has a back to top control', async ({ page }) => {
   expect(homeBox.y).toBeGreaterThan(900 * 0.6);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
-  await page.screenshot({ path: path.join(ARTIFACTS, 'home_scrolled_back_to_top.png') });
+  await page.screenshot({ path: path.join(ARTIFACTS, 'home_timeline_scrolled.png') });
   await page.locator('#toTop').click();
   await page.waitForFunction(() => window.scrollY < 4);
   await expect(page.locator('#toTop')).toBeHidden();
