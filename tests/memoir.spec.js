@@ -86,7 +86,9 @@ test('tabs, deeplinks, and only confirmed facts', async ({ page }) => {
   await expect(page.locator('#panel-work')).toContainText('2019 年 5 月 31 日');
   await expect(page.locator('#panel-work')).toContainText('这批材料未记载评审结果');
   await expect(page.locator('#y2026')).toContainText('知新楼 B218');
-  await expect(page.locator('#y2026')).toContainText('后续过程待补充');
+  await expect(page.locator('#y2026')).toContainText('材料下单');
+  await expect(page.locator('#y2026')).toContainText('现场技术对接');
+  await expect(page.locator('#y2026')).not.toContainText('后续过程待补充');
   await expect(page.locator('#panel-work')).not.toContainText('尚未取得');
   await expect(page.locator('#panel-work')).not.toContainText('第一次完整');
   await expect(page.getByRole('link', { name: '前半生' }).first()).toHaveAttribute('href', '/#timeline');
@@ -149,7 +151,7 @@ test('public memoir text has no Work label or private details', async () => {
   expect(html).not.toContain('未上线');
   expect(html).not.toContain('未加密');
   expect(home).not.toContain('>Work<');
-  for (const word of ['受伤', '轻伤', '东悦府', '回款', '尾款', '质保', '投诉', '万元', '娜娜', '留级', '悦江', '中国人寿', '2010.11', '尚未取得', '第一次完整', '在东营待了一个多月', '平面设计', '不要写', '供首页', '编辑注', '核对']) {
+  for (const word of ['受伤', '轻伤', '东悦府', '回款', '尾款', '质保', '投诉', '万元', '娜娜', '留级', '悦江', '中国人寿', '2010.11', '尚未取得', '第一次完整', '在东营待了一个多月', '平面设计', '不要写', '供首页', '编辑注', '核对', '不写死']) {
     expect(html, word).not.toContain(word);
     expect(home, word).not.toContain(word);
   }
