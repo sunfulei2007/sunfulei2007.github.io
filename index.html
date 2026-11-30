@@ -152,6 +152,15 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
 }
 .to-memoir{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:8px 0 0;color:var(--ink2);font-size:14px}
 .to-memoir a{font-family:var(--serif);font-weight:900;letter-spacing:.12em;font-size:18px;color:var(--lamp2);border-bottom:1px dashed rgba(255,213,146,.5)}
+.to-top{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:rgba(24,32,45,.94);color:var(--lamp2);box-shadow:0 10px 22px -14px rgba(0,0,0,.9);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.to-top:hover{border-color:rgba(255,213,146,.42);background:#1c2636}
+.to-top:focus-visible{outline:2px solid var(--lamp2);outline-offset:3px}
+.to-top[hidden]{display:none !important}
+html:not(.gate-open) .to-top{display:none !important}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .to-top{transition:none}
+}
 </style>
 <link rel="stylesheet" href="/gate.css">
 <script src="/gate.js"></script>
@@ -284,6 +293,7 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
   </div>
 </div>
 <footer>© <span id="yr">2026</span> 孙福磊 · sunfulei.com<br>本页数字由浏览器按出生日期实时计算，不收集任何访问数据。</footer>
+<button type="button" class="to-top" id="toTop" hidden aria-label="返回顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <script>
 (function(){
@@ -306,6 +316,31 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
   function tick(){var ms=new Date()-BIRTH;$('hours').innerHTML=f(ms/36e5)+' <small style="font-size:12px;font-weight:400;color:#857F78">小时</small>';$('secs').textContent=f(ms/1e3);}
   day();tick();var last=new Date().toDateString();
   setInterval(function(){var d=new Date().toDateString();if(d!==last){last=d;day()}tick()},1000);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('toTop');
+  if (!btn) return;
+  function limit() {
+    return Math.max(320, Math.min(520, Math.round(window.innerHeight * 0.45)));
+  }
+  function sync() {
+    var open = document.documentElement.classList.contains('gate-open');
+    btn.hidden = !open || window.scrollY <= limit();
+  }
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var heading = document.querySelector('h1');
+    if (heading && !heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    if (heading) {
+      try { heading.focus({ preventScroll: true }); } catch (e) {}
+    }
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
 })();
 </script>
 </body>

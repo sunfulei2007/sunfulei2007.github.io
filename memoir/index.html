@@ -20,6 +20,7 @@ html.gate-open .gate-root{display:none!important}
   --lamp:#F2B661;--lamp2:#FFD592;--ember:#E5894A;--rose:#F0B4B0;
   --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   --sans:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --tabs-h:58px;--years-h:52px;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg0);line-height:1.75;-webkit-font-smoothing:antialiased;
@@ -34,19 +35,19 @@ a:hover{text-decoration:underline}
 .home{font-size:14px;color:var(--ink2)}
 h1{margin:22px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter-spacing:.14em;line-height:1.25;
   background:linear-gradient(100deg,#FFE9BE,var(--lamp) 50%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{margin:12px 0 0;color:var(--ink2);font-size:15.5px;max-width:40em}
-.tabs{display:flex;gap:8px;margin:26px 0 0;flex-wrap:wrap}
+.lede{margin:12px 0 22px;color:var(--ink2);font-size:15.5px;max-width:40em}
+.tabs{position:sticky;top:0;z-index:6;display:flex;gap:8px;flex-wrap:wrap;margin:0 -28px;padding:max(6px,env(safe-area-inset-top)) 28px 8px;background:rgba(18,25,38,.97);box-shadow:0 1px 0 rgba(255,232,200,.09)}
 .tabs button,.years button{font:inherit;cursor:pointer}
 .tabs button{font-size:15px;color:var(--ink2);background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:999px;padding:8px 18px;min-height:44px}
 .tabs button[aria-selected="true"]{color:#24170E;background:linear-gradient(180deg,#F2A55E,#E0803F);border-color:transparent;font-weight:700}
 .tabs button:focus-visible,.years button:focus-visible{outline:2px solid var(--lamp2);outline-offset:3px}
-.panel{margin-top:22px}
+.panel{margin-top:22px;scroll-margin-top:calc(var(--tabs-h) + 12px)}
 .panel[hidden]{display:none}
 .role{margin:0 0 14px;color:var(--ink2);font-size:14.5px}
-.years{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:2;padding:10px 0;background:linear-gradient(180deg,rgba(18,25,38,.96),rgba(18,25,38,.88) 70%,transparent)}
+.years{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:var(--tabs-h);z-index:5;margin:0 -28px;padding:6px 28px 8px;background:rgba(18,25,38,.97);box-shadow:inset 0 1px 0 rgba(255,232,200,.08)}
 .years button{color:var(--lamp2);background:rgba(14,19,28,.72);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px}
-.stage{display:grid;grid-template-columns:148px minmax(0,1fr);gap:8px 22px;padding:8px 0 26px;scroll-margin-top:72px}
-.year{font-family:var(--serif);font-weight:900;font-size:28px;letter-spacing:.04em;color:var(--lamp2);line-height:1.2;position:sticky;top:64px}
+.stage{display:grid;grid-template-columns:148px minmax(0,1fr);gap:8px 22px;padding:8px 0 26px;scroll-margin-top:calc(var(--tabs-h) + var(--years-h) + 12px)}
+.year{font-family:var(--serif);font-weight:900;font-size:28px;letter-spacing:.04em;color:var(--lamp2);line-height:1.2;position:sticky;top:calc(var(--tabs-h) + var(--years-h) + 8px);z-index:1}
 .year small{display:block;margin-top:6px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--ember)}
 .stage-body h2{margin:0;font-family:var(--serif);font-size:26px;letter-spacing:.08em}
 .shift{margin:8px 0 0;color:var(--ink);font-size:15.5px}
@@ -77,8 +78,8 @@ h1{margin:22px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;lette
 .role-block p{margin:0 0 8px}
 .stage-body > p{margin:8px 0 0}
 .edu > h2{margin:0;font-family:var(--serif);font-size:28px;letter-spacing:.08em}
-.edu h3{margin:28px 0 0;font-family:var(--serif);font-size:22px;letter-spacing:.06em;scroll-margin-top:16px}
-.edu-phase{margin:46px 0 0;padding:20px 0 2px;border-top:1px solid rgba(242,182,97,.32);scroll-margin-top:12px}
+.edu h3{margin:28px 0 0;font-family:var(--serif);font-size:22px;letter-spacing:.06em;scroll-margin-top:calc(var(--tabs-h) + 12px)}
+.edu-phase{margin:46px 0 0;padding:20px 0 2px;border-top:1px solid rgba(242,182,97,.32);scroll-margin-top:calc(var(--tabs-h) + 12px)}
 .edu-phase:first-of-type{margin-top:4px;padding-top:2px;border-top:none}
 .edu-phase .edu-years{margin:0;color:var(--ember);font-size:13px;font-weight:700;letter-spacing:.16em}
 .edu-phase h2{margin:2px 0 0;font-family:var(--serif);font-weight:900;font-size:40px;letter-spacing:.14em;line-height:1.15;background:linear-gradient(100deg,#FFE9BE,var(--lamp) 52%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -91,15 +92,25 @@ a.who:hover{text-decoration:none;border-bottom-color:var(--lamp2)}
 .people-block{margin:20px 0 0}
 .people-block h4{margin:18px 0 0;font-family:var(--serif);font-size:16px;letter-spacing:.14em;color:var(--lamp2)}
 .people{list-style:none;margin:8px 0 0;padding:0}
-.people li{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px;scroll-margin-top:12px}
+.people li{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px;scroll-margin-top:calc(var(--tabs-h) + 12px)}
 .people .pn{font-weight:700;letter-spacing:.04em;color:var(--ink)}
 .addendum{margin-top:36px;padding:16px 18px 18px;border-radius:16px;border:1px solid rgba(242,182,97,.35);background:rgba(242,182,97,.06)}
 .addendum h3{margin-top:8px}
 footer{margin-top:28px;color:var(--ink3);font-size:13px}
+.to-top{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:rgba(24,32,45,.94);color:var(--lamp2);box-shadow:0 10px 22px -14px rgba(0,0,0,.9);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.to-top:hover{border-color:rgba(255,213,146,.42);background:#1c2636}
+.to-top:focus-visible{outline:2px solid var(--lamp2);outline-offset:3px}
+.to-top[hidden]{display:none !important}
+html:not(.gate-open) .to-top{display:none !important}
+@media (prefers-reduced-motion: reduce){
+  .to-top{transition:none}
+}
 @media (max-width:700px){
   .wrap{padding:0 16px 64px}
   h1{font-size:36px}
-  .stage{grid-template-columns:1fr;gap:4px}
+  .tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .years{position:static;top:auto;z-index:auto;margin:0;padding:8px 0 2px;background:transparent;box-shadow:none}
+  .stage{grid-template-columns:1fr;gap:4px;scroll-margin-top:calc(var(--tabs-h) + 12px)}
   .year{position:static;font-size:26px}
   .stage-body h2{font-size:22px}
   .shape div{grid-template-columns:1fr;gap:2px}
@@ -604,23 +615,66 @@ footer{margin-top:28px;color:var(--ink3);font-size:13px}
   </section>
   <footer>整段人生的里程碑仍在<a href="/#timeline">首页前半生</a>。</footer>
 </div>
+<button type="button" class="to-top" id="toTop" hidden aria-label="返回顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script>
 (function () {
   var order = ['work', 'education', 'qinggan', 'aihao'];
   var tabs = order.map(function (id) { return document.getElementById('tab-' + id); });
   var panels = order.map(function (id) { return document.getElementById('panel-' + id); });
+  var tablist = document.querySelector('.tabs');
   var pendingScroll = '';
+
+  function syncBars() {
+    if (!tablist || !tablist.getClientRects().length) return;
+    var h = tablist.getBoundingClientRect().height;
+    if (h < 8) return;
+    document.documentElement.style.setProperty('--tabs-h', h + 'px');
+    var years = document.querySelector('.years');
+    if (years && years.getClientRects().length) {
+      var yh = years.getBoundingClientRect().height;
+      if (yh > 8) document.documentElement.style.setProperty('--years-h', yh + 'px');
+    }
+  }
+  function stickyCover(el) {
+    var cover = 0;
+    if (tablist && tablist.getClientRects().length) cover += tablist.getBoundingClientRect().height;
+    var years = document.querySelector('.years');
+    if (!el || !years || !years.getClientRects().length) return cover;
+    if (getComputedStyle(years).position !== 'sticky') return cover;
+    var yearsTop = years.getBoundingClientRect().top + window.scrollY;
+    var yearsBottom = yearsTop + years.getBoundingClientRect().height;
+    var elTop = el.getBoundingClientRect().top + window.scrollY;
+    if (elTop >= yearsBottom - 1) cover += years.getBoundingClientRect().height;
+    return cover;
+  }
+  function alignPanel(id) {
+    var panel = document.getElementById('panel-' + id);
+    if (!panel) return;
+    syncBars();
+    var dest = Math.max(0, panel.getBoundingClientRect().top + window.scrollY - stickyCover(panel) - 10);
+    window.scrollTo(0, dest);
+  }
 
   function show(id, focus, keepHash) {
     if (order.indexOf(id) < 0) id = 'work';
+    var current = 'work';
+    order.forEach(function (key, i) {
+      if (tabs[i].getAttribute('aria-selected') === 'true') current = key;
+    });
+    var changed = current !== id;
     order.forEach(function (key, i) {
       var on = key === id;
       tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
       tabs[i].tabIndex = on ? 0 : -1;
       panels[i].hidden = !on;
     });
-    if (focus) document.getElementById('tab-' + id).focus();
+    if (focus) {
+      var tab = document.getElementById('tab-' + id);
+      try { tab.focus({ preventScroll: true }); } catch (e) { tab.focus(); }
+    }
     if (!keepHash && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    syncBars();
+    if (changed && !keepHash && window.scrollY > 48) alignPanel(id);
   }
 
   function panelFor(el) {
@@ -635,6 +689,7 @@ footer{margin-top:28px;color:var(--ink3);font-size:13px}
     var el = document.getElementById(id);
     if (!el || !el.scrollIntoView) return;
     if (!document.documentElement.classList.contains('gate-open')) return;
+    syncBars();
     el.scrollIntoView({ behavior: 'auto', block: 'start' });
   }
 
@@ -703,13 +758,42 @@ footer{margin-top:28px;color:var(--ink3);font-size:13px}
     });
   }
   window.addEventListener('hashchange', place);
+  window.addEventListener('resize', syncBars);
   var root = document.documentElement;
   if (window.MutationObserver) {
     new MutationObserver(function () {
       if (root.classList.contains('gate-open') && pendingScroll) scrollTo(pendingScroll);
     }).observe(root, { attributes: true, attributeFilter: ['class'] });
   }
+  syncBars();
   place();
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('toTop');
+  if (!btn) return;
+  function limit() {
+    return Math.max(320, Math.min(520, Math.round(window.innerHeight * 0.45)));
+  }
+  function sync() {
+    var open = document.documentElement.classList.contains('gate-open');
+    btn.hidden = !open || window.scrollY <= limit();
+  }
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var selected = document.querySelector('[role="tab"][aria-selected="true"]');
+    var heading = document.querySelector('h1');
+    var target = selected || heading;
+    if (heading && !selected && !heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    if (target) {
+      try { target.focus({ preventScroll: true }); } catch (e) {}
+    }
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
 })();
 </script>
 </body>
