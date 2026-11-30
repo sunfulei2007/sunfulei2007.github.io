@@ -18,6 +18,26 @@ async function unlock(page) {
   await expect(page.locator('#gate')).toBeHidden();
 }
 
+async function anchorClearance(page, selector) {
+  return page.locator(selector).evaluate((el) => {
+    const top = Math.round(el.getBoundingClientRect().top);
+    const tabs = document.querySelector('.tabs').getBoundingClientRect();
+    let cover = Math.round(tabs.bottom);
+    const years = document.querySelector('.years');
+    if (years && getComputedStyle(years).position === 'sticky') {
+      const y = years.getBoundingClientRect();
+      if (y.height > 0 && y.top >= -1 && y.top <= tabs.bottom + 6) cover = Math.max(cover, Math.round(y.bottom));
+    }
+    return { top, cover };
+  });
+}
+
+async function expectAnchorClear(page, selector) {
+  const box = await anchorClearance(page, selector);
+  expect(box.top + 1).toBeGreaterThanOrEqual(box.cover);
+  expect(box.top).toBeLessThan(box.cover + 28);
+}
+
 async function visibleGateText(page) {
   return page.locator('#gate').evaluate((el) => {
     function hidden(node) {
@@ -93,8 +113,7 @@ test('tabs, deeplinks, and only confirmed facts', async ({ page }) => {
   await expect(page.locator('#panel-work')).not.toContainText('第一次完整');
   await expect(page.getByRole('link', { name: '前半生' }).first()).toHaveAttribute('href', '/#timeline');
   await page.locator('.years button', { hasText: '2019–2020' }).click();
-  const yearTop = await page.locator('#y2020').evaluate((el) => Math.round(el.getBoundingClientRect().top));
-  expect(yearTop).toBeLessThan(90);
+  await expectAnchorClear(page, '#y2020');
 
   await page.getByRole('tab', { name: '情感' }).click();
   await expect(page.locator('#panel-qinggan')).toContainText('2014 年 2 月 10 日（农历正月十一）');
@@ -243,4 +262,214 @@ test.describe('memoir layout', () => {
     expect(overflow).toBeLessThanOrEqual(1);
     await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_timeline_mobile.png') });
   });
+});
+
+test('back to top stays out of the locked gate', async ({ page }) => {
+  await page.goto('/memoir/#education');
+  await expect(page.locator('#gate-form')).toBeVisible();
+  await expect(page.locator('#toTop')).toBeHidden();
+  await expect(page.locator('#gate-submit')).toBeVisible();
+  const blocking = await page.locator('#toTop').evaluate((el) => {
+    const style = getComputedStyle(el);
+    return style.display !== 'none' && style.visibility !== 'hidden' && style.pointerEvents !== 'none';
+  });
+  expect(blocking).toBe(false);
+});
+
+test('sticky volume tabs, anchors, and back to top on desktop', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  await arm(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/memoir/#education');
+  await unlock(page);
+  await expect(page.locator('#toTop')).toBeHidden();
+  await expect(page.locator('.edu-nav')).toHaveCSS('position', 'static');
+  await expect(page.locator('.emo-nav')).toHaveCSS('position', 'static');
+  await expect(page.locator('.years')).toHaveCSS('position', 'sticky');
+
+  await page.evaluate(() => {
+    const el = document.getElementById('edu-college');
+    const bar = document.querySelector('.tabs').getBoundingClientRect().height;
+    const y = el.getBoundingClientRect().top + window.scrollY - bar - 14;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  });
+  await expect(page.locator('#toTop')).toBeVisible();
+  await expect(page.locator('#toTop')).toHaveAttribute('aria-label', '返回顶部');
+  const stuck = await page.locator('.tabs').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  expect(stuck).toBeLessThanOrEqual(1);
+  const eduNavTop = await page.locator('.edu-nav').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  expect(eduNavTop).toBeLessThan(0);
+  const button = await page.locator('#toTop').evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const tabs = document.querySelector('.tabs').getBoundingClientRect();
+    const overlap = !(r.bottom < tabs.top || r.top > tabs.bottom || r.right < tabs.left || r.left > tabs.right);
+    return {
+      left: r.left,
+      right: r.right,
+      top: r.top,
+      bottom: r.bottom,
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+      overlap,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  expect(button.left).toBeGreaterThan(button.vw * 0.7);
+  expect(button.right).toBeLessThanOrEqual(button.vw - 8);
+  expect(button.bottom).toBeLessThanOrEqual(button.vh - 8);
+  expect(button.top).toBeGreaterThan(button.vh * 0.5);
+  expect(button.overlap).toBe(false);
+  expect(button.overflow).toBeLessThanOrEqual(1);
+  await expect(page.locator('#edu-college')).toBeVisible();
+  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_education_scrolled_desktop.png') });
+
+  await page.locator('.edu-nav button', { hasText: '初中' }).click();
+  await expectAnchorClear(page, '#edu-junior');
+  await page.getByRole('tab', { name: '情感' }).click();
+  await expect(page.locator('#panel-qinggan')).toBeVisible();
+  await expect(page.locator('#panel-education')).toBeHidden();
+  await expect(page).toHaveURL(/\/memoir\/#qinggan$/);
+  const family = await page.locator('#emo-family').evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const bar = document.querySelector('.tabs').getBoundingClientRect().bottom;
+    return { top: r.top, bottom: r.bottom, bar, vh: window.innerHeight };
+  });
+  expect(family.top).toBeGreaterThanOrEqual(family.bar - 2);
+  expect(family.bottom).toBeLessThanOrEqual(family.vh + 2);
+  await page.locator('.emo-nav button', { hasText: '与 LJ' }).click();
+  await expectAnchorClear(page, '#emo-lj');
+
+  await page.getByRole('tab', { name: '工作' }).click();
+  await expect(page.locator('#panel-work')).toBeVisible();
+  await page.locator('.years button', { hasText: '2024–2025' }).click();
+  await expectAnchorClear(page, '#y2025');
+  const yearsStuck = await page.locator('.years').evaluate((el) => {
+    const y = el.getBoundingClientRect();
+    const tabs = document.querySelector('.tabs').getBoundingClientRect();
+    return { top: Math.round(y.top), tabsBottom: Math.round(tabs.bottom) };
+  });
+  expect(Math.abs(yearsStuck.top - yearsStuck.tabsBottom)).toBeLessThanOrEqual(2);
+
+  await page.locator('#toTop').click();
+  await page.waitForFunction(() => window.scrollY < 4);
+  await expect(page.locator('#toTop')).toBeHidden();
+  await expect(page.locator('#panel-work')).toBeVisible();
+  const tabsTop = await page.locator('.tabs').evaluate((el) => el.getBoundingClientRect().top);
+  expect(tabsTop).toBeGreaterThan(40);
+  expect(errors).toEqual([]);
+});
+
+test('sticky volume tabs and back to top on a phone', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  await arm(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/memoir/#education');
+  await unlock(page);
+  await expect(page.locator('#toTop')).toBeHidden();
+  await expect(page.locator('.years')).toHaveCSS('position', 'static');
+  await expect(page.locator('.edu-nav')).toHaveCSS('position', 'static');
+
+  await page.evaluate(() => {
+    const el = document.getElementById('edu-later');
+    const bar = document.querySelector('.tabs').getBoundingClientRect().height;
+    const y = el.getBoundingClientRect().top + window.scrollY - bar - 28;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  });
+  await expect(page.locator('#toTop')).toBeVisible();
+  await expect(page.getByRole('button', { name: '返回顶部' })).toBeVisible();
+  const phone = await page.evaluate(() => {
+    const tabs = document.querySelector('.tabs').getBoundingClientRect();
+    const btn = document.getElementById('toTop').getBoundingClientRect();
+    const nav = document.querySelector('.edu-nav').getBoundingClientRect();
+    return {
+      tabsTop: Math.round(tabs.top),
+      navTop: Math.round(nav.top),
+      btnRight: btn.right,
+      btnBottom: btn.bottom,
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  expect(phone.tabsTop).toBeLessThanOrEqual(1);
+  expect(phone.navTop).toBeLessThan(0);
+  expect(phone.btnRight).toBeLessThanOrEqual(phone.vw - 8);
+  expect(phone.btnBottom).toBeLessThanOrEqual(phone.vh - 8);
+  expect(phone.overflow).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_education_scrolled_mobile.png') });
+
+  await page.locator('.edu-nav button', { hasText: '高中' }).click();
+  await expectAnchorClear(page, '#edu-high');
+  await page.getByRole('tab', { name: '爱好' }).click();
+  await expect(page.locator('#panel-aihao')).toBeVisible();
+  const hobby = await page.locator('#panel-aihao h2').evaluate((el) => {
+    const top = el.getBoundingClientRect().top;
+    const bar = document.querySelector('.tabs').getBoundingClientRect().bottom;
+    return { top, bar };
+  });
+  expect(hobby.top).toBeGreaterThanOrEqual(hobby.bar - 2);
+  await page.getByRole('tab', { name: '工作' }).click();
+  await page.locator('.years button', { hasText: '2014' }).click();
+  await expectAnchorClear(page, '#y2014');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+
+  await page.locator('#toTop').click();
+  await page.waitForFunction(() => window.scrollY < 4);
+  await expect(page.locator('#toTop')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('back to top honors reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await arm(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/memoir/#qinggan');
+  await unlock(page);
+  await page.evaluate(() => window.scrollTo(0, 1600));
+  await expect(page.locator('#toTop')).toBeVisible();
+  await page.locator('#toTop').click();
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expect(page.locator('#toTop')).toBeHidden();
+  await expect(page.locator('#panel-qinggan')).toBeVisible();
+});
+
+test('homepage timeline has a back to top control', async ({ page }) => {
+  await arm(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await unlock(page);
+  await expect(page.locator('#toTop')).toBeHidden();
+  await page.evaluate(() => {
+    const el = document.querySelectorAll('#timeline .stage')[3];
+    const y = el.getBoundingClientRect().top + window.scrollY - 160;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+  });
+  await expect(page.getByRole('heading', { name: '成家立业' })).toBeVisible();
+  await expect(page.locator('#toTop')).toBeVisible();
+  await expect(page.locator('#toTop')).toHaveAttribute('aria-label', '返回顶部');
+  const homeBox = await page.locator('#toTop').boundingBox();
+  expect(homeBox.x).toBeGreaterThan(1280 * 0.7);
+  expect(homeBox.y + homeBox.height).toBeLessThanOrEqual(900 - 8);
+  expect(homeBox.y).toBeGreaterThan(900 * 0.6);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: path.join(ARTIFACTS, 'home_scrolled_back_to_top.png') });
+  await page.locator('#toTop').click();
+  await page.waitForFunction(() => window.scrollY < 4);
+  await expect(page.locator('#toTop')).toBeHidden();
+  await expect(page.locator('.hero h1')).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await expect(page.locator('#toTop')).toBeVisible();
+  const phoneOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(phoneOverflow).toBeLessThanOrEqual(1);
+  const box = await page.locator('#toTop').boundingBox();
+  expect(box.x + box.width).toBeLessThanOrEqual(390 - 8);
+  expect(box.y + box.height).toBeLessThanOrEqual(844 - 8);
+  await page.locator('#toTop').click();
+  await page.waitForFunction(() => window.scrollY < 4);
 });
