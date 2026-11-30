@@ -86,7 +86,9 @@ test('tabs, deeplinks, and only confirmed facts', async ({ page }) => {
   await expect(page.locator('#panel-work')).toContainText('2019 年 5 月 31 日');
   await expect(page.locator('#panel-work')).toContainText('这批材料未记载评审结果');
   await expect(page.locator('#y2026')).toContainText('知新楼 B218');
-  await expect(page.locator('#y2026')).toContainText('后续过程待补充');
+  await expect(page.locator('#y2026')).toContainText('材料下单');
+  await expect(page.locator('#y2026')).toContainText('现场技术对接');
+  await expect(page.locator('#y2026')).not.toContainText('后续过程待补充');
   await expect(page.locator('#panel-work')).not.toContainText('尚未取得');
   await expect(page.locator('#panel-work')).not.toContainText('第一次完整');
   await expect(page.getByRole('link', { name: '前半生' }).first()).toHaveAttribute('href', '/#timeline');
@@ -95,10 +97,11 @@ test('tabs, deeplinks, and only confirmed facts', async ({ page }) => {
   expect(yearTop).toBeLessThan(90);
 
   await page.getByRole('tab', { name: '情感' }).click();
-  await page.getByText('父女时光').click();
-  await expect(page.getByText('女儿孙嘉妍出生')).toBeVisible();
-  await expect(page.locator('#panel-qinggan')).toContainText('配偶的姓名，首页没有写');
-  await expect(page.locator('#panel-qinggan')).not.toContainText('妻子');
+  await expect(page.locator('#panel-qinggan')).toContainText('2014 年 2 月 10 日（农历正月十一）');
+  await expect(page.locator('#panel-qinggan')).toContainText('2016 年 12 月 7 日，女儿孙嘉妍出生');
+  await expect(page.locator('#panel-qinggan')).toContainText('认识赵媛媛，不是在淄博');
+  await expect(page.locator('#panel-qinggan')).toContainText('农历十月十七');
+  await expect(page.locator('#panel-qinggan')).toContainText('五井镇');
   expect(errors).toEqual([]);
 });
 
@@ -110,6 +113,23 @@ test('homepage entry, back, and the three existing cards', async ({ page }) => {
   await expect(page.locator('a.card[href="/cooking/"]')).toBeVisible();
   await expect(page.locator('a[href="http://kanban.sunfulei.com/"]')).toBeVisible();
   await expect(page.locator('#timeline')).toContainText('宋家台小学');
+  await expect(page.locator('#timeline')).toContainText('付家庄初级中学');
+  await expect(page.locator('#timeline')).toContainText('冶源镇初级中学');
+  await expect(page.locator('#timeline')).toContainText('农历十月十七');
+  await expect(page.locator('#timeline')).toContainText('农历正月十一');
+  await expect(page.locator('#timeline')).toContainText('女儿孙嘉妍出生');
+  await expect(page.locator('#timeline')).toContainText('2026 年已报评副高，这批材料未记载评审结果');
+  await expect(page.locator('#timeline')).toContainText('去西安金亚学院待了约半年');
+  await expect(page.locator('#timeline')).toContainText('第一辆踏板摩托');
+  await expect(page.locator('#timeline')).not.toContainText('留级');
+  await expect(page.locator('#timeline')).not.toContainText('悦江');
+  await expect(page.locator('#timeline')).not.toContainText('中国人寿');
+  await expect(page.locator('#timeline')).not.toContainText('2010.11');
+  await expect(page.locator('#timeline')).not.toContainText('在东营待了一个多月');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(homeOverflow).toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.locator('#memoirLink').click();
   await expect(page).toHaveURL(/\/memoir\/#work$/);
   await expect(page.locator('#gate')).toBeHidden();
@@ -131,8 +151,14 @@ test('public memoir text has no Work label or private details', async () => {
   expect(html).not.toContain('未上线');
   expect(html).not.toContain('未加密');
   expect(home).not.toContain('>Work<');
-  for (const word of ['受伤', '轻伤', '家装', '鲁商', '东悦府', '回款', '尾款', '质保', '投诉', '万元']) {
-    expect(html).not.toContain(word);
+  for (const word of ['受伤', '轻伤', '东悦府', '回款', '尾款', '质保', '投诉', '万元', '娜娜', '留级', '悦江', '中国人寿', '2010.11', '尚未取得', '第一次完整', '在东营待了一个多月', '平面设计', '不要写', '供首页', '编辑注', '核对', '不写死']) {
+    expect(html, word).not.toContain(word);
+    expect(home, word).not.toContain(word);
+  }
+  for (const page of [html, home]) {
+    const plain = page.replaceAll('一家装修公司', '').replaceAll('齐鲁商会', '');
+    expect(plain).not.toContain('家装');
+    expect(plain).not.toContain('鲁商');
   }
 });
 
@@ -148,19 +174,22 @@ test('education deeplink, stages, and no raw names', async ({ page }) => {
   await expect(page.locator('#panel-education')).toBeVisible();
   await expect(page.locator('#panel-work')).toBeHidden();
   await expect(page.getByRole('tab', { name: '求学' })).toHaveText('求学');
-  await expect(page.locator('#panel-education')).toContainText('大约1994—1999年');
+  await expect(page.locator('#panel-education')).toContainText('大约1994年秋到1999年');
   await expect(page.locator('#panel-education')).toContainText('初一，也就是六年级');
   await expect(page.locator('#panel-education')).toContainText('1997年香港回归');
-  await expect(page.locator('#panel-education')).toContainText('2010年领到毕业证');
-  await expect(page.locator('#panel-education')).toContainText('2024年开始用 AI、学 AI');
+  await expect(page.locator('#panel-education')).toContainText('到 2010 年才拿到');
+  await expect(page.locator('#panel-education')).toContainText('2024 年，我开始用 AI、学 AI');
+  await expect(page.locator('#panel-education')).toContainText('宋家台小学');
+  await expect(page.locator('#panel-education')).toContainText('付家庄初级中学');
+  await expect(page.locator('#panel-education')).toContainText('转到冶源镇初级中学，降到了初二');
+  await expect(page.locator('#panel-education')).toContainText('华宇职业技术学院');
+  await expect(page.locator('#panel-education')).toContainText('第一辆踏板摩托，是到 2026 年才买的');
   await expect(page.locator('.addendum')).toContainText('2026年11月补记');
   await expect(page.locator('.addendum')).toContainText('2026年3月');
   const edu = await page.locator('#panel-education').innerText();
-  for (const name of ['宋家台', '付家庄', '冶源', '华宇', '李新', '孙嘉妍']) {
-    expect(edu).not.toContain(name);
+  for (const name of ['李新', '孙嘉妍', '娜娜', '留级', '副高', '悦江', '核对', '编辑注', '不要写']) {
+    expect(edu, name).not.toContain(name);
   }
-  expect(edu).not.toContain('核对');
-  expect(edu).not.toContain('编辑注');
   await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_education_desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
