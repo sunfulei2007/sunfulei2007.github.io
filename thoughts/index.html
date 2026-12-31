@@ -47,7 +47,7 @@ h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter
 .tabs button:hover{color:var(--ink);border-color:rgba(255,213,146,.35)}
 .tabs button[aria-selected="true"]{color:#24170E;background:linear-gradient(180deg,#F2A55E,#E0803F);border-color:transparent;font-weight:700}
 .tabs button:focus-visible,.search:focus-visible{outline:2px solid var(--lamp2);outline-offset:2px}
-.search-wrap{position:relative;flex:0 0 210px}
+.search-wrap{position:relative;flex:0 0 240px}
 .search{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.04);
   border:1px solid var(--line2);border-radius:999px;padding:8px 14px;min-height:38px}
 .search::placeholder{color:var(--ink3)}
@@ -129,12 +129,12 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 
   <div class="kicker">我留文字在人间 · 随想集</div>
   <h1>观点与奇思妙想</h1>
-  <p class="lede" id="lede">从《我留文字在人间》和日常写作对话里整理出的个人观点、比喻与生活随想。挑掉了空泛套话，留下的都是当时真想明白、或者突然觉得有意思的那一刻。</p>
+  <p class="lede" id="lede">从公众号《我留文字在人间》、小红书「活在这珍贵的人间」和日常写作对话里整理出的个人观点、比喻与生活随想。</p>
 
   <div class="bar">
     <div class="tabs" role="tablist" aria-label="按主题筛选" id="tabs"></div>
     <div class="search-wrap">
-      <input type="search" class="search" id="search" placeholder="搜关键词，如 筛子、厨房、AI" aria-label="搜索观点与奇思妙想">
+      <input type="search" class="search" id="search" placeholder="搜关键词：筛子、米粉、AI" aria-label="搜索观点与奇思妙想">
     </div>
   </div>
 
@@ -146,7 +146,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
   <main class="grid" id="grid" aria-live="polite"></main>
 
   <footer>
-    这里收录的是公开发表文章中的精选，以及日常写作对话里整理出来的思考手记。想看完整时间线？回到<a href="/#timeline">首页前半生</a>、<a href="/memoir/#work">人生分卷</a>或<a href="/media/">我看过的 · 我听过的</a>。
+    这里收录的是公众号公开发表文章精选、小红书「<a href="https://www.xiaohongshu.com/user/profile/5830016a5e87e706c3a8e0e3" target="_blank" rel="noopener">活在这珍贵的人间</a>」（小红书号 227041854）笔记及日常写作对话里的思考手记。想看完整时间线？回到<a href="/#timeline">首页前半生</a>、<a href="/memoir/#work">人生分卷</a>或<a href="/media/">我看过的 · 我听过的</a>。
   </footer>
 </div>
 
@@ -202,10 +202,11 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
     } else if (catMap[state.cat]) {
       catDesc.textContent = catMap[state.cat].desc || '';
     }
-    var pubCount = list.filter(function (x) { return !!x.articleUrl; }).length;
+    var wxCount = list.filter(function (x) { return !!x.articleUrl; }).length;
+    var xhsCount = list.filter(function (x) { return (x.sourceLabel || '').indexOf('小红书') >= 0; }).length;
     document.getElementById('stats').innerHTML =
       '<span class="stat">当前 <b>' + list.length + '</b> / ' + all.length + ' 篇</span>' +
-      '<span class="stat">含公众号原文 <b>' + pubCount + '</b> 篇</span>';
+      '<span class="stat">公众号原文 <b>' + wxCount + '</b> · 小红书 <b>' + xhsCount + '</b></span>';
 
     var grid = document.getElementById('grid');
     if (!list.length) {
