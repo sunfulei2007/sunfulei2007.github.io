@@ -3,12 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style id="gate-critical">
-html:not(.gate-open){background:#0E131C}
-html:not(.gate-open) body>*:not(.gate-root):not(script):not(noscript){visibility:hidden!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;max-height:0!important;overflow:hidden!important;pointer-events:none!important;clip-path:inset(50%)!important}
-html.gate-open .gate-root{display:none!important}
-#gate-noscript{display:none}
-</style>
 <meta name="theme-color" content="#0E131C">
 <meta name="description" content="孙福磊的人生分卷：工作、求学、情感、爱好。">
 <title>人生分卷 · 孙福磊</title>
@@ -88,7 +82,6 @@ footer{margin-top:28px;color:var(--ink3);font-size:13px}
 .to-top:hover{border-color:rgba(255,213,146,.42);background:#1c2636}
 .to-top:focus-visible{outline:2px solid var(--lamp2);outline-offset:3px}
 .to-top[hidden]{display:none !important}
-html:not(.gate-open) .to-top{display:none !important}
 @media (prefers-reduced-motion: reduce){
   .to-top{transition:none}
 }
@@ -106,26 +99,8 @@ html:not(.gate-open) .to-top{display:none !important}
   #panel-education > h3{font-size:17px}
 }
 </style>
-<link rel="stylesheet" href="/gate.css">
-<script src="/gate.js"></script>
 </head>
 <body>
-<div class="gate-root" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-  <div class="gate-card">
-    <h1 id="gate-title">请先验证</h1>
-    <form id="gate-form" method="post" action="#" autocomplete="off" onsubmit="event.preventDefault()">
-      <div class="gate-row">
-        <div class="gate-field" id="gate-field">
-          <input id="gate-input" name="gate" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" inputmode="text" aria-label="验证" aria-describedby="gate-error">
-          <span id="gate-status-icon" class="gate-status" hidden aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.2" r="1" fill="currentColor"/></svg></span>
-        </div>
-        <button id="gate-submit" class="gate-submit" type="submit" aria-label="进入"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <p id="gate-error" class="sr-only" role="alert"></p>
-    </form>
-    <noscript><style>#gate-form{display:none!important}</style></noscript>
-  </div>
-</div>
 <div class="wrap">
   <div class="top">
     <a class="brand" href="/"><span class="seal">分</span>人生分卷</a>
@@ -162,9 +137,9 @@ html:not(.gate-open) .to-top{display:none !important}
       <div class="stage-body">
         <h2>入林海以前</h2>
         <p class="shift">2006 年高考结束后，我跟着<a class="who" href="#person-siyifu">四姨夫</a>，在潍坊的建筑工地干了一个暑假，扛水泥，在墙面上剔线槽。大学一年级的暑假，又在济南大观园齐鲁商会大厦打电锤、走电线管，也是一个暑假。</p>
-        <p class="shift">2009 年夏天，大学学业结束。我先做过不到一个月的影楼修图，随后去西安金亚学院，待了大约半年。离开的时候，离 2010 年元旦可能还有一段时间，离春节大约还有一个多月。过完那年春节之前，我到烟台市芝罘区二马路，给<a class="who" href="#person-siyifu">四姨夫</a>的工地放电缆，大约一个月。</p>
+        <p class="shift">2009 年夏天，大学学业结束。我先做过不到一个月的影楼修图，随后去西安金亚学院，待了大约半年。离开的时候，离 2010 年元旦可能还有一段时间，离春节大约还有一个多月。过完那年春节之前，我到烟台市芝罘区二马路，给<a class="who" href="#person-siyifu">四姨夫</a>的工地放电缆，在墙角桥架里趴了大约一个月，放得第二年五月腰还疼，那一个月没洗头发。</p>
         <p class="shift">2010 年过完春节，我去过威海，后来回到济南，做了保险销售。大约 2010 年底，从保险离职之后，到 2011 年做设计之前，经同学 <a class="who" href="#person-zhp">ZHP</a> 介绍，送了大约三个月饼干。</p>
-        <p class="shift">2011 年到 2013 年底，我在淄博张店的一家装修公司做设计师，画 CAD 和效果图，主要做竣工图。一开始并不会画。公司在淄博，我出差到济南的工地，认识了后来的<a class="who" href="#person-zhaoyuanyuan">妻子</a><a class="who" href="#person-zhaoyuanyuan">赵媛媛</a>。她是经老板那一层关系过来帮忙画图的，也教会我画图。</p>
+        <p class="shift">2011 年到 2013 年底，我在淄博张店的一家装修公司做设计师，画 CAD 和效果图，主要做竣工图。一开始并不会画。公司在淄博，我出差到济南的工地，认识了后来的<a class="who" href="#person-zyy">妻子</a> <a class="who" href="#person-zyy">ZYY</a>。她是经老板那一层关系过来帮忙画图的，也教会我画图。</p>
         <p class="shift">这些年换过几份工作，学的是图纸和现场之间的事。到 2014 年回济南进林海时，岗位仍是从设计这一侧转过去的。</p>
       </div>
     </article>
@@ -456,7 +431,7 @@ html:not(.gate-open) .to-top{display:none !important}
       <button type="button" data-emo="emo-family">家里的人</button>
       <button type="button" data-emo="emo-lj">与 <a class="who" href="#person-lj">LJ</a></button>
       <button type="button" data-emo="emo-after">毕业以后</button>
-      <button type="button" data-emo="emo-yy">与<a class="who" href="#person-zhaoyuanyuan">赵媛媛</a></button>
+      <button type="button" data-emo="emo-yy">与 <a class="who" href="#person-zyy">ZYY</a></button>
     </nav>
     <h3 id="emo-people">与我有关的一些人</h3>
     <div class="people-block">
@@ -475,7 +450,7 @@ html:not(.gate-open) .to-top{display:none !important}
         <li id="person-siyifu"><span class="pn">四姨夫</span>。2006 年高考结束后，跟着他在潍坊的建筑工地干了一个暑假。过完 2010 年春节之前，到烟台市芝罘区二马路，给他的工地放电缆，大约一个月。<a class="who" href="#edu-college">大学</a>，<a class="who" href="#ybefore">入林海以前</a></li>
         <li id="person-dayi-jie"><span class="pn">大姨家的姐姐</span>。初中同班。<a class="who" href="#edu-junior">初中</a></li>
         <li id="person-spl"><span class="pn">SPL</span>。西安的远房亲戚。通信经 <a class="who" href="#person-lzf">LZF</a> 的手。<a class="who" href="#edu-junior">初中</a></li>
-        <li id="person-sunjiayan"><span class="pn">孙嘉妍</span>。2016 年 12 月 7 日出生。<a class="who" href="#emo-yy">与赵媛媛</a></li>
+        <li id="person-sjy"><span class="pn">SJY</span>。2016 年 12 月 7 日出生。<a class="who" href="#emo-yy">与 ZYY</a></li>
       </ul>
       <h4>同学与老师</h4>
       <ul class="people">
@@ -529,11 +504,11 @@ html:not(.gate-open) .to-top{display:none !important}
         <li id="person-ccj"><span class="pn">CCJ</span>。临近毕业，还有一个追 <a class="who" href="#person-lj">LJ</a> 的人。我还吃过醋。<a class="who" href="#emo-lj">高中到大学：与 LJ</a></li>
         <li id="person-yyf"><span class="pn">YYF</span>。大学时单相思，她家在威海。2010 年去威海，也想见她。<a class="who" href="#emo-after">毕业以后</a></li>
         <li id="person-wxk"><span class="pn">WXK</span>。做保险销售时认识，租住在火车站南边的一栋家属楼里。<a class="who" href="#emo-after">毕业以后</a></li>
-        <li id="person-zhaoyuanyuan"><span class="pn">赵媛媛</span>。2011 年到 2013 年底，出差到济南的工地时认识。她经老板那一层关系过来帮忙画图，也教会我画图。2014 年 2 月 10 日（农历正月十一）结婚。<a class="who" href="#emo-yy">与赵媛媛</a>，<a class="who" href="#ybefore">入林海以前</a></li>
+        <li id="person-zyy"><span class="pn">ZYY</span>。2011 年到 2013 年底，出差到济南的工地时认识。她经老板那一层关系过来帮忙画图，也教会我画图。2014 年 2 月 10 日（农历正月十一）结婚。<a class="who" href="#emo-yy">与 ZYY</a>，<a class="who" href="#ybefore">入林海以前</a></li>
       </ul>
     </div>
     <h3 id="emo-family">家里的人</h3>
-    <p>1987 年 12 月 7 日（农历十月十七），我出生在山东省潍坊市临朐县五井镇。</p>
+    <p>1987 年 12 月 7 日（农历十月十七），我出生在山东省潍坊市临朐县五井镇南菜园村。</p>
     <p><a class="who" href="#person-niang">娘</a>的许多样子，是和童年叠在一起的。她领我去赶集，我握着她的手，想吃粽子，又不好意思开口。生病的早晨，她把煎好的、加了白糖的鸡蛋端到被窝边。<a class="who" href="#person-ba">爸</a>常在外边打工。有一年回来，给我带了一瓶汽水，我喝着只觉得嘴里辣；哪一回没带好吃的，心里就会不高兴。大概五年级那年，<a class="who" href="#person-niang">娘</a>带着我去青岛找他。那些事，写在求学的小学里。</p>
     <p><a class="who" href="#person-laoniang">姥娘</a>就是<a class="who" href="#person-laoniang">姥姥</a>。初中我在她所在的村子里上学，常去她家。<a class="who" href="#person-laoniang">姥姥</a>去世，应是在初一，具体日子已经想不起来。高二那年，<a class="who" href="#person-yeye">爷爷</a>去世了，开小卖部的<a class="who" href="#person-daye">大爷</a>到临朐县第二中学通知我，我请了假回家。</p>
     <p><a class="who" href="#person-nainai">奶奶</a>信佛，每年三月三会去赶庙会，记忆里那地方叫海浮山，也给我求过戴在身上的物件。她想去一趟泰山，后来终究没去成。2026 年 3 月，她在家里摔倒骨折。我写这些的时候，她还在床上养着。</p>
@@ -545,7 +520,6 @@ html:not(.gate-open) .to-top{display:none !important}
     <p>美术班也去过淄博淄川的峨庄写生。那一次，我和她正式确立了关系。回到学校后，进入热恋。我买了一个带密码锁的小本子，把心里的想法写下来。每天等天色晚了，把本子给她，她带回宿舍写上几句，第二天再还给我。我每天都盼着她的回复。有一天晚上，学校在操场上有活动，我们两个躺在草地上看天空。当时想了什么、说了什么，已经记不清了。</p>
     <p>有一年暑假，我们报了美术班，到相邻的乡镇参加培训，一起下河写生，一起临摹，一起速写。学完准备回家时，两个人没有一起走。是我先走的，还是她先走的，我也记不得了。前两年，我还开车回去找过当时学习的地方，找了半天，只剩一些模糊的建筑，不能确定是不是。龙岗镇那一次培训，也是和她一起去的，租的房子里，住宿和学习在一起。</p>
     <p>快到元旦的一个冬天，她在济南学美术，因为姐姐和哥哥都在济南。我向同学借了 30 块钱，从县城坐大巴去找她。那是我第一次来济南，下了车坐公交，竟然坐反了。和我一起坐反的还有一个人，我们一起跨过护栏，到马路对面重新坐那一路车，才到了她学画的地方。她在一个小区里学，宿舍在一楼，既是宿舍，也是画室。我本来是和另一群同学去北京学习，特地绕道来济南找她。要离开的那天晚上，她要去网吧通宵，我便陪着。那天晚上特别冷，也特别困。第二天坐大巴回学校，路上全是雪水融化后的泥汤。紧接着学校举行元旦晚会，我印象最深的，是那首《老鼠爱大米》。</p>
-    <p>再后来，父母回老家之后，晚上我让她来家里。当时想更近一步，她没有同意，这件事一直没有发生。</p>
     <p>高中毕业，她去了济南的学校，我去了另外一个城市。冬天我坐火车去找她。她的学校在济南郊区，要换乘好几次车，在一个山坡上，有很多层台阶。有一次我们一起买过一条牛仔裤。我还去过她的教室，在夕阳下拍过一张自己映在墙上的剪影。她也来我所在的城市找过我，还一起上过课，住在我们班的女生宿舍里。到现在，我已经想不起来，她当时是和哪位同学挤在一间屋里。当时的我有些懵懂，没想到要出去住。后来和宿舍同学聊天，才知道同学和班主任都纳闷，为什么不找个酒店。我们还在当地同学家住过一晚，同学的父母好像做了一只兔子，同学们让我们在同一间屋里睡觉。</p>
     <p>异地之后，我心里隐隐觉得她可能会有新的恋情，后来也确实有了。临近大学毕业，我去她学校，约她出来聊了很多。临近晚上她回学校，我明白，那基本算是分手。大学里我多次去章丘找她；临近毕业，是她提出来的。当时还有一个追她的人，叫 <a class="who" href="#person-ccj">CCJ</a>，我还吃过醋。</p>
     <h3 id="emo-after">毕业以后</h3>
@@ -553,11 +527,11 @@ html:not(.gate-open) .to-top{display:none !important}
     <p>回济南后，老乡介绍过一次相亲。印象里，对方像是一所聋哑学校的老师。再后来，阴差阳错做了保险销售，和一位老乡一起考过保险代理人资格证，也认识了 <a class="who" href="#person-wxk">WXK</a>，租住在火车站南边的一栋家属楼里。前几年还回去看过，楼已经很老了，楼上基本没有什么人住。</p>
     <p>做保险的时候，我又和 <a class="who" href="#person-lj">LJ</a> 联系上了。有一年夏天雷雨天很多，有一天晚上我打电话，半开玩笑说：如果要买保险，记得找我。后来她约我去她家，说这段时间自己在家，晚上我就去了。再后来，我请她来我租住的地方吃饭，也一块儿玩，算是再续过一段时间。现在回想，有一些惋惜，留下来的，仍是比较好的记忆。</p>
     <p>再后来，大学同学来我家。我催着去她家拜访，商量一起结婚的事。她说不着急，再等等。后来就因为这件事分开了。现在再回看，当时有些仓促，也有些戛然而止。我记得是 2012 年左右，因为电影《2012》，又联系过一段时间，还去找过她。</p>
-    <p>大约 2014 年初，我们做一个项目，离她家挺近。当时也和她聊过，并请她吃了饭。再后来，现在的<a class="who" href="#person-zhaoyuanyuan">妻子</a>介意这件事，我就把所有联系方式都删掉了，包括 QQ、微信和电话号码。</p>
+    <p>大约 2014 年初，我们做一个项目，离她家挺近。当时也和她聊过，并请她吃了饭。再后来，现在的<a class="who" href="#person-zyy">妻子</a>介意这件事，我就把所有联系方式都删掉了，包括 QQ、微信和电话号码。</p>
     <p>前几个月，共同的高中同学 <a class="who" href="#person-al">AL</a> 发来消息，说 <a class="who" href="#person-lj">LJ</a> 去找她，并把她们的合影发给我。还是原来的模样。我也很高兴她过得不错。自那之后，很少再联系了。</p>
-    <h3 id="emo-yy">与<a class="who" href="#person-zhaoyuanyuan">赵媛媛</a></h3>
-    <p>2011 年到 2013 年底，我在淄博张店的装修公司做设计师。认识<a class="who" href="#person-zhaoyuanyuan">赵媛媛</a>，不是在淄博，而是公司虽然在淄博，我出差到了济南的工地。她是经老板那一层关系过来帮忙画图的：老板找对方的老板，让她过来帮忙，也教会了我画图。</p>
-    <p>2013 年，我们买过房。2014 年 2 月 10 日（农历正月十一）结婚，之后回到济南。2016 年 12 月 7 日，女儿<a class="who" href="#person-sunjiayan">孙嘉妍</a>出生。先去了山东林海装饰，后来进了济南林海。工作上的事，写在工作那一卷里。</p>
+    <h3 id="emo-yy">与 <a class="who" href="#person-zyy">ZYY</a></h3>
+    <p>2011 年到 2013 年底，我在淄博张店的装修公司做设计师。认识 <a class="who" href="#person-zyy">ZYY</a>，不是在淄博，而是公司虽然在淄博，我出差到了济南的工地。她是经老板那一层关系过来帮忙画图的：老板找对方的老板，让她过来帮忙，也教会了我画图。</p>
+    <p>2013 年，我们买过房。2014 年 2 月 10 日（农历正月十一）结婚，之后回到济南。2016 年 12 月 7 日，女儿 <a class="who" href="#person-sjy">SJY</a> 出生。先去了山东林海装饰，后来进了济南林海。工作上的事，写在工作那一卷里。</p>
   </section>
 
   <section class="panel edu" id="panel-aihao" role="tabpanel" aria-labelledby="tab-aihao" hidden>
@@ -574,13 +548,13 @@ html:not(.gate-open) .to-top{display:none !important}
     <h3 id="hobby-hike">爬山</h3>
     <p>从 2022 年端午节开始，我去龙洞爬山，后来有空就去。喜欢一个人早上去，感觉整座山都是自己的，也很安静。在山里得以放松，从物理环境的高大空旷中，来放松紧张的心情。</p>
     <h3 id="hobby-ride">开车与摩托</h3>
-    <p>2022 年考了摩托车驾驶证，当时觉得摩托车太贵，一直没买。现在觉得时间不多了，所以在 2026 年 6 月买了摩托车。这是我的第一辆踏板摩托。从 6 月买到 2026 年 11 月，已经骑了 3500 公里。喜欢开车，喜欢在不堵的路上开车，听着歌，一个人思绪乱飞。听一些老歌，老歌能把思绪一下子拉回去。</p>
+    <p>2022 年考了摩托车驾驶证，当时觉得摩托车太贵，一直没买。现在觉得时间不多了，所以在 2026 年 6 月买了摩托车。这是我的第一辆踏板摩托。从 6 月买到 2026 年 11 月，已经骑了 3500 公里。喜欢开车，喜欢在不堵的路上开车，听着歌，一个人思绪乱飞。听一些老歌，老歌能把思绪一下子拉回去。喜欢的歌和网易云主页整理在<a class="who" href="/media/#listened">我听过的</a>。</p>
     <h3 id="hobby-photo">拍照</h3>
     <p>平时也喜欢拍照。2026 年换了一部手机，OPPO Find X8 Ultra，拍照还可以。喜欢用 3 倍焦段，3 倍焦段拍得还是比较清晰。不是说要有多好的构图、多好的色彩，就是记录当下，用自己的视角去记录一些主观的东西。用眼睛去发现，用头脑去拍摄。</p>
     <h3 id="hobby-read">阅读</h3>
     <p>比较喜欢读的书是路遥的《平凡的世界》，读过几遍。有了 AI 之后，看书就看得比较少了。最近看的一本是刘震云的《咸的玩笑》。我感觉在这里面都能找到自己，每个人可能都会找到自己。看别人，看自己，笑别人，看别人笑自己。</p>
     <h3 id="hobby-film">影视</h3>
-    <p>印象比较深的几部国外电影，一个是《怒海潜将》，真实故事改编，讲述的是黑人被歧视的时代。韩国电影也挺好看，宋康昊、河正宇、黄政民拍的一些片子。比较好看的美剧是《疑犯追踪》。电影《三傻大闹宝莱坞》，差不多每年都要看一次。中国连续剧《天道》，前几天刚又重新看了一遍，里面重点说的就是强势文化和弱势文化。</p>
+    <p>印象比较深的几部国外电影，一个是《怒海潜将》，真实故事改编，讲述的是黑人被歧视的时代。韩国电影也挺好看，宋康昊、河正宇、黄政民拍的一些片子。比较好看的美剧是《疑犯追踪》。电影《三傻大闹宝莱坞》，差不多每年都要看一次。中国连续剧《天道》，前几天刚又重新看了一遍，里面重点说的就是强势文化和弱势文化。完整片单放在<a class="who" href="/media/#watched">我看过的</a>。</p>
     <h3 id="hobby-ai">AI</h3>
     <p>2023 年 2 月开始，在群里一块玩。最开始玩 GPT 的，就是之前在得到学习的那一群朋友。没有学，就是和朋友一起用。那时候 GPT 刚出来，还没有 App，是网页版。应该是到 2023 年 4、5 月份出现了 App，然后推出了 Plus 付费版，于是就开始通过苹果设备的美区 Apple Store 充值礼品卡，在手机上开通 Plus 会员，从那时候一直用。</p>
     <p>后来记不清确切时间，开始用谷歌 Gemini 的 Nano Banana 模型，因为它的作图能力当时比较强。也用过 Claude，但它老是封号，被封过两次就不再用了。豆包、DeepSeek、Kimi 也用过。DeepSeek 应该是 2025 年春节。2026 年春节豆包很火。现在 DeepSeek、Kimi 用得比较少了。现在用得比较多的是豆包工作和腾讯 WorkBuddy。豆包工作是豆包的一个单独 App。</p>
@@ -661,7 +635,6 @@ html:not(.gate-open) .to-top{display:none !important}
   function scrollTo(id) {
     var el = document.getElementById(id);
     if (!el || !el.scrollIntoView) return;
-    if (!document.documentElement.classList.contains('gate-open')) return;
     syncBars();
     el.scrollIntoView({ behavior: 'auto', block: 'start' });
   }
@@ -733,12 +706,6 @@ html:not(.gate-open) .to-top{display:none !important}
   }
   window.addEventListener('hashchange', place);
   window.addEventListener('resize', syncBars);
-  var root = document.documentElement;
-  if (window.MutationObserver) {
-    new MutationObserver(function () {
-      if (root.classList.contains('gate-open') && pendingScroll) scrollTo(pendingScroll);
-    }).observe(root, { attributes: true, attributeFilter: ['class'] });
-  }
   syncBars();
   place();
 })();
@@ -751,8 +718,7 @@ html:not(.gate-open) .to-top{display:none !important}
     return Math.max(320, Math.min(520, Math.round(window.innerHeight * 0.45)));
   }
   function sync() {
-    var open = document.documentElement.classList.contains('gate-open');
-    btn.hidden = !open || window.scrollY <= limit();
+    btn.hidden = window.scrollY <= limit();
   }
   btn.addEventListener('click', function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

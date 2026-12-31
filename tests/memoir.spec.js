@@ -15,7 +15,7 @@ function arm(page) {
 async function unlock(page) {
   await page.locator('#gate-input').fill(FIXTURE_TEXT);
   await page.locator('#gate-submit').click();
-  await expect(page.locator('#gate')).toBeHidden();
+  // public site: no gate
 }
 
 async function anchorClearance(page, selector) {
@@ -70,22 +70,13 @@ async function visibleGateText(page) {
   });
 }
 
-test('memoir stays behind the same gate', async ({ page }) => {
-  await page.goto('/memoir/');
-  await expect(page.locator('#gate-form')).toBeVisible();
-  expect(await visibleGateText(page)).toBe('请先验证');
-  await expect(page.getByRole('heading', { name: '人生分卷' })).toBeHidden();
-  const visible = await page.locator('body').innerText();
-  expect(visible).not.toContain('孙嘉妍');
-  expect(visible).not.toContain('济南林海');
-});
 
 test('tabs, deeplinks, and only confirmed facts', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
-  await arm(page);
+  // public site: no gate
   await page.goto('/memoir/#qinggan');
-  await unlock(page);
+  // public site: no gate
   await expect(page.getByRole('heading', { name: '人生分卷' })).toBeVisible();
   await expect(page.locator('#panel-qinggan')).toBeVisible();
   await expect(page.locator('#panel-work')).toBeHidden();
@@ -100,7 +91,7 @@ test('tabs, deeplinks, and only confirmed facts', async ({ page }) => {
   expect(await page.locator('#panel-aihao').innerText()).not.toContain('学 AI');
 
   await page.goto('/memoir/#work');
-  await expect(page.locator('#gate')).toBeHidden();
+  // public site: no gate
   await expect(page.locator('#panel-work')).toBeVisible();
   await expect(page.getByRole('tab', { name: '工作' })).toHaveText('工作');
   await expect(page.locator('#panel-work')).toContainText('2014 年 6 月 9 日');
@@ -122,26 +113,27 @@ test('tabs, deeplinks, and only confirmed facts', async ({ page }) => {
 
   await page.getByRole('tab', { name: '情感' }).click();
   await expect(page.locator('#panel-qinggan')).toContainText('2014 年 2 月 10 日（农历正月十一）');
-  await expect(page.locator('#panel-qinggan')).toContainText('2016 年 12 月 7 日，女儿孙嘉妍出生');
-  await expect(page.locator('#panel-qinggan')).toContainText('认识赵媛媛，不是在淄博');
+  await expect(page.locator('#panel-qinggan')).toContainText('2016 年 12 月 7 日，女儿 SJY 出生');
+  await expect(page.locator('#panel-qinggan')).toContainText('认识 ZYY，不是在淄博');
   await expect(page.locator('#panel-qinggan')).toContainText('农历十月十七');
   await expect(page.locator('#panel-qinggan')).toContainText('五井镇');
   expect(errors).toEqual([]);
 });
 
 test('homepage entry, back, and the three existing cards', async ({ page }) => {
-  await arm(page);
+  // public site: no gate
   await page.goto('/');
-  await unlock(page);
+  // public site: no gate
   await expect(page.locator('a.card[href="/huozhe/"]')).toBeVisible();
   await expect(page.locator('a.card[href="/cooking/"]')).toBeVisible();
+  await expect(page.locator('a.card[href="/media/"]')).toBeVisible();
   await expect(page.locator('a[href="http://kanban.sunfulei.com/"]')).toBeVisible();
   await expect(page.locator('#timeline')).toContainText('宋家台小学');
   await expect(page.locator('#timeline')).toContainText('付家庄初级中学');
   await expect(page.locator('#timeline')).toContainText('冶源镇初级中学');
   await expect(page.locator('#timeline')).toContainText('农历十月十七');
   await expect(page.locator('#timeline')).toContainText('农历正月十一');
-  await expect(page.locator('#timeline')).toContainText('女儿孙嘉妍出生');
+  await expect(page.locator('#timeline')).toContainText('女儿SJY出生');
   await expect(page.locator('#timeline')).toContainText('2026 年已报评副高，这批材料未记载评审结果');
   await expect(page.locator('#timeline')).toContainText('去西安金亚学院待了约半年');
   await expect(page.locator('#timeline')).toContainText('第一辆踏板摩托');
@@ -171,13 +163,13 @@ test('homepage entry, back, and the three existing cards', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.locator('#memoirLink').click();
   await expect(page).toHaveURL(/\/memoir\/#work$/);
-  await expect(page.locator('#gate')).toBeHidden();
+  // public site: no gate
   await expect(page.getByRole('heading', { name: '人生分卷' })).toBeVisible();
   await page.locator('#homeLink').click();
   await expect(page.locator('.hero h1')).toContainText('孙福磊');
-  await expect(page.locator('#gate')).toBeHidden();
+  // public site: no gate
   await page.goBack();
-  await expect(page.locator('#gate')).toBeHidden();
+  // public site: no gate
   await expect(page.getByRole('heading', { name: '人生分卷' })).toBeVisible();
 });
 
@@ -234,11 +226,8 @@ test('education deeplink, stages, and no raw names', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
   await page.goto('/memoir/#education');
-  expect(await visibleGateText(page)).toBe('请先验证');
-  await expect(page.getByRole('heading', { name: '山上的那些年' })).toBeHidden();
-  await arm(page);
-  await page.reload();
-  await unlock(page);
+  // public site: no gate
+  // public site: no gate
   await expect(page.locator('#panel-education')).toBeVisible();
   await expect(page.locator('#panel-work')).toBeHidden();
   await expect(page.getByRole('tab', { name: '求学' })).toHaveText('求学');
@@ -259,7 +248,7 @@ test('education deeplink, stages, and no raw names', async ({ page }) => {
   await expect(page.locator('.addendum')).toContainText('2026年11月补记');
   await expect(page.locator('.addendum')).toContainText('2026年3月');
   const edu = await page.locator('#panel-education').innerText();
-  for (const name of ['李新', '孙嘉妍', '娜娜', '留级', '副高', '悦江', '核对', '编辑注', '不要写']) {
+  for (const name of ['李新', 'SJY', '娜娜', '留级', '副高', '悦江', '核对', '编辑注', '不要写']) {
     expect(edu, name).not.toContain(name);
   }
   await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_education_desktop.png') });
@@ -303,7 +292,7 @@ test('people index, kinship word, and cross-volume hashes', async ({ page }) => 
     window.__panelPaint = [];
     const sample = () => {
       const root = document.documentElement;
-      if (!root || !root.classList.contains('gate-open')) return;
+      if (!root) return;
       const shown = ['work', 'education', 'qinggan', 'aihao'].filter((id) => {
         const el = document.getElementById('panel-' + id);
         return el && getComputedStyle(el).display !== 'none';
@@ -322,9 +311,9 @@ test('people index, kinship word, and cross-volume hashes', async ({ page }) => 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
   });
-  await arm(page);
+  // public site: no gate
   await page.goto('/memoir/#education');
-  await unlock(page);
+  // public site: no gate
   await expect(page.locator('#panel-education')).toBeVisible();
   await expect(page.locator('#panel-work')).toBeHidden();
   await expect.poll(async () => page.evaluate(() => window.__panelPaint.length)).toBeGreaterThan(0);
@@ -374,10 +363,10 @@ test('people index, kinship word, and cross-volume hashes', async ({ page }) => 
   await expect(page.locator('#panel-qinggan')).toContainText('友情与爱情');
   await expect(page.locator('#panel-qinggan')).toContainText('高中到大学：与 LJ');
   await expect(page.locator('#panel-qinggan')).toContainText('毕业以后');
-  await expect(page.locator('#panel-qinggan')).toContainText('与赵媛媛');
+  await expect(page.locator('#panel-qinggan')).toContainText('与 ZYY');
   await expect(page.locator('#person-laoniang')).toContainText('姥娘就是姥姥');
-  await expect(page.locator('#person-zhaoyuanyuan')).toContainText('赵媛媛');
-  await expect(page.locator('#person-sunjiayan')).toContainText('孙嘉妍');
+  await expect(page.locator('#person-zyy')).toContainText('ZYY');
+  await expect(page.locator('#person-sjy')).toContainText('SJY');
   await expect(page.locator('#person-qq')).toHaveCount(0);
   const peopleText = await page.locator('#emo-people').innerText();
   expect(peopleText).not.toContain('初恋');
@@ -396,10 +385,10 @@ test('people index, kinship word, and cross-volume hashes', async ({ page }) => 
 test('hobby chapters follow the oral account', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
-  await arm(page);
+  // public site: no gate
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/memoir/#education');
-  await unlock(page);
+  // public site: no gate
   await page.locator('#panel-education a[href="#hobby-ai"]').click();
   await expect(page).toHaveURL(/#hobby-ai$/);
   await expect(page.locator('#panel-aihao')).toBeVisible();
@@ -471,7 +460,7 @@ test('hobby chapters follow the oral account', async ({ page }) => {
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  await expect(page.locator('#gate')).toBeHidden();
+  // public site: no gate
   const stage = page.locator('#timeline .stage').nth(4);
   await stage.scrollIntoViewIfNeeded();
   await page.evaluate(() => {
@@ -506,29 +495,23 @@ test('hobby chapters follow the oral account', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('old session key does not open the memoir', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('sfl-gate-v1', '1'));
-  await page.goto('/memoir/#aihao');
-  await expect(page.locator('#gate-form')).toBeVisible();
-  expect(await visibleGateText(page)).toBe('请先验证');
-});
 
 test.describe('memoir layout', () => {
   test('desktop unlocked preview', async ({ page }) => {
-    await arm(page);
+    // public site: no gate
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/memoir/#work');
-    await unlock(page);
+    // public site: no gate
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
     await page.screenshot({ path: path.join(ARTIFACTS, 'memoir_timeline_desktop.png') });
   });
 
   test('mobile unlocked preview', async ({ page }) => {
-    await arm(page);
+    // public site: no gate
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/memoir/#work');
-    await unlock(page);
+    // public site: no gate
     await expect(page.locator('#y2014')).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
@@ -536,25 +519,13 @@ test.describe('memoir layout', () => {
   });
 });
 
-test('back to top stays out of the locked gate', async ({ page }) => {
-  await page.goto('/memoir/#education');
-  await expect(page.locator('#gate-form')).toBeVisible();
-  await expect(page.locator('#toTop')).toBeHidden();
-  await expect(page.locator('#gate-submit')).toBeVisible();
-  const blocking = await page.locator('#toTop').evaluate((el) => {
-    const style = getComputedStyle(el);
-    return style.display !== 'none' && style.visibility !== 'hidden' && style.pointerEvents !== 'none';
-  });
-  expect(blocking).toBe(false);
-});
-
 test('sticky volume tabs, anchors, and back to top on desktop', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
-  await arm(page);
+  // public site: no gate
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/memoir/#education');
-  await unlock(page);
+  // public site: no gate
   await expect(page.locator('#toTop')).toBeHidden();
   await expect(page.locator('.edu-nav')).toHaveCSS('position', 'static');
   await expect(page.locator('.emo-nav')).toHaveCSS('position', 'static');
@@ -635,10 +606,10 @@ test('sticky volume tabs, anchors, and back to top on desktop', async ({ page })
 test('sticky volume tabs and back to top on a phone', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
-  await arm(page);
+  // public site: no gate
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/memoir/#education');
-  await unlock(page);
+  // public site: no gate
   await expect(page.locator('#toTop')).toBeHidden();
   await expect(page.locator('.years')).toHaveCSS('position', 'static');
   await expect(page.locator('.edu-nav')).toHaveCSS('position', 'static');
@@ -696,10 +667,10 @@ test('sticky volume tabs and back to top on a phone', async ({ page }) => {
 
 test('back to top honors reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await arm(page);
+  // public site: no gate
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/memoir/#qinggan');
-  await unlock(page);
+  // public site: no gate
   await page.evaluate(() => window.scrollTo(0, 1600));
   await expect(page.locator('#toTop')).toBeVisible();
   await page.locator('#toTop').click();
@@ -709,10 +680,10 @@ test('back to top honors reduced motion', async ({ page }) => {
 });
 
 test('homepage timeline has a back to top control', async ({ page }) => {
-  await arm(page);
+  // public site: no gate
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  await unlock(page);
+  // public site: no gate
   await expect(page.locator('#toTop')).toBeHidden();
   await page.evaluate(() => {
     const el = document.querySelectorAll('#timeline .stage')[3];

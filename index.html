@@ -3,12 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style id="gate-critical">
-html:not(.gate-open){background:#0E131C}
-html:not(.gate-open) body>*:not(.gate-root):not(script):not(noscript){visibility:hidden!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;max-height:0!important;overflow:hidden!important;pointer-events:none!important;clip-path:inset(50%)!important}
-html.gate-open .gate-root{display:none!important}
-#gate-noscript{display:none}
-</style>
 <meta name="theme-color" content="#0E131C">
 <meta name="description" content="孙福磊（猴哥）的个人主页：我的一生 · 前半生。">
 <title>我的一生 · 孙福磊（猴哥）</title>
@@ -104,7 +98,7 @@ a.who{color:var(--lamp2);border-bottom:1px solid rgba(255,213,146,.45)}
 a.who:hover{color:var(--lamp)}
 
 /* 入口卡片 */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{position:relative;display:flex;flex-direction:column;padding:22px 22px 18px;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:220px}
 .card:hover{transform:translateY(-3px);border-color:rgba(242,182,97,.45);box-shadow:0 24px 50px -28px rgba(242,182,97,.5)}
 .card:after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(242,182,97,.22)),transparent 70%)}
@@ -156,43 +150,24 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
 .to-top:hover{border-color:rgba(255,213,146,.42);background:#1c2636}
 .to-top:focus-visible{outline:2px solid var(--lamp2);outline-offset:3px}
 .to-top[hidden]{display:none !important}
-html:not(.gate-open) .to-top{display:none !important}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .to-top{transition:none}
 }
 </style>
-<link rel="stylesheet" href="/gate.css">
-<script src="/gate.js"></script>
 </head>
 <body>
-<div class="gate-root" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-  <div class="gate-card">
-    <h1 id="gate-title">请先验证</h1>
-    <form id="gate-form" method="post" action="#" autocomplete="off" onsubmit="event.preventDefault()">
-      <div class="gate-row">
-        <div class="gate-field" id="gate-field">
-          <input id="gate-input" name="gate" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" inputmode="text" aria-label="验证" aria-describedby="gate-error">
-          <span id="gate-status-icon" class="gate-status" hidden aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.2" r="1" fill="currentColor"/></svg></span>
-        </div>
-        <button id="gate-submit" class="gate-submit" type="submit" aria-label="进入"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <p id="gate-error" class="sr-only" role="alert"></p>
-    </form>
-    <noscript><style>#gate-form{display:none!important}</style></noscript>
-  </div>
-</div>
 <div class="wrap">
   <div class="top">
     <a class="brand" href="./"><span class="seal">磊</span>我的一生</a>
-    <nav class="nav"><a href="#timeline">前半生</a><a href="/memoir/#work">分卷</a><a href="#works">作品</a><a class="hide-m" href="#closing">结语</a></nav>
+    <nav class="nav"><a href="#timeline">前半生</a><a href="/memoir/#work">分卷</a><a href="/media/">影与乐</a><a href="#works">作品</a><a class="hide-m" href="#closing">结语</a></nav>
   </div>
 
   <header class="hero">
     <div>
       <div class="kicker">SUNFULEI.COM · 我的一生</div>
       <h1>孙福磊<small>（猴哥）</small></h1>
-      <p class="intro">1987 年农历十月十七（公历 <b>1987 年 12 月 7 日</b>）出生于山东省潍坊市临朐县五井镇。学装潢艺术设计，做过设计、修图、保险，也在工地上打过工；2014 年 6 月 9 日起在济南林海做施工员，在项目上担任技术负责人。2023 年 2 月起，和之前在得到学习的一群朋友一起用 AI。</p>
+      <p class="intro">1987 年农历十月十七（公历 <b>1987 年 12 月 7 日</b>）出生于山东省潍坊市临朐县五井镇南菜园村。学装潢艺术设计，做过设计、修图、保险，也在工地上打过工；2014 年 6 月 9 日起在济南林海做施工员，在项目上担任技术负责人。2023 年 2 月起，和之前在得到学习的一群朋友一起用 AI。</p>
       <div class="tags"><span class="tag">山东临朐人</span><span class="tag">施工员 · 项目技术负责人</span><span class="tag">中级职称 · 工程技术</span><span class="tag">和朋友一起用 AI</span><span class="tag">一个女儿的爸爸</span></div>
     </div>
     <div class="live" aria-live="off">
@@ -218,7 +193,7 @@ html:not(.gate-open) .to-top{display:none !important}
     <div class="stage">
       <div class="stage-h"><div class="no">壹</div><h3>家乡求学</h3><div class="yr">1987 — 2006</div><div class="ds">在临朐长大，小学、初中、高中。</div></div>
       <div class="tl">
-        <div class="ev key"><div class="when">1987 · 农历十月十七（公历 12 月 7 日）</div><div class="what">出生于山东省潍坊市临朐县五井镇</div></div>
+        <div class="ev key"><div class="when">1987 · 农历十月十七（公历 12 月 7 日）</div><div class="what">出生于山东省潍坊市临朐县五井镇南菜园村</div></div>
         <div class="ev"><div class="when">约 1994 年秋 — 1999 年</div><div class="what">在宋家台小学读书</div><div class="more">小学只有五年，读完五年级即上初中。入学那年约八虚岁。确切哪一天入学，已经记不准。</div></div>
         <div class="ev"><div class="when">约 1999 年</div><div class="what">进入付家庄初级中学</div><div class="more">初一就是六年级，学校在<a class="who" href="/memoir/#person-laoniang">姥姥</a>所在的村子。<a class="who" href="/memoir/#person-laoniang">姥娘</a>就是<a class="who" href="/memoir/#person-laoniang">姥姥</a>。<a class="who" href="/memoir/#person-laoniang">姥姥</a>去世应在初一，具体日子已经想不起来。后由六年级升入七年级时换班、换<a class="who" href="/memoir/#person-bzr">班主任</a>。</div></div>
         <div class="ev"><div class="when">初三</div><div class="what">转到冶源镇初级中学，降到初二</div><div class="more">冶源镇初级中学与临朐县第二中学是两所学校，都在冶源镇。</div></div>
@@ -242,7 +217,7 @@ html:not(.gate-open) .to-top{display:none !important}
         <div class="ev"><div class="when">2009 · 春节之前</div><div class="what">在烟台市芝罘区二马路给<a class="who" href="/memoir/#person-siyifu">四姨夫</a>的工地放电缆</div><div class="more">大约一个月。与后来去威海不是同一件事。</div></div>
         <div class="ev"><div class="when">2010 · 春节后</div><div class="what">去威海找同学 <a class="who" href="/memoir/#person-lx">LX</a></div><div class="more">也想见大学时单相思的 <a class="who" href="/memoir/#person-yyf">YYF</a>。后回济南，做保险销售。</div></div>
         <div class="ev"><div class="when">约 2010 年底</div><div class="what">经 <a class="who" href="/memoir/#person-zhp">ZHP</a> 介绍，卖饼干约三个月</div><div class="more">从保险离职之后，到 2011 年做设计之前。</div></div>
-        <div class="ev key"><div class="when">2011 — 2013 年底</div><div class="what">在淄博张店的装修公司做设计师</div><div class="more">画 CAD、效果图。出差到济南工地时认识<a class="who" href="/memoir/#person-zhaoyuanyuan">赵媛媛</a>。</div></div>
+        <div class="ev key"><div class="when">2011 — 2013 年底</div><div class="what">在淄博张店的装修公司做设计师</div><div class="more">画 CAD、效果图。出差到济南工地时认识<a class="who" href="/memoir/#person-zyy">ZYY</a>。</div></div>
         <div class="ev"><div class="when">2013</div><div class="what">买过房</div></div>
       </div>
     </div>
@@ -253,7 +228,7 @@ html:not(.gate-open) .to-top{display:none !important}
         <div class="ev key"><div class="when">2014 · 农历正月十一（公历 2 月 10 日）</div><div class="what">结婚，回到济南</div></div>
         <div class="ev"><div class="when">2014 · 6 月 9 日以前</div><div class="what">先去山东林海装饰</div><div class="more">最多约两个月，其间曾去东营出差。因不适应出差回到济南，再次面试济南林海。</div></div>
         <div class="ev key"><div class="when">2014.06.09 — 至今</div><div class="what">入职济南林海装饰工程有限公司</div><div class="more">2014 年 6 月 9 日入职的是济南林海。公司 2025 年更名为 <b>济南林海建设发展有限公司</b>。职务是施工员，对外在项目上担任技术负责人，没有建造师证书。</div></div>
-        <div class="ev key"><div class="when">2016.12.07</div><div class="what">女儿<a class="who" href="/memoir/#person-sunjiayan">孙嘉妍</a>出生</div></div>
+        <div class="ev key"><div class="when">2016.12.07</div><div class="what">女儿<a class="who" href="/memoir/#person-sjy">SJY</a>出生</div></div>
         <div class="ev"><div class="when">2019.05.31</div><div class="what">评为中级职称（工程技术专业）</div></div>
       </div>
     </div>
@@ -269,10 +244,10 @@ html:not(.gate-open) .to-top{display:none !important}
     </div>
   </section>
 
-  <p class="to-memoir"><a id="memoirLink" href="/memoir/#work">人生分卷</a><a id="eduLink" href="/memoir/#education">求学</a><span>上面的时间线仍只记里程碑。</span></p>
+  <p class="to-memoir"><a id="memoirLink" href="/memoir/#work">人生分卷</a><a id="eduLink" href="/memoir/#education">求学</a><a id="mediaLink" href="/media/">影与乐</a><span>上面的时间线仍只记里程碑。</span></p>
 
   <section id="works">
-    <div class="sh"><div class="kk">02 · 正在做</div><h2>我做的小东西</h2><p>用 AI 做的几个小工具，点开就能用。</p></div>
+    <div class="sh"><div class="kk">02 · 正在做</div><h2>我做的小东西</h2><p>用 AI 做的几个小工具，和喜欢的影视与音乐。</p></div>
     <div class="cards">
       <a class="card" href="/huozhe/">
         <div class="ic">活</div><h3>活着</h3><p>你已经活了多久。添加家人，算算活过的天数、距平均寿命还剩多少、和父母孩子还能相处多久。</p>
@@ -280,6 +255,9 @@ html:not(.gate-open) .to-top{display:none !important}
       <a class="card" href="/cooking/" style="--glow:rgba(147,190,156,.25);--icbg:linear-gradient(145deg,#CDE7C9,#93BE9C)">
         <div class="ic">食</div><h3>七大营养素家常菜</h3><p>按七大营养素搭配家常菜，也可以按冰箱现有食材配菜，或一次做三天的上班午饭。</p>
         <div class="go">打开 →<span>/cooking/</span></div></a>
+      <a class="card" href="/media/" style="--glow:rgba(233,161,166,.26);--icbg:linear-gradient(145deg,#F7D0D3,#D98C93)">
+        <div class="ic">影</div><h3>我看过的 · 我听过的</h3><p>整理反复重温的电影、剧集、童年屏幕记忆，以及网易云主页和把思绪拉回去的老歌。</p>
+        <div class="go">打开 →<span>/media/</span></div></a>
       <a class="card" href="http://kanban.sunfulei.com/" target="_blank" rel="noopener" style="--glow:rgba(159,195,218,.25);--icbg:linear-gradient(145deg,#D8EBF5,#9FC3DA)">
         <div class="ic">S3</div><h3>S3 装修项目进度看板<span class="ext">外部</span></h3><p>装修项目的进度看板，在新窗口打开。</p>
         <div class="go">新窗口打开 ↗<span>kanban.sunfulei.com</span></div></a>
@@ -326,8 +304,7 @@ html:not(.gate-open) .to-top{display:none !important}
     return Math.max(320, Math.min(520, Math.round(window.innerHeight * 0.45)));
   }
   function sync() {
-    var open = document.documentElement.classList.contains('gate-open');
-    btn.hidden = !open || window.scrollY <= limit();
+    btn.hidden = window.scrollY <= limit();
   }
   btn.addEventListener('click', function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
