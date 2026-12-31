@@ -29,6 +29,9 @@ test('all pages are public with no gate files or password markup', () => {
     expect(text, file).not.toContain('赵媛媛');
     expect(text, file).not.toContain('孙嘉妍');
     expect(text, file).not.toContain('崔浩');
+    expect(text, file).not.toContain('友谊苑');
+    expect(text, file).not.toContain('窑头小区');
+    expect(text, file).not.toContain('xsec_token');
     expect(text, file).not.toContain('person-zhaoyuanyuan');
     expect(text, file).not.toContain('person-sunjiayan');
     expect(text, file).not.toContain('65 万');
@@ -53,12 +56,13 @@ test('thoughts page loads data/thoughts.json, filters, searches, and expands', a
 
   await page.goto('/thoughts/');
   await expect(page.getByRole('heading', { name: '观点与奇思妙想' })).toBeVisible();
-  await expect(page.locator('#grid .card')).toHaveCount(24);
+  await expect(page.locator('#grid .card')).toHaveCount(36);
 
   await page.locator('#tabs button', { hasText: '奇思妙想' }).click();
   await expect(page).toHaveURL(/\/thoughts\/#whim$/);
-  await expect(page.locator('#grid .card')).toHaveCount(6);
+  await expect(page.locator('#grid .card')).toHaveCount(9);
   await expect(page.locator('#grid')).toContainText('小孔筛子');
+  await expect(page.locator('#grid')).toContainText('吃米粉');
 
   await page.locator('#tabs button', { hasText: '全部' }).click();
   await page.locator('#search').fill('陀螺');
