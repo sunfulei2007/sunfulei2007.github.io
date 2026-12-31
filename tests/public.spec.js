@@ -58,8 +58,8 @@ test('media page loads data/media.json and switches tabs & filters', async ({ pa
 
   await page.getByRole('tab', { name: '我听过的' }).click();
   await expect(page).toHaveURL(/\/media\/#listened$/);
-  await expect(page.locator('#neteaseMount')).toContainText('Ashitaka00');
-  await expect(page.locator('#neteaseMount')).toContainText('16162440');
+  await expect(page.locator('#neteaseMount')).toContainText('Ashitaka00喜欢的音乐');
+  await expect(page.locator('#neteaseMount iframe')).toHaveAttribute('src', /id=12510407/);
   await expect(page.locator('#listenedGrid .item')).toHaveCount(4);
 
   await page.setViewportSize({ width: 390, height: 844 });

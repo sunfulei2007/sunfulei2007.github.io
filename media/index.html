@@ -222,18 +222,22 @@ footer{margin-top:34px;color:var(--ink3);font-size:13px;line-height:1.7}
     var pid = String(ne.playlistId || '').trim();
     var embedHtml = '';
     if (/^\d+$/.test(pid)) {
-      embedHtml = '<div class="ne-embed"><iframe title="网易云音乐歌单" height="360" allow="autoplay" src="https://music.163.com/outchain/player?type=0&amp;id=' + encodeURIComponent(pid) + '&amp;auto=0&amp;height=340"></iframe></div>';
+      embedHtml = '<div class="ne-embed"><iframe title="' + esc(ne.playlistTitle || '网易云音乐歌单') + '" height="450" allow="autoplay" src="https://music.163.com/outchain/player?type=0&amp;id=' + encodeURIComponent(pid) + '&amp;auto=0&amp;height=430"></iframe></div>' +
+        '<p class="ne-hint">歌单直链：<a href="' + esc(ne.playlistUrl || ne.profileUrl) + '" target="_blank" rel="noopener">' + esc(ne.playlistTitle || '打开歌单') + '</a> · 如部分版权曲目在网页端仅支持试听，可点右上角跳转网易云 App 听完整版。</p>';
     } else {
       embedHtml = '<p class="ne-hint">已关联网易云主页（' + esc(ne.nickname) + '），歌单内嵌播放器将在填入具体歌单 ID 后自动显示。</p>';
     }
+    var subText = ne.trackCount
+      ? ('共 ' + esc(ne.trackCount) + ' 首 · 爱听音乐的孩子不会变坏')
+      : ('用户 ID：' + esc(ne.userId) + ' · 爱听音乐的孩子不会变坏');
     mount.innerHTML =
       '<div class="netease-box">' +
         '<div class="netease-head">' +
           '<div class="netease-title">' +
             '<div class="disc" aria-hidden="true">♪</div>' +
-            '<div><h2>网易云音乐 · ' + esc(ne.nickname || '我的歌单') + '</h2><p>用户 ID：' + esc(ne.userId) + ' · 爱听音乐的孩子不会变坏</p></div>' +
+            '<div><h2>' + esc(ne.playlistTitle || ('网易云音乐 · ' + (ne.nickname || '我的歌单'))) + '</h2><p>' + subText + '</p></div>' +
           '</div>' +
-          '<a class="btn-ne" href="' + esc(ne.profileUrl) + '" target="_blank" rel="noopener">打开网易云主页 ↗</a>' +
+          '<a class="btn-ne" href="' + esc(ne.playlistUrl || ne.profileUrl) + '" target="_blank" rel="noopener">在网易云打开 ↗</a>' +
         '</div>' +
         embedHtml +
       '</div>';
