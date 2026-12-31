@@ -1,0 +1,177 @@
+{
+  "netease": {
+    "userId": "16162440",
+    "nickname": "Ashitaka00",
+    "profileUrl": "https://music.163.com/#/user/home?id=16162440",
+    "playlistId": "12510407",
+    "playlistTitle": "Ashitaka00喜欢的音乐",
+    "playlistUrl": "https://music.163.com/#/playlist?id=12510407",
+    "trackCount": 2530
+  },
+  "watched": [
+    {
+      "title": "三傻大闹宝莱坞",
+      "category": "电影",
+      "tags": ["反复重温", "电影"],
+      "year": "重温",
+      "note": "差不多每年都要看一次。",
+      "memoirHref": "/memoir/#hobby-film",
+      "memoirLabel": "爱好 · 影视"
+    },
+    {
+      "title": "怒海潜将",
+      "category": "电影",
+      "tags": ["反复重温", "电影"],
+      "year": "国外电影",
+      "note": "真实故事改编，讲述的是黑人被歧视的时代。",
+      "memoirHref": "/memoir/#hobby-film",
+      "memoirLabel": "爱好 · 影视"
+    },
+    {
+      "title": "天道",
+      "category": "剧集",
+      "tags": ["反复重温", "剧集"],
+      "year": "连续剧",
+      "note": "前几天刚又重新看了一遍，里面重点说的就是强势文化和弱势文化。",
+      "memoirHref": "/memoir/#hobby-film",
+      "memoirLabel": "爱好 · 影视"
+    },
+    {
+      "title": "疑犯追踪",
+      "category": "剧集",
+      "tags": ["反复重温", "剧集"],
+      "year": "美剧",
+      "note": "印象很深、挺好看的一部美剧。",
+      "memoirHref": "/memoir/#hobby-film",
+      "memoirLabel": "爱好 · 影视"
+    },
+    {
+      "title": "宋康昊 · 河正宇 · 黄政民",
+      "category": "影人",
+      "tags": ["影人", "电影"],
+      "year": "韩国电影",
+      "note": "他们拍的一些韩国电影都挺好看，值得一部部慢慢刷。",
+      "memoirHref": "/memoir/#hobby-film",
+      "memoirLabel": "爱好 · 影视"
+    },
+    {
+      "title": "阿凡达",
+      "category": "电影",
+      "tags": ["电影", "岁月烙印"],
+      "year": "2010",
+      "note": "第一部上映那年去影院看过，也专门去网吧下载过。",
+      "memoirHref": "/memoir/#ybefore",
+      "memoirLabel": "回到 2010 年"
+    },
+    {
+      "title": "2012",
+      "category": "电影",
+      "tags": ["电影", "岁月烙印"],
+      "year": "2012",
+      "note": "因为这部电影，还曾重新联系过一位旧人。",
+      "memoirHref": "/memoir/#emo-after",
+      "memoirLabel": "回到 2012 年"
+    },
+    {
+      "title": "山楂树之恋",
+      "category": "电影",
+      "tags": ["电影", "岁月烙印"],
+      "year": "记忆关联",
+      "note": "每当听到这个名字，就会想起高中外出写生时河边的那棵山楂树。",
+      "memoirHref": "/memoir/#emo-lj",
+      "memoirLabel": "回到高中"
+    },
+    {
+      "title": "地雷战 · 地道战",
+      "category": "电影",
+      "tags": ["电影", "童年记忆"],
+      "year": "小学",
+      "note": "山上的小学把桌子搬空只留长条凳放电影，片子断了拿胶带粘起来接着放。",
+      "memoirHref": "/memoir/#edu-primary",
+      "memoirLabel": "回到小学"
+    },
+    {
+      "title": "西游记",
+      "category": "动画",
+      "tags": ["动画", "童年记忆"],
+      "year": "小学",
+      "note": "家里竖起红色旋转天线后最入迷的动画片，过年看着看着都不愿意去串门。",
+      "memoirHref": "/memoir/#edu-primary",
+      "memoirLabel": "回到小学"
+    },
+    {
+      "title": "海尔兄弟",
+      "category": "动画",
+      "tags": ["动画", "童年记忆"],
+      "year": "小学",
+      "note": "家里有了电视之后，印象最深的动画片之一。",
+      "memoirHref": "/memoir/#edu-primary",
+      "memoirLabel": "回到小学"
+    },
+    {
+      "title": "白眉大侠",
+      "category": "剧集",
+      "tags": ["剧集", "童年记忆"],
+      "year": "小学",
+      "note": "去三大娘家的黑白小电视上看，先问这一伙是好人还是坏人。",
+      "memoirHref": "/memoir/#edu-primary",
+      "memoirLabel": "回到小学"
+    },
+    {
+      "title": "新白娘子传奇",
+      "category": "剧集",
+      "tags": ["剧集", "童年记忆"],
+      "year": "小学",
+      "note": "在另一家邻居家看的黑白电视。",
+      "memoirHref": "/memoir/#edu-primary",
+      "memoirLabel": "回到小学"
+    },
+    {
+      "title": "笑傲江湖",
+      "category": "剧集",
+      "tags": ["剧集", "童年记忆"],
+      "year": "初中",
+      "note": "初中中午跟同桌 DGF 回家看过的电视剧。",
+      "memoirHref": "/memoir/#edu-junior",
+      "memoirLabel": "回到初中"
+    }
+  ],
+  "listened": [
+    {
+      "title": "开车路上的老歌",
+      "artist": "日常歌单",
+      "era": "当下",
+      "note": "喜欢在不堵的路上一个人开车听着歌，老歌能把思绪一下子拉回去。",
+      "memoirHref": "/memoir/#hobby-ride",
+      "memoirLabel": "爱好 · 开车与摩托",
+      "searchUrl": "https://music.163.com/#/user/home?id=16162440"
+    },
+    {
+      "title": "老鼠爱大米",
+      "artist": "杨臣刚",
+      "era": "高中",
+      "note": "那年冬天从济南回学校，紧接着元旦晚会上印象最深的一首歌。",
+      "memoirHref": "/memoir/#emo-lj",
+      "memoirLabel": "回到高中",
+      "searchUrl": "https://music.163.com/#/search/m/?s=%E8%80%81%E9%BC%A0%E7%88%B1%E5%A4%A7%E7%B1%B3"
+    },
+    {
+      "title": "好汉歌",
+      "artist": "刘欢",
+      "era": "小学",
+      "note": "家里双喇叭手提录音机磁带里的歌，童年院子里最熟悉的声音之一。",
+      "memoirHref": "/memoir/#edu-primary",
+      "memoirLabel": "回到小学",
+      "searchUrl": "https://music.163.com/#/search/m/?s=%E5%A5%BD%E6%B1%89%E6%AD%8C"
+    },
+    {
+      "title": "南泥湾",
+      "artist": "经典红歌",
+      "era": "小学",
+      "note": "磁带里的老歌，后来被我和小伙伴们盖录成了自己的声音。",
+      "memoirHref": "/memoir/#edu-primary",
+      "memoirLabel": "回到小学",
+      "searchUrl": "https://music.163.com/#/search/m/?s=%E5%8D%97%E6%B3%A5%E6%B9%BE"
+    }
+  ]
+}
