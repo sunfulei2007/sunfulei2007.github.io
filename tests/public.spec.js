@@ -13,6 +13,7 @@ test('all pages are public with no gate files or password markup', () => {
     'cooking/index.html',
     'huozhe/index.html',
     'media/index.html',
+    'thoughts/index.html',
   ];
   for (const file of pages) {
     const html = fs.readFileSync(file, 'utf8');
@@ -23,10 +24,11 @@ test('all pages are public with no gate files or password markup', () => {
     expect(html, file).not.toContain('请先验证');
   }
 
-  for (const file of ['index.html', 'memoir/index.html', 'media/index.html', 'data/media.json']) {
+  for (const file of ['index.html', 'memoir/index.html', 'media/index.html', 'data/media.json', 'thoughts/index.html', 'data/thoughts.json']) {
     const text = fs.readFileSync(file, 'utf8');
     expect(text, file).not.toContain('赵媛媛');
     expect(text, file).not.toContain('孙嘉妍');
+    expect(text, file).not.toContain('崔浩');
     expect(text, file).not.toContain('person-zhaoyuanyuan');
     expect(text, file).not.toContain('person-sunjiayan');
     expect(text, file).not.toContain('65 万');
@@ -42,6 +44,32 @@ test('all pages are public with no gate files or password markup', () => {
   expect(home).toContain('ZYY');
   expect(home).toContain('SJY');
   expect(home).toContain('href="/media/"');
+  expect(home).toContain('href="/thoughts/"');
+});
+
+test('thoughts page loads data/thoughts.json, filters, searches, and expands', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+
+  await page.goto('/thoughts/');
+  await expect(page.getByRole('heading', { name: '观点与奇思妙想' })).toBeVisible();
+  await expect(page.locator('#grid .card')).toHaveCount(24);
+
+  await page.locator('#tabs button', { hasText: '奇思妙想' }).click();
+  await expect(page).toHaveURL(/\/thoughts\/#whim$/);
+  await expect(page.locator('#grid .card')).toHaveCount(6);
+  await expect(page.locator('#grid')).toContainText('小孔筛子');
+
+  await page.locator('#tabs button', { hasText: '全部' }).click();
+  await page.locator('#search').fill('陀螺');
+  await expect(page.locator('#grid .card')).toHaveCount(1);
+  await page.locator('#grid summary').first().click();
+  await expect(page.locator('#grid details.more')).toHaveAttribute('open', '');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  expect(errors).toEqual([]);
 });
 
 test('media page loads data/media.json and switches tabs & filters', async ({ page }) => {

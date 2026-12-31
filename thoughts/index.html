@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E131C">
+<meta name="description" content="孙福磊（猴哥）的个人观点与奇思妙想：从《我留文字在人间》和日常写作对话中提炼的生活随想、工程比喻与 AI 思考。">
+<title>观点与奇思妙想 · 孙福磊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B5452F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23FCEFE2' font-family='serif' font-weight='900'%3E%E6%80%9D%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg0:#0E131C;--panel:#18202D;--panel2:#1E2737;
+  --ink:#F1E8DA;--ink2:#BDB2A2;--ink3:#857F78;
+  --line:rgba(255,232,200,.09);--line2:rgba(255,232,200,.16);
+  --lamp:#F2B661;--lamp2:#FFD592;--ember:#E5894A;--sage:#93BE9C;--sky:#9FC3DA;--rose:#E9A1A6;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg0);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(1100px 620px at 78% -8%,rgba(242,182,97,.15),transparent 60%),radial-gradient(800px 600px at -10% 34%,rgba(147,190,156,.08),transparent 60%),linear-gradient(180deg,#121926,#0E131C 42%)}
+a{color:var(--lamp2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px 80px}
+
+/* 顶栏 */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:900;letter-spacing:.18em;font-size:18px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.seal{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#C9573A,#9C3A26);color:#FCEFE2;font-size:21px;box-shadow:0 6px 18px -6px rgba(201,87,58,.6)}
+.nav-links{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{color:var(--ink2)}
+.nav-links a:hover{color:var(--lamp2);text-decoration:none}
+
+.kicker{margin-top:26px;font-size:12px;letter-spacing:.36em;color:var(--ember);font-weight:600}
+h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter-spacing:.14em;line-height:1.25;
+  background:linear-gradient(100deg,#FFE9BE,var(--lamp) 50%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:12px 0 22px;color:var(--ink2);font-size:15.5px;max-width:46em}
+
+/* 吸顶筛选栏 */
+.bar{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;
+  margin:0 -28px;padding:max(10px,env(safe-area-inset-top)) 28px 10px;
+  background:rgba(18,25,38,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,232,200,.09)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;cursor:pointer;color:var(--ink2);background:rgba(255,255,255,.03);
+  border:1px solid var(--line2);border-radius:999px;padding:7px 16px;min-height:40px;transition:all .18s}
+.tabs button:hover{color:var(--ink);border-color:rgba(255,213,146,.35)}
+.tabs button[aria-selected="true"]{color:#24170E;background:linear-gradient(180deg,#F2A55E,#E0803F);border-color:transparent;font-weight:700}
+.tabs button:focus-visible,.search:focus-visible{outline:2px solid var(--lamp2);outline-offset:2px}
+.search-wrap{position:relative;flex:0 0 210px}
+.search{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.04);
+  border:1px solid var(--line2);border-radius:999px;padding:8px 14px;min-height:38px}
+.search::placeholder{color:var(--ink3)}
+
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 18px}
+.cat-desc{color:var(--ink2);font-size:14px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{font-size:12.5px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.03)}
+.stat b{color:var(--lamp2);font-weight:700}
+
+/* 卡片 */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{--accent:var(--lamp);display:flex;flex-direction:column;padding:20px 22px 18px;border-radius:20px;
+  background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s;position:relative}
+.card[data-cat="whim"]{--accent:#F2B661}
+.card[data-cat="ai"]{--accent:#9FC3DA}
+.card[data-cat="life"]{--accent:#93BE9C}
+.card[data-cat="growth"]{--accent:#E9A1A6}
+.card:hover{border-color:rgba(242,182,97,.36);transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.date-src{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.date-src b{color:var(--ink2);font-weight:500}
+.pill{font-size:11.5px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.card h2{margin:10px 0 0;font-family:var(--serif);font-size:21px;font-weight:900;letter-spacing:.03em;line-height:1.4;color:var(--ink)}
+.quote{margin:12px 0 0;padding:2px 0 2px 12px;border-left:2px solid var(--accent);
+  font-family:var(--serif);font-size:15.5px;line-height:1.65;color:#F8EFE1}
+.summary{margin:12px 0 0;font-size:14.2px;color:var(--ink2);line-height:1.75}
+
+details.more{margin-top:12px;border-top:1px dashed var(--line2);padding-top:10px}
+details.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;color:var(--accent);user-select:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"＋";font-size:12px;opacity:.85}
+details.more .lbl-close{display:none}
+details.more[open] .lbl-open{display:none}
+details.more[open] .lbl-close{display:inline}
+details.more[open] summary::after{content:"－"}
+details.more .body{margin-top:10px;font-size:14px;color:var(--ink2);line-height:1.85;white-space:pre-line}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11.5px;color:var(--ink3);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+
+.foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+.foot a{color:var(--lamp2);border-bottom:1px dashed rgba(255,213,146,.42)}
+.foot a:hover{text-decoration:none;border-bottom-color:var(--lamp)}
+.foot .src-note{color:var(--ink3);font-size:12px}
+
+.empty,.error-note{grid-column:1/-1;padding:24px;border-radius:18px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);font-size:14.5px;text-align:center}
+
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;line-height:1.8}
+.to-top{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:rgba(24,32,45,.94);color:var(--lamp2);box-shadow:0 10px 22px -14px rgba(0,0,0,.9);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.to-top:hover{border-color:rgba(255,213,146,.42);background:#1c2636}
+.to-top:focus-visible{outline:2px solid var(--lamp2);outline-offset:3px}
+.to-top[hidden]{display:none !important}
+@media (prefers-reduced-motion: reduce){.card,.tabs button,.to-top{transition:none}}
+@media (max-width:760px){
+  .wrap{padding:0 16px 64px}
+  h1{font-size:34px;letter-spacing:.1em}
+  .bar{margin:0 -16px;padding:max(8px,env(safe-area-inset-top)) 16px 10px}
+  .tabs button{font-size:13px;padding:6px 12px;min-height:36px}
+  .search-wrap{flex:1 1 100%}
+  .grid{grid-template-columns:1fr}
+  .card{padding:18px 16px 16px}
+  .card h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><span class="seal">思</span>观点与奇思</a>
+    <nav class="nav-links" aria-label="导航">
+      <a href="/media/">影与乐</a>
+      <a href="/memoir/#work">人生分卷</a>
+      <a id="homeLink" href="/">返回首页</a>
+    </nav>
+  </div>
+
+  <div class="kicker">我留文字在人间 · 随想集</div>
+  <h1>观点与奇思妙想</h1>
+  <p class="lede" id="lede">从《我留文字在人间》和日常写作对话里整理出的个人观点、比喻与生活随想。挑掉了空泛套话，留下的都是当时真想明白、或者突然觉得有意思的那一刻。</p>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="按主题筛选" id="tabs"></div>
+    <div class="search-wrap">
+      <input type="search" class="search" id="search" placeholder="搜关键词，如 筛子、厨房、AI" aria-label="搜索观点与奇思妙想">
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <p class="cat-desc" id="catDesc"></p>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
+
+  <footer>
+    这里收录的是公开发表文章中的精选，以及日常写作对话里整理出来的思考手记。想看完整时间线？回到<a href="/#timeline">首页前半生</a>、<a href="/memoir/#work">人生分卷</a>或<a href="/media/">我看过的 · 我听过的</a>。
+  </footer>
+</div>
+
+<button type="button" class="to-top" id="toTop" hidden aria-label="返回顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<script>
+(function () {
+  var state = { cat: 'all', q: '' };
+  var dataset = null;
+  var catMap = {};
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function renderTabs() {
+    var items = dataset.items || [];
+    var tabsEl = document.getElementById('tabs');
+    var defs = [{ id: 'all', name: '全部', count: items.length }].concat(
+      (dataset.categories || []).map(function (c) {
+        return {
+          id: c.id,
+          name: c.name,
+          count: items.filter(function (x) { return x.category === c.id; }).length
+        };
+      })
+    );
+    tabsEl.innerHTML = defs.map(function (d) {
+      var on = state.cat === d.id;
+      return '<button type="button" role="tab" data-cat="' + esc(d.id) + '" aria-selected="' + (on ? 'true' : 'false') + '" tabindex="' + (on ? '0' : '-1') + '">' +
+        esc(d.name) + ' <span style="opacity:.65">' + d.count + '</span></button>';
+    }).join('');
+  }
+
+  function filteredItems() {
+    var q = state.q.trim().toLowerCase();
+    return (dataset.items || []).filter(function (x) {
+      if (state.cat !== 'all' && x.category !== state.cat) return false;
+      if (!q) return true;
+      var hay = [x.title, x.quote, x.summary, x.detail, (x.tags || []).join(' '), x.sourceLabel].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+
+  function renderGrid() {
+    var list = filteredItems();
+    var all = dataset.items || [];
+    var catDesc = document.getElementById('catDesc');
+    if (state.cat === 'all') {
+      catDesc.textContent = '按「奇思妙想、AI 与思考、生活与人间、自省与养育」四个角度收录，点击卡片下方可展开原文随记。';
+    } else if (catMap[state.cat]) {
+      catDesc.textContent = catMap[state.cat].desc || '';
+    }
+    var pubCount = list.filter(function (x) { return !!x.articleUrl; }).length;
+    document.getElementById('stats').innerHTML =
+      '<span class="stat">当前 <b>' + list.length + '</b> / ' + all.length + ' 篇</span>' +
+      '<span class="stat">含公众号原文 <b>' + pubCount + '</b> 篇</span>';
+
+    var grid = document.getElementById('grid');
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty">没找到匹配的条目，换个关键词或点回「全部」看看。</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function (x) {
+      var catName = (catMap[x.category] && catMap[x.category].name) || x.category;
+      var tagsHtml = (x.tags || []).map(function (t) {
+        return '<span class="tag">#' + esc(t) + '</span>';
+      }).join('');
+      var left = x.siteHref
+        ? '<a href="' + esc(x.siteHref) + '">' + esc(x.siteLabel || '站内关联') + ' →</a>'
+        : '<span></span>';
+      var right = x.articleUrl
+        ? '<a href="' + esc(x.articleUrl) + '" target="_blank" rel="noopener">公众号原文 ↗</a>'
+        : '';
+      var footHtml = (x.siteHref || x.articleUrl)
+        ? '<div class="foot">' + left + right + '</div>'
+        : '';
+      var more = x.detail
+        ? '<details class="more"><summary><span class="lbl-open">展开随记</span><span class="lbl-close">收起随记</span></summary><div class="body">' + esc(x.detail) + '</div></details>'
+        : '';
+      return '<article class="card" id="' + esc(x.id) + '" data-cat="' + esc(x.category) + '">' +
+        '<div class="card-top">' +
+          '<span class="date-src">' + esc(x.date) + ' · <b>' + esc(x.sourceLabel) + '</b></span>' +
+          '<span class="pill">' + esc(catName) + '</span>' +
+        '</div>' +
+        '<h2>' + esc(x.title) + '</h2>' +
+        '<blockquote class="quote">' + esc(x.quote) + '</blockquote>' +
+        '<p class="summary">' + esc(x.summary) + '</p>' +
+        more +
+        (tagsHtml ? '<div class="tags">' + tagsHtml + '</div>' : '') +
+        footHtml +
+      '</article>';
+    }).join('');
+  }
+
+  function applyHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!dataset) return;
+    if (h && catMap[h]) state.cat = h;
+    else if (!h || h === 'all') state.cat = 'all';
+    renderTabs();
+    renderGrid();
+  }
+
+  document.getElementById('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cat]');
+    if (!b) return;
+    var next = b.getAttribute('data-cat');
+    state.cat = next;
+    history.replaceState(null, '', next === 'all' ? location.pathname : '#' + next);
+    renderTabs();
+    renderGrid();
+  });
+
+  document.getElementById('tabs').addEventListener('keydown', function (e) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll('#tabs button[role="tab"]'));
+    var i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    var n = null;
+    if (e.key === 'ArrowRight') n = (i + 1) % btns.length;
+    else if (e.key === 'ArrowLeft') n = (i - 1 + btns.length) % btns.length;
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = btns.length - 1;
+    if (n === null) return;
+    e.preventDefault();
+    btns[n].click();
+    btns[n].focus();
+  });
+
+  document.getElementById('search').addEventListener('input', function (e) {
+    state.q = e.target.value || '';
+    renderGrid();
+  });
+
+  window.addEventListener('hashchange', applyHash);
+
+  fetch('/data/thoughts.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      dataset = data;
+      catMap = {};
+      (data.categories || []).forEach(function (c) { catMap[c.id] = c; });
+      if (data.subtitle) document.getElementById('lede').textContent = data.subtitle;
+      applyHash();
+    })
+    .catch(function () {
+      document.getElementById('grid').innerHTML = '<div class="error-note">暂时没能读取随想内容，请刷新页面重试。</div>';
+    });
+
+  var btn = document.getElementById('toTop');
+  function limit() { return Math.max(320, Math.min(520, Math.round(window.innerHeight * 0.45))); }
+  function sync() { btn.hidden = window.scrollY <= limit(); }
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
