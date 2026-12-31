@@ -97,6 +97,19 @@ section{padding-top:72px}
 a.who{color:var(--lamp2);border-bottom:1px solid rgba(255,213,146,.45)}
 a.who:hover{color:var(--lamp)}
 
+/* 观点摘录 */
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.qcard{--accent:var(--lamp);display:flex;flex-direction:column;padding:20px 22px 18px;border-radius:20px;background:var(--panel);border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
+.qcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 48%,transparent);box-shadow:0 20px 44px -26px rgba(0,0,0,.8)}
+.qcard .qt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink3)}
+.qcard .qcat{color:var(--accent);font-weight:700;letter-spacing:.08em}
+.qcard blockquote{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.65;color:#F8EFE1;flex:1}
+.qcard .qfoot{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink3)}
+.qcard .qfoot span:last-child{color:var(--lamp2)}
+.section-more{margin-top:16px;text-align:right;font-size:13.5px}
+.section-more a{color:var(--lamp2);border-bottom:1px dashed rgba(255,213,146,.45)}
+.section-more a:hover{border-bottom-color:var(--lamp)}
+
 /* 入口卡片 */
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{position:relative;display:flex;flex-direction:column;padding:22px 22px 18px;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:220px}
@@ -121,6 +134,7 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:30px;padding-top:44px}
   .facts{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
   .stage{grid-template-columns:1fr;gap:12px}
   .stage-h{position:static;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
@@ -160,7 +174,7 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="./"><span class="seal">磊</span>我的一生</a>
-    <nav class="nav"><a href="#timeline">前半生</a><a href="/memoir/#work">分卷</a><a href="/media/">影与乐</a><a href="#works">作品</a><a class="hide-m" href="#closing">结语</a></nav>
+    <nav class="nav"><a href="#timeline">前半生</a><a href="/memoir/#work">分卷</a><a href="/thoughts/">观点</a><a href="/media/">影与乐</a><a href="#works">作品</a><a class="hide-m" href="#closing">结语</a></nav>
   </div>
 
   <header class="hero">
@@ -244,10 +258,33 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
     </div>
   </section>
 
-  <p class="to-memoir"><a id="memoirLink" href="/memoir/#work">人生分卷</a><a id="eduLink" href="/memoir/#education">求学</a><a id="mediaLink" href="/media/">影与乐</a><span>上面的时间线仍只记里程碑。</span></p>
+  <p class="to-memoir"><a id="memoirLink" href="/memoir/#work">人生分卷</a><a id="eduLink" href="/memoir/#education">求学</a><a id="thoughtsLink" href="/thoughts/">观点与奇思</a><a id="mediaLink" href="/media/">影与乐</a><span>上面的时间线仍只记里程碑。</span></p>
+
+  <section id="thoughts">
+    <div class="sh"><div class="kk">02 · 正在想</div><h2>观点与奇思妙想</h2><p>从《我留文字在人间》和日常写作对话里，挑出最像我自己的念头。</p></div>
+    <div class="quotes">
+      <a class="qcard" href="/thoughts/#whim" style="--accent:#F2B661">
+        <div class="qt"><span class="qcat">奇思妙想</span><span>2026-12</span></div>
+        <blockquote>所谓敏感，不是毛病，是你长在背上的翅膀，是用来触摸生活颗粒度的筛子。</blockquote>
+        <div class="qfoot"><span>心里的「小孔筛子」与背上的翅膀</span><span>读更多 →</span></div></a>
+      <a class="qcard" href="/thoughts/#ai" style="--accent:#9FC3DA">
+        <div class="qt"><span class="qcat">AI 与思考</span><span>2026-12</span></div>
+        <blockquote>可以 AI First，但一定不能 AI Only——模型每周更新，日子还得一天一天慢慢过。</blockquote>
+        <div class="qfoot"><span>《头号玩家》与「关服开关」</span><span>读更多 →</span></div></a>
+      <a class="qcard" href="/thoughts/#life" style="--accent:#93BE9C">
+        <div class="qt"><span class="qcat">生活与人间</span><span>2026-12</span></div>
+        <blockquote>以前向外求，用嘴和腿表达；现在进厨房，用菜肉和锅碗瓢盆表达自己。</blockquote>
+        <div class="qfoot"><span>带饭的「中值」活法与时间折叠</span><span>读更多 →</span></div></a>
+      <a class="qcard" href="/thoughts/#growth" style="--accent:#E9A1A6">
+        <div class="qt"><span class="qcat">自省与养育</span><span>2026-12</span></div>
+        <blockquote>去「幕后」，去「生产端」，见「真实面」——别只站在台前看涂脂抹粉后的布景。</blockquote>
+        <div class="qfoot"><span>消费端看繁华，生产端看劳动</span><span>读更多 →</span></div></a>
+    </div>
+    <div class="section-more"><a href="/thoughts/">查看全部 24 篇观点与奇思妙想 →</a></div>
+  </section>
 
   <section id="works">
-    <div class="sh"><div class="kk">02 · 正在做</div><h2>我做的小东西</h2><p>用 AI 做的几个小工具，和喜欢的影视与音乐。</p></div>
+    <div class="sh"><div class="kk">03 · 正在做</div><h2>我做的小东西</h2><p>用 AI 做的几个小工具，和喜欢的影视与音乐。</p></div>
     <div class="cards">
       <a class="card" href="/huozhe/">
         <div class="ic">活</div><h3>活着</h3><p>你已经活了多久。添加家人，算算活过的天数、距平均寿命还剩多少、和父母孩子还能相处多久。</p>
