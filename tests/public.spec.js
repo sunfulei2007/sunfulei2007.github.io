@@ -56,7 +56,7 @@ test('records page loads text, photos, and Douyin videos cleanly', async ({ page
 
   await page.goto('/thoughts/');
   await expect(page.getByRole('heading', { name: '我的记录' })).toBeVisible();
-  await expect(page.locator('#grid .card')).toHaveCount(54);
+  await expect(page.locator('#grid .card')).toHaveCount(59);
 
   await page.locator('#mainTabs button', { hasText: '文字' }).click();
   await expect(page.locator('#grid .card')).toHaveCount(36);
@@ -71,8 +71,9 @@ test('records page loads text, photos, and Douyin videos cleanly', async ({ page
 
   await page.locator('#mainTabs button', { hasText: '视频' }).click();
   await expect(page).toHaveURL(/\/thoughts\/#videos$/);
-  await expect(page.locator('#grid .card')).toHaveCount(12);
+  await expect(page.locator('#grid .card')).toHaveCount(17);
   await expect(page.locator('#douyinBannerMount')).toContainText('Monkey2080');
+  await expect(page.locator('#subFilters button', { hasText: '2022 年' })).toBeVisible();
 
   await page.locator('#mainTabs button', { hasText: '全部' }).click();
   await page.locator('#search').fill('陀螺');
@@ -116,6 +117,8 @@ test('homepage, memoir, huozhe, and cooking open directly without gate', async (
 
   await page.goto('/');
   await expect(page.locator('.hero h1')).toContainText('孙福磊');
+  await expect(page.locator('#timeline .stage')).toHaveCount(6);
+  await expect(page.locator('#scenic-timeline .ev.scenic')).toHaveCount(17);
   await expect(page.locator('a.card[href="/media/"]')).toBeVisible();
 
   await page.goto('/memoir/#person-zyy');

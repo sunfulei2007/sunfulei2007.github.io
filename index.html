@@ -96,6 +96,18 @@ section{padding-top:72px}
 .ev .what{font-size:15.5px;color:var(--ink);margin-top:2px}
 .ev .more{font-size:13.5px;color:var(--ink2);margin-top:4px}
 .ev .more b{color:var(--ink);font-weight:600}
+.ev.scenic{display:flex;gap:14px;align-items:center}
+.ev.scenic .sthumb{position:relative;flex:0 0 118px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#0B0F17;border:1px solid var(--line)}
+.ev.scenic .sthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.ev.scenic:hover .sthumb img{transform:scale(1.04)}
+.ev.scenic .splay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(14,19,28,.74);border:1px solid rgba(255,232,200,.72);color:#FFE9BE;font-size:10px;padding-left:2px}
+.ev.scenic .sbody{min-width:0;flex:1}
+.ev.scenic .smeta{font-size:12px;color:var(--ink3);margin-top:4px;font-variant-numeric:tabular-nums}
+.ev.scenic .smeta a{color:var(--lamp2);border-bottom:1px dashed rgba(255,213,146,.42);margin-left:8px}
+@media (max-width:560px){
+  .ev.scenic{gap:11px;align-items:flex-start}
+  .ev.scenic .sthumb{flex:0 0 92px;aspect-ratio:4/3;margin-top:2px}
+}
 a.who{color:var(--lamp2);border-bottom:1px solid rgba(255,213,146,.45)}
 a.who:hover{color:var(--lamp)}
 
@@ -265,6 +277,63 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
         <div class="ev"><div class="when">2026 · 6 月</div><div class="what">买了第一辆踏板摩托</div><div class="more">2022 年考了摩托车驾驶证，当时觉得太贵，一直没买。觉得时间不多了，到 2026 年 6 月才买。到 2026 年 11 月，已经骑了约 3500 公里。</div></div>
       </div>
     </div>
+
+    <div class="stage" id="scenic-timeline">
+      <div class="stage-h"><div class="no">陆</div><h3>沿途风景</h3><div class="yr">2022 — 2026</div><div class="ds">每年从抖音（Monkey2080）挑出几条点赞与观看较高的风景视频，按时间排下来。</div></div>
+      <div class="tl">
+        <a class="ev scenic" href="https://www.douyin.com/video/7132442849337019685" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202208-sunset-road.webp" alt="2022 落日余晖与晚霞" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2022 · 08 · 16</div><div class="what">落日余晖与晚霞</div><div class="more">生活再苦，自己加糖，感受生活的能力不能丢。</div><div class="smeta">972 播放 · 4 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7149460045355404575" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202210-village-pumpkin.webp" alt="2022 金秋庄稼" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2022 · 10 · 01</div><div class="what">有人说，庄稼是村庄的风景</div><div class="more">金秋老家院子里的南瓜藤与小黄花。</div><div class="smeta">1,642 播放 · 5 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic key" href="https://www.douyin.com/video/7303495533807652130" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202311-village-elder.webp" alt="2023 一个村庄的灵魂正在老去" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2023 · 11 · 20</div><div class="what">一个村庄的「灵魂」正在老去</div><div class="more">阳光下远山与公路上的背影，全号获赞最高的一条风景记录。</div><div class="smeta">2,773 播放 · 108 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7314293870785842471" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202312-subway-sun.webp" alt="2023 地铁口的午后阳光" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2023 · 12 · 19</div><div class="what">地铁口的午后阳光</div><div class="more">午后阳光按时洒在人间，心里说了声「要记录下来」。</div><div class="smeta">3,151 播放 · 53 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7335652802703789366" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202402-home-snow.webp" alt="2024 家门口的春节雪景" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2024 · 02 · 14（置顶）</div><div class="what">家门口的春节雪景</div><div class="more">红对联、老树与落雪，静得像一幅画。</div><div class="smeta">640 播放 · 31 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7344702291695406372" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202403-canyon-path.webp" alt="2024 山谷步道" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2024 · 03 · 10</div><div class="what">大山深处 · 山谷步道</div><div class="more">顺着岩缝里的蓝栏杆往山里走，风一吹就踏实了。</div><div class="smeta">2,131 播放 · 11 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7378290354367319350" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202406-home-tree.webp" alt="2024 人是漂泊的船家是温暖的岸" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2024 · 06 · 08（置顶）</div><div class="what">人是漂泊的船，家是温暖的岸</div><div class="more">和 2 月雪景同机位，老家路口的大树到了夏天绿得透亮。</div><div class="smeta">1,609 播放 · 57 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic key" href="https://www.douyin.com/video/7383548354183171391" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202406-mountain-rail.webp" alt="2024 大山上装护栏了" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2024 · 06 · 23</div><div class="what">大山上装护栏了</div><div class="more">11 秒山道随手拍，全号公开观看最高之一。</div><div class="smeta">1.4万 播放 · 79 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7510566737981902114" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202505-wheat-field.webp" alt="2025 故乡的黄土地" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2025 · 05 · 31</div><div class="what">就恋故乡的这片黄土地</div><div class="more">风吹金黄麦浪，田野安安静静。</div><div class="smeta">1,717 播放 · 9 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7540908612294987043" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202508-sunny-ave.webp" alt="2025 晴日经十路" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2025 · 08 · 21</div><div class="what">晴日高空看经十路</div><div class="more">八月底的大晴天，车流和树荫一起铺在眼底。</div><div class="smeta">3,961 播放 · 40 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7542382026210823424" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202508-rainy-ave.webp" alt="2025 雨天的城市大道" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2025 · 08 · 25</div><div class="what">雨天的城市大道</div><div class="more">夏雨压低天色，高处看车流缓缓流动。</div><div class="smeta">3,804 播放 · 38 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7551782067677629711" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202509-jingshi-noon.webp" alt="2025 中午一点半的经十路" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2025 · 09 · 19</div><div class="what">中午一点半的经十路</div><div class="more">高楼绿树之间，午后的城市一点不歇。</div><div class="smeta">3,408 播放 · 57 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic key" href="https://www.douyin.com/video/7552343681433537827" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202509-mountain-stream.webp" alt="2025 山间有溪流" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2025 · 09 · 20</div><div class="what">山间有溪流</div><div class="more">捧一汪清澈见底的山涧溪水，当年播放最高的户外小片。</div><div class="smeta">4,222 播放 · 3 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7597391889415129780" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202601-jingshi-dusk.webp" alt="2026 经十路暮色" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2026 · 01 · 20</div><div class="what">经十路 17:45 暮色</div><div class="more">橘金色的晚霞和刚亮起的车灯汇成一条河。</div><div class="smeta">1,470 播放 · 30 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7635591625426844367" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202605-wind-rainstorm.webp" alt="2026 一场大风把大雨吹出来了" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2026 · 05 · 03</div><div class="what">一场大风把大雨吹出来了</div><div class="more">五月三号的大风与水雾，扑过远山与高楼。</div><div class="smeta">2,544 播放 · 35 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic" href="https://www.douyin.com/video/7693524899734297792" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202610-forest-moto.webp" alt="2026 独路林间踏板摩托" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2026 · 10 · 06</div><div class="what">独路 · 林间踏板摩托</div><div class="more">阳光斜照弯道，把第一辆踏板摩托停在山林路边歇口气。</div><div class="smeta">432 播放 · 23 赞 · 去抖音观看 ↗</div></div></a>
+        <a class="ev scenic key" href="https://www.douyin.com/video/7719312539868417250" target="_blank" rel="noopener noreferrer">
+          <div class="sthumb"><img src="/assets/videos/dy-202612-longdong-snow.webp" alt="2026 雪后龙洞风景美" loading="lazy"><span class="splay" aria-hidden="true">▶</span></div>
+          <div class="sbody"><div class="when">2026 · 12 · 13（发于 12 · 14）</div><div class="what">雪后龙洞风景美</div><div class="more">雪压山崖、树梢发白，像铺开的一幅冬日水墨。</div><div class="smeta">832 播放 · 15 赞 · 去抖音观看 ↗</div></div></a>
+      </div>
+    </div>
   </section>
 
   <p class="to-memoir"><a id="memoirLink" href="/memoir/#work">人生分卷</a><a id="eduLink" href="/memoir/#education">求学</a><a id="thoughtsLink" href="/thoughts/">我的记录</a><a id="mediaLink" href="/media/">影与乐</a><span>上面的时间线仍只记里程碑。</span></p>
@@ -293,11 +362,11 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
         <div class="mbody">
           <div class="qt"><span class="qcat">视频 · 抖音风景</span><span>2023 — 2026</span></div>
           <div class="mtitle">经十路 17:45 暮色 · 山村与雪景</div>
-          <div class="mdesc">精选 12 条不同年份点赞和观看较高的风景视频外链。</div>
+          <div class="mdesc">精选 17 条 2022–2026 年点赞和观看较高的风景视频外链。</div>
           <div class="qfoot"><span>活在这珍贵的人间 · Monkey2080</span><span>看视频 →</span></div>
         </div></a>
     </div>
-    <div class="section-more"><a href="/thoughts/">查看全部 54 条记录（36 文字 · 6 图片 · 12 视频）→</a></div>
+    <div class="section-more"><a href="/thoughts/">查看全部 59 条记录（36 文字 · 6 图片 · 17 视频）→</a></div>
   </section>
 
   <section id="works">
