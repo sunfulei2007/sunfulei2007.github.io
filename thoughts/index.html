@@ -175,7 +175,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 
   <div class="kicker">文字 · 图片 · 视频</div>
   <h1>我的记录</h1>
-  <p class="lede">把想明白的文字、拍下的风景和走过的路放在一起：36 条来自公众号、小红书与写作对话的观点随想，6 张本地实拍风景照，以及抖音「活在这珍贵的人间」精选的 12 条不同年份风景视频。</p>
+  <p class="lede">把想明白的文字、拍下的风景和走过的路放在一起：36 条来自公众号、小红书与写作对话的观点随想，6 张本地实拍风景照，以及抖音「活在这珍贵的人间」精选的 17 条 2022–2026 年风景视频。</p>
 
   <div class="bar">
     <div class="tabs" role="tablist" aria-label="记录类型" id="mainTabs"></div>
@@ -288,7 +288,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
       };
     } else if (state.tab === 'video') {
       var vids = mediaData.videos || [];
-      var years = ['all', '2026', '2025', '2024', '2023'];
+      var years = ['all', '2026', '2025', '2024', '2023', '2022'];
       box.innerHTML = years.map(function (y) {
         var cnt = y === 'all' ? vids.length : vids.filter(function (v) { return v.year === y; }).length;
         return '<button type="button" data-year="' + y + '" aria-pressed="' + (state.year === y ? 'true' : 'false') + '">' + (y === 'all' ? '全部年份' : y + ' 年') + ' ' + cnt + '</button>';
