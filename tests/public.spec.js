@@ -42,6 +42,7 @@ test('all pages are public with no gate files or password markup', () => {
     expect(text, file).not.toContain('赵媛媛');
     expect(text, file).not.toContain('孙嘉妍');
     expect(text, file).not.toContain('崔浩');
+    expect(text, file).not.toContain('刘玉倩');
     expect(text, file).not.toContain('友谊苑');
     expect(text, file).not.toContain('窑头小区');
     expect(text, file).not.toContain('xsec_token');
@@ -156,8 +157,9 @@ test('brain food page loads books, movies, and NetEase playlist cleanly', async 
 
   await page.getByRole('tab', { name: /^人/ }).click();
   await expect(page).toHaveURL(/\/media\/#people$/);
-  await expect(page.locator('#peopleGrid .person-card')).toHaveCount(19);
+  await expect(page.locator('#peopleGrid .person-card')).toHaveCount(20);
   await expect(page.locator('#peopleGrid')).toContainText('姓孙的老师');
+  await expect(page.locator('#peopleGrid')).toContainText('LYQ');
 
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -177,7 +179,9 @@ test('profile page loads now, principles, footprint, and uses cleanly', async ({
   await page.getByRole('tab', { name: '足迹' }).click();
   await expect(page.locator('#placesGrid .card')).toHaveCount(8);
   await page.getByRole('tab', { name: '装备' }).click();
-  await expect(page.locator('#usesMount .card')).toHaveCount(11);
+  await expect(page.locator('#usesMount .card')).toHaveCount(12);
+  await expect(page.locator('#usesMount')).toContainText('三阳飞度 150');
+  await expect(page.locator('#usesMount')).toContainText('微信输入法');
 
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
