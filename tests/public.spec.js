@@ -29,6 +29,7 @@ test('all pages are public with no gate files or password markup', () => {
     'memoir/index.html',
     'media/index.html',
     'data/books.json',
+    'data/courses.json',
     'data/media.json',
     'thoughts/index.html',
     'data/thoughts.json',
@@ -117,6 +118,16 @@ test('brain food page loads books, movies, and NetEase playlist cleanly', async 
   await page.locator('#bookSearch').fill('京瓷');
   await expect(page.locator('#bookCatalogDetails')).toHaveAttribute('open', '');
   await expect(page.locator('#bookCatalogDetails')).toContainText('京瓷哲学');
+
+  await page.getByRole('tab', { name: /我学过的/ }).click();
+  await expect(page).toHaveURL(/\/media\/#learned$/);
+  await expect(page.locator('#coursesGrid .course-card')).toHaveCount(33);
+  await expect(page.locator('#courseCatalogDetails')).toContainText('131 门');
+  await page.locator('#coursesFilters button', { hasText: '心理与关系' }).click();
+  await expect(page.locator('#coursesGrid .course-card')).toHaveCount(5);
+  await page.locator('#courseSearch').fill('宁向东');
+  await expect(page.locator('#courseCatalogDetails')).toHaveAttribute('open', '');
+  await expect(page.locator('#courseCatalogDetails')).toContainText('宁向东的管理学课');
 
   await page.getByRole('tab', { name: /我看过的/ }).click();
   await expect(page).toHaveURL(/\/media\/#watched$/);
