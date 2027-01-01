@@ -167,7 +167,7 @@ test('brain food page loads books, movies, and NetEase playlist cleanly', async 
   expect(errors).toEqual([]);
 });
 
-test('profile page loads now, principles, footprint, and uses cleanly', async ({ page }) => {
+test('profile page loads now, principles, footprint, uses, and follows cleanly', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
 
@@ -182,6 +182,18 @@ test('profile page loads now, principles, footprint, and uses cleanly', async ({
   await expect(page.locator('#usesMount .card')).toHaveCount(12);
   await expect(page.locator('#usesMount')).toContainText('三阳飞度 150');
   await expect(page.locator('#usesMount')).toContainText('微信输入法');
+
+  await page.getByRole('tab', { name: '关注' }).click();
+  await expect(page).toHaveURL(/\/profile\/#follows$/);
+  await expect(page.locator('#followsGrid .creator-card')).toHaveCount(49);
+  await expect(page.locator('#followsGrid')).toContainText('影视飓风');
+  await expect(page.locator('#followsGrid')).toContainText('归藏的 AI 工具箱');
+  await page.locator('#followsFilters button', { hasText: '工程 · 居家与手艺' }).click();
+  await expect(page.locator('#followsGrid .creator-card')).toHaveCount(6);
+  await expect(page.locator('#followsGrid')).toContainText('城阳电工电路');
+  await page.locator('#followsFilters button', { hasText: '全部关注' }).click();
+  await page.locator('#followSearch').fill('焦波');
+  await expect(page.locator('#followsGrid .creator-card')).toHaveCount(1);
 
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

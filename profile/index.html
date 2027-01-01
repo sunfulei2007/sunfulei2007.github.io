@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0E131C">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src 'none'; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'">
-<meta name="description" content="立体的孙福磊（猴哥）：此刻动态（Now）、十二条人生原则、人生足迹与骑行地图，以及真实在用的人间装备库。">
-<title>立体的我 · 此刻 · 原则 · 足迹 · 装备 · 孙福磊</title>
+<meta name="description" content="立体的孙福磊（猴哥）：此刻动态（Now）、十二条人生原则、人生足迹与骑行地图、真实装备库，以及 B站、小红书、抖音 49 位常看博主。">
+<title>立体的我 · 此刻 · 原则 · 足迹 · 装备 · 关注 · 孙福磊</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B5452F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23FCEFE2' font-family='serif' font-weight='900'%3E%E6%88%91%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -81,6 +81,36 @@ h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter
 .use-role{font-size:12px;color:var(--sky);border:1px solid rgba(159,195,218,.32);background:rgba(159,195,218,.08);border-radius:999px;padding:1px 9px;white-space:nowrap}
 .use-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
+/* 常看博主（关注） */
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.stat{font-size:13px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums}
+.stat b{color:var(--lamp2);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.filters button{font:inherit;cursor:pointer;font-size:13.5px;color:var(--ink2);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:5px 14px;min-height:36px;transition:all .18s}
+.filters button:hover{color:var(--ink);border-color:rgba(255,213,146,.35)}
+.filters button[aria-pressed="true"]{color:var(--lamp2);border-color:rgba(242,182,97,.55);background:rgba(242,182,97,.12)}
+.filters button:focus-visible,.search:focus-visible{outline:2px solid var(--lamp2);outline-offset:2px}
+.search-wrap{flex:0 0 250px}
+.search{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;min-height:36px}
+.search::placeholder{color:var(--ink3)}
+
+.creator-card{--accent:var(--lamp);padding:18px 20px}
+.creator-card[data-fcat="ai_tech"]{--accent:#9FC3DA}
+.creator-card[data-fcat="film_mind"]{--accent:#F2B661}
+.creator-card[data-fcat="travel_auto"]{--accent:#93BE9C}
+.creator-card[data-fcat="craft_home"]{--accent:#E5894A}
+.creator-card[data-fcat="life_food"]{--accent:#E9A1A6}
+.creator-card[data-fcat="science_health"]{--accent:#C5B4E3}
+.creator-card:hover{border-color:color-mix(in srgb,var(--accent) 48%,transparent)}
+.creator-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.creator-cat{font-size:11.5px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.plats{display:flex;gap:5px;flex-wrap:wrap}
+.plat{font-size:11px;color:var(--ink3);border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:0 7px;line-height:1.7}
+.creator-card h3{margin:10px 0 0;font-size:19.5px}
+.creator-card p{margin:7px 0 0;font-size:14px}
+.empty{grid-column:1/-1;padding:18px 20px;border-radius:16px;border:1px solid rgba(233,161,166,.35);background:rgba(233,161,166,.08);color:var(--ink2);font-size:14.5px;text-align:center}
+
 footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;line-height:1.75}
 .to-top{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:rgba(24,32,45,.94);color:var(--lamp2);box-shadow:0 10px 22px -14px rgba(0,0,0,.9);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .to-top[hidden]{display:none !important}
@@ -88,13 +118,18 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
   .wrap{padding:0 16px 64px}
   h1{font-size:34px;letter-spacing:.1em}
   .tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .search-wrap{flex:1 1 100%}
   .grid{grid-template-columns:1fr}
   .card{padding:17px 16px}
   .map-box{padding:16px 14px}
 }
 @media (max-width:560px){
-  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .tabs button{padding:7px 4px;text-align:center;font-size:13.5px;min-height:38px}
+  .top{gap:8px}
+  .brand{font-size:15.5px;letter-spacing:.08em;gap:8px;white-space:nowrap}
+  .seal{width:30px;height:30px;font-size:17px;border-radius:8px}
+  .nav-links{gap:10px;font-size:12.5px;flex-wrap:nowrap}
+  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .tabs button{padding:7px 2px;text-align:center;font-size:13.5px;min-height:38px}
 }
 </style>
 </head>
@@ -110,15 +145,16 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
     </nav>
   </div>
 
-  <div class="kicker">此刻 · 原则 · 足迹 · 装备</div>
+  <div class="kicker">此刻 · 原则 · 足迹 · 装备 · 关注</div>
   <h1>立体的我</h1>
-  <p class="lede">时间线记的是过去，这一页写的是当下与内核：我现在在做什么、信奉哪几条底层原则、从临朐一路走过哪些地方，以及书桌与路上真正留下的好物。</p>
+  <p class="lede">时间线记的是过去，这一页写的是当下与内核：我现在在做什么、信奉哪几条底层原则、从临朐一路走过哪些地方、书桌与路上真正留下的好物，以及日常常刷的 49 位宝藏博主。</p>
 
   <div class="tabs" role="tablist" aria-label="立体的我">
     <button type="button" role="tab" id="tab-now" aria-controls="panel-now" aria-selected="true" tabindex="0">此刻</button>
     <button type="button" role="tab" id="tab-principles" aria-controls="panel-principles" aria-selected="false" tabindex="-1">原则</button>
     <button type="button" role="tab" id="tab-footprint" aria-controls="panel-footprint" aria-selected="false" tabindex="-1">足迹</button>
     <button type="button" role="tab" id="tab-uses" aria-controls="panel-uses" aria-selected="false" tabindex="-1">装备</button>
+    <button type="button" role="tab" id="tab-follows" aria-controls="panel-follows" aria-selected="false" tabindex="-1">关注</button>
   </div>
 
   <section class="panel" id="panel-now" role="tabpanel" aria-labelledby="tab-now">
@@ -206,6 +242,18 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div id="usesMount"></div>
   </section>
 
+  <section class="panel" id="panel-follows" role="tabpanel" aria-labelledby="tab-follows" hidden>
+    <p class="panel-intro" id="followsIntro"></p>
+    <div class="stats" id="followsStats"></div>
+    <div class="controls">
+      <div class="filters" id="followsFilters" role="group" aria-label="按兴趣领域筛选博主"></div>
+      <div class="search-wrap">
+        <input type="search" class="search" id="followSearch" placeholder="搜博主名、平台或关键词…" aria-label="搜索我关注的博主">
+      </div>
+    </div>
+    <div class="grid" id="followsGrid"></div>
+  </section>
+
   <footer>
     这一页会随着生活和折腾持续更新；也可以去翻翻<a href="/media/">精神食粮（书 · 课 · 影 · 乐 · 人）</a>、<a href="/thoughts/">我的记录 · 个人思悟</a>，或回到<a href="/#timeline">首页前半生</a>。
   </footer>
@@ -215,9 +263,13 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
 
 <script>
 (function () {
-  var order = ['now', 'principles', 'footprint', 'uses'];
+  var order = ['now', 'principles', 'footprint', 'uses', 'follows'];
   var tabs = order.map(function (id) { return document.getElementById('tab-' + id); });
   var panels = order.map(function (id) { return document.getElementById('panel-' + id); });
+  var followsData = null;
+  var followCatMap = {};
+  var currentFollowCat = 'all';
+  var followQuery = '';
 
   function show(id, focus, keepHash) {
     if (order.indexOf(id) < 0) id = 'now';
@@ -295,7 +347,67 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
             return '<article class="card"><div class="use-top"><h3>' + esc(it.name) + '</h3><span class="use-role">' + esc(it.role) + '</span></div><p>' + esc(it.note) + '</p></article>';
           }).join('') + '</div></div>';
       }).join('');
+
+      if (d.follows) renderFollows(d.follows);
     });
+
+  function renderFollows(f) {
+    followsData = f;
+    followCatMap = {};
+    (f.categories || []).forEach(function (c) { followCatMap[c.id] = c; });
+    var items = f.items || [];
+    document.getElementById('followsIntro').textContent = f.intro || '';
+    document.getElementById('followsStats').innerHTML =
+      '<span class="stat">常看博主 <b>' + items.length + '</b> 位</span>' +
+      '<span class="stat">活跃平台 <b>' + esc((f.platforms || []).join(' · ')) + '</b></span>' +
+      '<span class="stat">兴趣切片 <b>' + (f.categories || []).length + '</b> 大类</span>';
+
+    var filterBox = document.getElementById('followsFilters');
+    var defs = [{ id: 'all', name: '全部关注', count: items.length }].concat(
+      (f.categories || []).map(function (c) {
+        return { id: c.id, name: c.name, count: items.filter(function (x) { return x.category === c.id; }).length };
+      })
+    );
+    filterBox.innerHTML = defs.map(function (d) {
+      return '<button type="button" data-fcat="' + esc(d.id) + '" aria-pressed="' + (currentFollowCat === d.id ? 'true' : 'false') + '">' +
+        esc(d.name) + ' ' + d.count + '</button>';
+    }).join('');
+    filterBox.onclick = function (e) {
+      var b = e.target.closest('button[data-fcat]');
+      if (!b) return;
+      currentFollowCat = b.getAttribute('data-fcat');
+      renderFollows(f);
+    };
+
+    var q = followQuery.trim().toLowerCase();
+    var matched = items.filter(function (x) {
+      if (currentFollowCat !== 'all' && x.category !== currentFollowCat) return false;
+      if (!q) return true;
+      var hay = [x.name, x.alias || '', x.note || '', (followCatMap[x.category] && followCatMap[x.category].name) || '']
+        .concat(x.platforms || []).join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+
+    var grid = document.getElementById('followsGrid');
+    if (!matched.length) {
+      grid.innerHTML = '<div class="empty">没有找到匹配「' + esc(followQuery) + '」的博主，换个关键词试试。</div>';
+      return;
+    }
+    grid.innerHTML = matched.map(function (x) {
+      var catName = (followCatMap[x.category] && followCatMap[x.category].name) || x.category;
+      var platsHtml = (x.platforms || []).map(function (p) { return '<span class="plat">' + esc(p) + '</span>'; }).join('');
+      return '<article class="card creator-card" id="' + esc(x.id) + '" data-fcat="' + esc(x.category) + '">' +
+        '<div class="creator-top"><span class="creator-cat">' + esc(catName) + '</span><span class="plats">' + platsHtml + '</span></div>' +
+        '<h3>' + esc(x.name) + '</h3>' +
+        '<p>' + esc(x.note) + '</p>' +
+      '</article>';
+    }).join('');
+  }
+
+  document.getElementById('followSearch').addEventListener('input', function (e) {
+    followQuery = e.target.value || '';
+    if (followsData) renderFollows(followsData);
+  });
 
   var btn = document.getElementById('toTop');
   function limit() { return Math.max(320, Math.min(520, Math.round(window.innerHeight * 0.45))); }

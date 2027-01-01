@@ -134,6 +134,7 @@ a.who:hover{color:var(--lamp)}
 /* 入口卡片 */
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .card{position:relative;display:flex;flex-direction:column;padding:22px 22px 18px;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:220px}
+.card.wide{grid-column:1/-1;min-height:auto}
 .card:hover{transform:translateY(-3px);border-color:rgba(242,182,97,.45);box-shadow:0 24px 50px -28px rgba(242,182,97,.5)}
 .card:after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(242,182,97,.22)),transparent 70%)}
 .card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:24px;color:#2A1C10;background:var(--icbg,linear-gradient(145deg,#FFD592,#E5894A))}
@@ -388,7 +389,7 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
   </section>
 
   <section id="profile-preview">
-    <div class="sh"><div class="kk">04 · 更立体</div><h2>立体的我</h2><p>时间线之外的四个侧面：此刻动态、十二条人生原则、人生足迹地图与真实装备库。</p></div>
+    <div class="sh"><div class="kk">04 · 更立体</div><h2>立体的我</h2><p>时间线之外的五个侧面：此刻动态、十二条人生原则、人生足迹地图、真实装备库与 49 位常看博主。</p></div>
     <div class="cards">
       <a class="card" href="/profile/#now" style="--glow:rgba(147,190,156,.25);--icbg:linear-gradient(145deg,#CDE7C9,#93BE9C)">
         <div class="ic">此</div><h3>此刻 · Now</h3><p>2027 年不设花哨目标，踏实用 AI 做实在事、骑三阳飞度 150、陪十岁女儿成长，也准备录入 2003 年起的纸质日记。</p>
@@ -402,6 +403,9 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
       <a class="card" href="/profile/#uses" style="--glow:rgba(233,161,166,.26);--icbg:linear-gradient(145deg,#F7D0D3,#D98C93)">
         <div class="ic">物</div><h3>人间装备库</h3><p>真实留在生活里的好物与软件：iPhone · Apple Watch · Mac、三阳飞度 150、iPhone 备忘录、微信输入法与 AI 工具链。</p>
         <div class="go">翻翻装备 →<span>/profile/#uses</span></div></a>
+      <a class="card wide" href="/profile/#follows" style="--glow:rgba(197,180,227,.24);--icbg:linear-gradient(145deg,#E5DCF7,#B59EE0)">
+        <div class="ic">关</div><h3>常看的 49 位博主 · 信息雷达</h3><p>哔哩哔哩 · 小红书 · 抖音长期关注清单：影视飓风、归藏的 AI 工具箱、梁永安、木鱼水心、徐云流浪中国、焦波、城阳电工电路、寓修侠、食贫道、疯狂的西蒙斯等六大兴趣切面。</p>
+        <div class="go">逛逛关注清单 →<span>/profile/#follows</span></div></a>
     </div>
   </section>
 

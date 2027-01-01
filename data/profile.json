@@ -259,5 +259,73 @@
         ]
       }
     ]
+  },
+  "follows": {
+    "intro": "看一个人长期关注哪些创作者，往往比自我介绍更诚实。这 49 位分布在哔哩哔哩、小红书和抖音的博主，拼出了我日常好奇心的六个切面：AI 数码、电影人文、车旅骑行、工程手艺、烟火日常与脑科学健康科普。",
+    "platforms": ["哔哩哔哩", "小红书", "抖音"],
+    "categories": [
+      { "id": "ai_tech", "name": "AI · 数码与影像" },
+      { "id": "film_mind", "name": "电影 · 人文与叙事" },
+      { "id": "travel_auto", "name": "车旅 · 骑行与看世界" },
+      { "id": "craft_home", "name": "工程 · 居家与手艺" },
+      { "id": "life_food", "name": "烟火 · 美食与日常" },
+      { "id": "science_health", "name": "科普 · 脑科学与健康" }
+    ],
+    "items": [
+      { "id": "c-guizang", "name": "归藏的 AI 工具箱", "category": "ai_tech", "platforms": ["B站", "小红书", "抖音"], "note": "紧跟前沿 AI 工具测评、提示词与实战工作流，上手折腾新工具时的常驻参考。" },
+      { "id": "c-kazike", "name": "数字生命卡兹克", "category": "ai_tech", "platforms": ["B站", "小红书", "抖音"], "note": "大模型与 AI 产品一线实测和深度观察，讲清变化也落地到真实场景。" },
+      { "id": "c-xiaozhou", "name": "晓舟报告", "category": "ai_tech", "platforms": ["B站", "抖音"], "note": "聚焦 AI 视频生成与效率工作流的保姆级实操拆解，跟着一步步就能跑通。" },
+      { "id": "c-mediastorm", "name": "影视飓风", "category": "ai_tech", "platforms": ["B站", "抖音", "小红书"], "note": "影像工业、极限画质实验与极客创作方法论，总能让人看见团队把一件事做到极致的劲头。" },
+      { "id": "c-geekerwan", "name": "极客湾Geekerwan", "category": "ai_tech", "platforms": ["B站", "抖音"], "note": "硬核芯片架构、手机与电脑性能实测，用扎实数据讲清楚硬件背后的门道。" },
+      { "id": "c-ak", "name": "电丸科技 AK", "alias": "电玩科技 AK", "category": "ai_tech", "platforms": ["多平台"], "note": "数码硬件、网络折腾与科技前沿分享，满足理科生和数码爱好者的动手欲。" },
+      { "id": "c-ifanr", "name": "爱范儿", "category": "ai_tech", "platforms": ["B站", "小红书", "抖音"], "note": "消费科技新品体验与数字生活方式观察，保持对好产品的敏锐嗅觉。" },
+      { "id": "c-xiangaoji", "name": "闲搞机", "category": "ai_tech", "platforms": ["B站", "抖音"], "note": "高性价比玩机、二手捡漏与数码 DIY 改造，自带一股接地气的折腾乐趣。" },
+      { "id": "c-longguang", "name": "龙光 Justin", "category": "ai_tech", "platforms": ["B站", "抖音", "小红书"], "note": "影像器材测评、拍摄思路与自媒体创作日常 Vlog，实用又不端着。" },
+
+      { "id": "c-muyu", "name": "木鱼水心", "category": "film_mind", "platforms": ["B站", "抖音"], "note": "经典影视剧与文学改编深度拉片解读，像一位耐心陪你重读好故事的老友。" },
+      { "id": "c-movietop", "name": "电影最TOP", "alias": "电影最 top", "category": "film_mind", "platforms": ["B站", "抖音"], "note": "高密度影史专题盘点与片单梳理，顺着它补过不少值得反复回味的好电影。" },
+      { "id": "c-liulaoshi", "name": "刘老师说电影", "category": "film_mind", "platforms": ["B站", "抖音"], "note": "接地气又犀利的电影解说，吐槽好笑，讲起好片来也带着真诚的共情。" },
+      { "id": "c-maojian", "name": "影评人毛尖", "category": "film_mind", "platforms": ["B站", "抖音", "小红书"], "note": "学院派毒舌锐评，辛辣过瘾又有深厚文学底色，听她聊片总能打开新角度。" },
+      { "id": "c-guwo", "name": "顾我电影", "category": "film_mind", "platforms": ["抖音", "B站"], "note": "细腻拆解镜头与情绪细节，「没有任何解说能代替原片」，总能勾起看原片的冲动。" },
+      { "id": "c-liangyongan", "name": "梁永安", "category": "film_mind", "platforms": ["B站", "小红书", "抖音"], "note": "复旦人文学者，用温和而宽厚的目光聊阅读、代际、爱情与时代里的普通人。" },
+      { "id": "c-zuirenwu", "name": "最人物", "category": "film_mind", "platforms": ["抖音", "小红书", "B站"], "note": "时代人物非虚构深度特写，在别人的命运起落里照见更辽阔的人间。" },
+      { "id": "c-jiaobo", "name": "焦波", "category": "film_mind", "platforms": ["抖音", "B站"], "note": "山东淄博纪实摄影家与导演，从《俺爹俺娘》起用镜头留住最质朴的中国亲情与乡土。" },
+      { "id": "c-xiaoce", "name": "导演小策", "category": "film_mind", "platforms": ["B站", "抖音"], "note": "山东本土黑色幽默短剧导演，把乡村江湖与普通人的烟火日常拍出电影质感。" },
+      { "id": "c-sunhuowang", "name": "我叫孙火旺", "category": "film_mind", "platforms": ["B站", "抖音"], "note": "用荒诞反讽的黑色幽默小剧场解构现实百态，笑着笑着就让人陷入沉思。" },
+
+      { "id": "c-xuyun", "name": "徐云流浪中国", "category": "travel_auto", "platforms": ["B站", "抖音"], "note": "单车骑行流浪与荒野露营纪实，在雪地和夕阳里把简单日子拍出自由的味道。" },
+      { "id": "c-aunt50", "name": "50 岁阿姨自驾游", "category": "travel_auto", "platforms": ["抖音", "小红书", "B站"], "note": "苏敏阿姨一个人开着车跑遍山河，把迟来却炽热的自由活成了真实样板。" },
+      { "id": "c-jijiwaiwai", "name": "叽叽歪歪的平行世界", "category": "travel_auto", "platforms": ["B站", "抖音"], "note": "一家三口开着新能源电车环球自驾的慢节奏纪实，温馨、松弛又有远方的风。" },
+      { "id": "c-links", "name": "Links photograph", "category": "travel_auto", "platforms": ["B站", "小红书", "抖音"], "note": "极致风光摄影与雪山极光视觉大片，每次点开都像把心放出去透了一口气。" },
+      { "id": "c-shenmiyuan", "name": "神秘园", "category": "travel_auto", "platforms": ["B站", "抖音"], "note": "严谨梳理时间线复盘极限户外与探险事故，冷静克制又极具安全敬畏感。" },
+      { "id": "c-dingding", "name": "丁丁玩车", "category": "travel_auto", "platforms": ["抖音", "B站"], "note": "从一线修车师傅一路走来的玩车与二手车整备实录，实在、有技术底子。" },
+      { "id": "c-abv", "name": "ABV 车比得", "category": "travel_auto", "platforms": ["B站", "抖音"], "note": "客观扎实的汽车横向对比评测与真实驾驶体验，看车选车时的靠谱参考。" },
+      { "id": "c-shimianzhe", "name": "失眠者懂点儿车", "category": "travel_auto", "platforms": ["抖音", "B站"], "note": "聚焦事故车定损、保险理赔与车主维权避坑科普，关键时刻能省不少弯路。" },
+      { "id": "c-xiaoming", "name": "小明不背锅", "category": "travel_auto", "platforms": ["B站", "抖音"], "note": "行车记录仪与交通安全盘点，下饭之余也时时提醒自己上路稳稳当当。" },
+
+      { "id": "c-chengyang", "name": "城阳电工电路", "category": "craft_home", "platforms": ["抖音", "B站"], "note": "接地气的一线电路故障排查实录，山东老乡手艺人靠逻辑和经验一步步揪出真问题。" },
+      { "id": "c-mishifu", "name": "米师傅安装", "category": "craft_home", "platforms": ["B站", "抖音"], "note": "记录卫浴与家居上门安装的真实一线工作，手艺扎实、脾气平和，很对工程人的胃口。" },
+      { "id": "c-yuxiuxia", "name": "寓修侠", "category": "craft_home", "platforms": ["抖音", "B站", "小红书"], "note": "热成像仪、内窥镜配严密推理「破案式」排查疑难房屋漏水，硬核又解压。" },
+      { "id": "c-4am", "name": "4AM 居士", "category": "craft_home", "platforms": ["B站", "小红书", "抖音"], "note": "居家 DIY 改造、木工装修、手搓全屋定制与五金工具测评，干货满满的硬核生活家。" },
+      { "id": "c-laozhaoji", "name": "老着急的小两居", "category": "craft_home", "platforms": ["小红书", "B站"], "note": "专注实用房屋改造、适老化设计与全龄友好空间收纳，把普通小家打理出舒坦感。" },
+      { "id": "c-albert", "name": "艾叔Albert", "category": "craft_home", "platforms": ["B站", "抖音", "小红书"], "note": "空间探盘、大宅建筑与室内设计观察，顺带分享出差幕后与生活 Vlog。" },
+
+      { "id": "c-shipindao", "name": "食贫道", "category": "life_food", "platforms": ["B站", "抖音"], "note": "借美食的切口走遍世界各地，把当地人的悲欢和人间烟火拍成有温度的纪录片。" },
+      { "id": "c-rishiji", "name": "日食记", "category": "life_food", "platforms": ["B站", "小红书", "抖音"], "note": "温暖治愈的家常料理短片与日常美学，忙完一天看一眼就觉得胃和心都暖了。" },
+      { "id": "c-pengchuanming", "name": "彭传明", "alias": "I 彭传明", "category": "life_food", "platforms": ["B站", "抖音", "小红书"], "note": "潜心复原古法造纸、制墨与传统非遗手作，不浮躁的慢工出细活最让人静心。" },
+      { "id": "c-erhousheng", "name": "陕北的二后生", "category": "life_food", "platforms": ["抖音", "B站"], "note": "黄土高坡上的淳朴乡土日常与质朴烟火，隔着屏幕都能闻见热腾腾的家常饭香。" },
+      { "id": "c-xingfu", "name": "我的幸福小生活", "category": "life_food", "platforms": ["抖音", "B站"], "note": "山东临沂农村家常菜、赶集与亲友相聚日常，一句「喷香」满是熟悉的老家味道。" },
+      { "id": "c-lanma", "name": "是个懒妈 LM", "category": "life_food", "platforms": ["抖音", "小红书", "B站"], "note": "记录松弛感满满的家庭日常与高情商陪伴育儿，和「做园丁不做木匠」很同频。" },
+      { "id": "c-liusanwan", "name": "刘三碗呢", "category": "life_food", "platforms": ["抖音", "小红书"], "note": "接地气的家庭逗趣与乡村生活互动日常，真实鲜活又让人忍不住会心一笑。" },
+      { "id": "c-yongqima", "name": "永琪吗", "category": "life_food", "platforms": ["抖音", "小红书", "B站"], "note": "幽默有梗、反差感十足的轻松生活演绎，碎片时间刷到就能乐呵一会儿。" },
+      { "id": "c-xiaoxiongmao", "name": "天才小熊猫本人", "category": "life_food", "platforms": ["B站", "抖音", "小红书"], "note": "脑洞奇大、包袱密集的漫画与段子界老牌创作者，十几年来笑点依然在线。" },
+
+      { "id": "c-beidou", "name": "北斗导航compass", "category": "science_health", "platforms": ["B站", "抖音"], "note": "复旦博士生以幽默、客观的视角聊学术圈、职场与社会现象，清醒又不失烟火气。" },
+      { "id": "c-simmons", "name": "疯狂的西蒙斯", "category": "science_health", "platforms": ["B站", "小红书", "抖音"], "note": "用神经科学与多巴胺机制拆解内耗、拖延与情绪波动，把心理学讲进大脑底层原理。" },
+      { "id": "c-szwjw", "name": "深圳卫健委", "category": "science_health", "platforms": ["抖音", "小红书", "B站"], "note": "网感拉满的医学科普标杆，把实用的健康与就医常识写得又好懂又让人记得住。" },
+      { "id": "c-dxy", "name": "丁香医生", "category": "science_health", "platforms": ["抖音", "小红书", "B站"], "note": "循证医学与靠谱的饮食、睡眠、常见病科普，遇事查一查少走偏方弯路。" },
+      { "id": "c-wangzhenbang", "name": "王振邦", "category": "science_health", "platforms": ["抖音"], "note": "聚焦体重管理、精准营养与健康生活观察，契合平时关注饮食与代谢的习惯。" },
+      { "id": "c-songguoqiuta", "name": "松果球塔", "category": "science_health", "platforms": ["B站", "小红书", "抖音"], "note": "平时在视频和社交平台上顺手常刷的宝藏创作者，一并收进这份长期关注清单。" }
+    ]
   }
 }
