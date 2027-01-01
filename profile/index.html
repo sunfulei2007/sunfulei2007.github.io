@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E131C">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src 'none'; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'">
+<meta name="description" content="立体的孙福磊（猴哥）：此刻动态（Now）、十二条人生原则、人生足迹与骑行地图，以及真实在用的人间装备库。">
+<title>立体的我 · 此刻 · 原则 · 足迹 · 装备 · 孙福磊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B5452F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23FCEFE2' font-family='serif' font-weight='900'%3E%E6%88%91%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg0:#0E131C;--panel:#18202D;--panel2:#1E2737;
+  --ink:#F1E8DA;--ink2:#BDB2A2;--ink3:#857F78;
+  --line:rgba(255,232,200,.09);--line2:rgba(255,232,200,.16);
+  --lamp:#F2B661;--lamp2:#FFD592;--ember:#E5894A;--sage:#93BE9C;--rose:#E9A1A6;--sky:#9FC3DA;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg0);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(1100px 620px at 78% -8%,rgba(242,182,97,.15),transparent 60%),radial-gradient(800px 600px at -10% 35%,rgba(159,195,218,.08),transparent 60%),linear-gradient(180deg,#121926,#0E131C 42%)}
+a{color:var(--lamp2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:900;letter-spacing:.18em;font-size:18px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.seal{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#C9573A,#9C3A26);color:#FCEFE2;font-size:21px;box-shadow:0 6px 18px -6px rgba(201,87,58,.6)}
+.nav-links{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{color:var(--ink2)}
+.nav-links a:hover{color:var(--lamp2);text-decoration:none}
+
+.kicker{margin-top:24px;font-size:12px;letter-spacing:.36em;color:var(--ember);font-weight:600}
+h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter-spacing:.14em;line-height:1.25;
+  background:linear-gradient(100deg,#FFE9BE,var(--lamp) 50%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:12px 0 22px;color:var(--ink2);font-size:15.5px;max-width:48em}
+
+.tabs{position:sticky;top:0;z-index:8;display:flex;gap:8px;flex-wrap:wrap;margin:0 -28px;padding:max(8px,env(safe-area-inset-top)) 28px 10px;
+  background:rgba(18,25,38,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,232,200,.09)}
+.tabs button{font:inherit;cursor:pointer;font-size:15px;color:var(--ink2);background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:999px;padding:8px 20px;min-height:42px;white-space:nowrap;transition:all .18s}
+.tabs button:hover{color:var(--ink);border-color:rgba(255,213,146,.35)}
+.tabs button[aria-selected="true"]{color:#24170E;background:linear-gradient(180deg,#F2A55E,#E0803F);border-color:transparent;font-weight:700}
+.tabs button:focus-visible{outline:2px solid var(--lamp2);outline-offset:2px}
+
+.panel{margin-top:24px}
+.panel[hidden]{display:none}
+.panel-intro{margin:0 0 18px;color:var(--ink2);font-size:14.8px;max-width:52em}
+.stamp{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;font-size:12.5px;color:var(--lamp2);border:1px solid rgba(242,182,97,.36);background:rgba(242,182,97,.08);border-radius:999px;padding:3px 13px}
+.stamp i{width:7px;height:7px;border-radius:50%;background:#93BE9C;box-shadow:0 0 10px #93BE9C}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{--accent:var(--lamp);display:flex;flex-direction:column;padding:20px 22px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(242,182,97,.36);transform:translateY(-2px)}
+.card-tag{font-size:12px;color:var(--ember);font-weight:700;letter-spacing:.05em}
+.card h3{margin:7px 0 0;font-family:var(--serif);font-size:20px;font-weight:900;color:var(--ink);line-height:1.38}
+.card p{margin:8px 0 0;font-size:14.3px;color:var(--ink2);flex:1}
+.card .foot{margin-top:14px;font-size:13px}
+.card .foot a{color:var(--lamp2);border-bottom:1px dashed rgba(255,213,146,.45)}
+.card .foot a:hover{text-decoration:none;border-bottom-color:var(--lamp)}
+
+/* 原则编号卡片 */
+.pcard{position:relative;padding-left:22px}
+.p-no{font-family:var(--serif);font-size:28px;font-weight:900;color:rgba(242,182,97,.35);line-height:1;font-variant-numeric:tabular-nums}
+.pcard h3{margin-top:6px}
+
+/* 足迹 SVG 地图卡片 */
+.map-box{margin-bottom:22px;padding:20px 22px;border-radius:22px;background:linear-gradient(155deg,rgba(159,195,218,.1),rgba(242,182,97,.05) 60%),var(--panel);border:1px solid rgba(159,195,218,.24)}
+.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.map-head h2{margin:0;font-family:var(--serif);font-size:22px;font-weight:900;color:var(--lamp2)}
+.map-head span{font-size:12.5px;color:var(--ink3)}
+.map-svg{display:block;width:100%;height:auto;border-radius:14px;background:rgba(10,15,24,.65);border:1px solid var(--line)}
+
+.sub-h{margin:28px 0 14px;font-family:var(--serif);font-size:22px;font-weight:900;letter-spacing:.06em;color:var(--lamp2)}
+
+/* 装备分组 */
+.use-group{margin-bottom:24px}
+.use-group h2{margin:0 0 12px;font-family:var(--serif);font-size:21px;font-weight:900;color:var(--lamp2);display:flex;align-items:center;gap:10px}
+.use-group h2::before{content:"";width:5px;height:20px;border-radius:4px;background:linear-gradient(180deg,var(--lamp2),var(--ember))}
+.use-role{font-size:12px;color:var(--sky);border:1px solid rgba(159,195,218,.32);background:rgba(159,195,218,.08);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.use-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;line-height:1.75}
+.to-top{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:rgba(24,32,45,.94);color:var(--lamp2);box-shadow:0 10px 22px -14px rgba(0,0,0,.9);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.to-top[hidden]{display:none !important}
+@media (max-width:760px){
+  .wrap{padding:0 16px 64px}
+  h1{font-size:34px;letter-spacing:.1em}
+  .tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .grid{grid-template-columns:1fr}
+  .card{padding:17px 16px}
+  .map-box{padding:16px 14px}
+}
+@media (max-width:560px){
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .tabs button{padding:7px 4px;text-align:center;font-size:13.5px;min-height:38px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><span class="seal">我</span>立体的我</a>
+    <nav class="nav-links" aria-label="导航">
+      <a href="/media/">精神食粮</a>
+      <a href="/thoughts/">个人思悟</a>
+      <a href="/memoir/#work">人生分卷</a>
+      <a href="/">首页</a>
+    </nav>
+  </div>
+
+  <div class="kicker">此刻 · 原则 · 足迹 · 装备</div>
+  <h1>立体的我</h1>
+  <p class="lede">时间线记的是过去，这一页写的是当下与内核：我现在在做什么、信奉哪几条底层原则、从临朐一路走过哪些地方，以及书桌与路上真正留下的好物。</p>
+
+  <div class="tabs" role="tablist" aria-label="立体的我">
+    <button type="button" role="tab" id="tab-now" aria-controls="panel-now" aria-selected="true" tabindex="0">此刻</button>
+    <button type="button" role="tab" id="tab-principles" aria-controls="panel-principles" aria-selected="false" tabindex="-1">原则</button>
+    <button type="button" role="tab" id="tab-footprint" aria-controls="panel-footprint" aria-selected="false" tabindex="-1">足迹</button>
+    <button type="button" role="tab" id="tab-uses" aria-controls="panel-uses" aria-selected="false" tabindex="-1">装备</button>
+  </div>
+
+  <section class="panel" id="panel-now" role="tabpanel" aria-labelledby="tab-now">
+    <div class="stamp" id="nowStamp"><i></i>更新于 2027-01 · 山东济南</div>
+    <p class="panel-intro" id="nowIntro"></p>
+    <div class="grid" id="nowGrid"></div>
+  </section>
+
+  <section class="panel" id="panel-principles" role="tabpanel" aria-labelledby="tab-principles" hidden>
+    <p class="panel-intro" id="prinIntro"></p>
+    <div class="grid" id="prinGrid"></div>
+  </section>
+
+  <section class="panel" id="panel-footprint" role="tabpanel" aria-labelledby="tab-footprint" hidden>
+    <p class="panel-intro" id="footIntro"></p>
+    <div class="map-box">
+      <div class="map-head">
+        <h2>1987 — 2026 人生迁徙轨迹</h2>
+        <span>临朐出发 → 潍坊 · 德州 · 烟台 · 西安 · 威海 · 淄博 → 扎根济南</span>
+      </div>
+      <svg class="map-svg" viewBox="0 0 860 300" role="img" aria-label="孙福磊从临朐出发到济南的人生足迹示意图">
+        <defs>
+          <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E5894A"/>
+            <stop offset="50%" stop-color="#F2B661"/>
+            <stop offset="100%" stop-color="#93BE9C"/>
+          </linearGradient>
+        </defs>
+        <!-- 微妙经纬网格 -->
+        <g stroke="rgba(255,232,200,0.06)" stroke-width="1">
+          <line x1="0" y1="60" x2="860" y2="60"/><line x1="0" y1="120" x2="860" y2="120"/>
+          <line x1="0" y1="180" x2="860" y2="180"/><line x1="0" y1="240" x2="860" y2="240"/>
+          <line x1="140" y1="0" x2="140" y2="300"/><line x1="300" y1="0" x2="300" y2="300"/>
+          <line x1="460" y1="0" x2="460" y2="300"/><line x1="620" y1="0" x2="620" y2="300"/>
+          <line x1="780" y1="0" x2="780" y2="300"/>
+        </g>
+        <!-- 迁徙连线：西安(115,220) <- 烟台(710,95) <- 德州(420,80) <- 潍坊(610,150) <- 临朐(570,195) -> 威海(780,105) -> 淄博(535,152) -> 济南(455,158) -->
+        <path d="M570,195 Q595,175 610,150 Q520,105 420,80 Q570,70 710,95 Q420,190 115,220 Q450,235 780,105 Q660,130 535,152 Q495,156 455,158"
+              fill="none" stroke="url(#routeGrad)" stroke-width="2.4" stroke-dasharray="6 5" opacity="0.72"/>
+        <!-- 城市节点 -->
+        <g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5" fill="#F1E8DA">
+          <!-- 西安 -->
+          <circle cx="115" cy="220" r="6" fill="#0E131C" stroke="#9FC3DA" stroke-width="2.5"/>
+          <text x="115" y="244" text-anchor="middle" font-weight="700">西安</text>
+          <text x="115" y="260" text-anchor="middle" font-size="11" fill="#857F78">2009 闯荡半年</text>
+          <!-- 德州 -->
+          <circle cx="420" cy="80" r="6.5" fill="#0E131C" stroke="#F2B661" stroke-width="2.5"/>
+          <text x="420" y="60" text-anchor="middle" font-weight="700">德州</text>
+          <text x="420" y="45" text-anchor="middle" font-size="11" fill="#857F78">2006–2009 大学</text>
+          <!-- 济南（当前常驻） -->
+          <circle cx="455" cy="158" r="14" fill="rgba(147,190,156,0.22)"/>
+          <circle cx="455" cy="158" r="7.5" fill="#93BE9C" stroke="#FCEFE2" stroke-width="2"/>
+          <text x="455" y="186" text-anchor="middle" font-weight="900" fill="#FFD592" font-size="14">济南 · 扎根</text>
+          <text x="455" y="202" text-anchor="middle" font-size="11" fill="#BDB2A2">2014–至今 · 3500km 骑行</text>
+          <!-- 淄博 -->
+          <circle cx="535" cy="152" r="6" fill="#0E131C" stroke="#F2B661" stroke-width="2.5"/>
+          <text x="535" y="135" text-anchor="middle" font-weight="700">淄博</text>
+          <text x="535" y="121" text-anchor="middle" font-size="11" fill="#857F78">2011–2013 设计</text>
+          <!-- 临朐南菜园村（起点） -->
+          <circle cx="570" cy="195" r="12" fill="rgba(229,137,74,0.24)"/>
+          <circle cx="570" cy="195" r="7" fill="#E5894A" stroke="#FCEFE2" stroke-width="2"/>
+          <text x="580" y="222" text-anchor="middle" font-weight="900" fill="#FFE9BE">临朐 · 南菜园村</text>
+          <text x="580" y="238" text-anchor="middle" font-size="11" fill="#BDB2A2">1987 出生与求学</text>
+          <!-- 潍坊 -->
+          <circle cx="628" cy="150" r="5.5" fill="#0E131C" stroke="#E5894A" stroke-width="2"/>
+          <text x="646" y="154" font-size="12">潍坊 2006</text>
+          <!-- 烟台 -->
+          <circle cx="710" cy="95" r="5.5" fill="#0E131C" stroke="#9FC3DA" stroke-width="2"/>
+          <text x="710" y="77" text-anchor="middle" font-weight="700">烟台</text>
+          <text x="710" y="63" text-anchor="middle" font-size="11" fill="#857F78">2009 放电缆</text>
+          <!-- 威海 -->
+          <circle cx="780" cy="105" r="6" fill="#0E131C" stroke="#9FC3DA" stroke-width="2.5"/>
+          <text x="780" y="128" text-anchor="middle" font-weight="700">威海</text>
+          <text x="780" y="143" text-anchor="middle" font-size="11" fill="#857F78">2010 寒冬访友</text>
+        </g>
+      </svg>
+    </div>
+    <div class="grid" id="placesGrid"></div>
+    <h2 class="sub-h">踏板摩托与日常风景坐标</h2>
+    <div class="grid" id="ridingGrid"></div>
+  </section>
+
+  <section class="panel" id="panel-uses" role="tabpanel" aria-labelledby="tab-uses" hidden>
+    <p class="panel-intro" id="usesIntro"></p>
+    <div id="usesMount"></div>
+  </section>
+
+  <footer>
+    这一页会随着生活和折腾持续更新；也可以去翻翻<a href="/media/">精神食粮（书 · 课 · 影 · 乐 · 人）</a>、<a href="/thoughts/">我的记录 · 个人思悟</a>，或回到<a href="/#timeline">首页前半生</a>。
+  </footer>
+</div>
+
+<button type="button" class="to-top" id="toTop" hidden aria-label="返回顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<script>
+(function () {
+  var order = ['now', 'principles', 'footprint', 'uses'];
+  var tabs = order.map(function (id) { return document.getElementById('tab-' + id); });
+  var panels = order.map(function (id) { return document.getElementById('panel-' + id); });
+
+  function show(id, focus, keepHash) {
+    if (order.indexOf(id) < 0) id = 'now';
+    order.forEach(function (k, i) {
+      var on = k === id;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+    });
+    if (focus) { try { document.getElementById('tab-' + id).focus({ preventScroll: true }); } catch (e) {} }
+    if (!keepHash && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  }
+
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[role="tab"]');
+    if (!b) return;
+    show(b.id.replace('tab-', ''), false, false);
+  });
+  document.querySelector('.tabs').addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    show(order[next], true, false);
+  });
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function applyHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    show(order.indexOf(h) >= 0 ? h : 'now', false, !!h);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+
+  fetch('/data/profile.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) {
+      document.getElementById('nowStamp').innerHTML = '<i></i>更新于 ' + esc(d.updated || '2027-01') + ' · 山东济南';
+      document.getElementById('nowIntro').textContent = (d.now && d.now.intro) || '';
+      document.getElementById('nowGrid').innerHTML = ((d.now && d.now.items) || []).map(function (x) {
+        var foot = x.href ? '<div class="foot"><a href="' + esc(x.href) + '">' + esc(x.hrefLabel || '查看关联') + ' →</a></div>' : '';
+        return '<article class="card"><div class="card-tag">' + esc(x.tag) + '</div><h3>' + esc(x.title) + '</h3><p>' + esc(x.desc) + '</p>' + foot + '</article>';
+      }).join('');
+
+      document.getElementById('prinIntro').textContent = (d.principles && d.principles.intro) || '';
+      document.getElementById('prinGrid').innerHTML = ((d.principles && d.principles.items) || []).map(function (x) {
+        var foot = x.href ? '<div class="foot"><a href="' + esc(x.href) + '">回看对应随记 →</a></div>' : '';
+        return '<article class="card pcard"><div class="p-no">' + esc(x.no) + '</div><h3>' + esc(x.title) + '</h3><p>' + esc(x.desc) + '</p>' + foot + '</article>';
+      }).join('');
+
+      document.getElementById('footIntro').textContent = (d.footprint && d.footprint.intro) || '';
+      document.getElementById('placesGrid').innerHTML = ((d.footprint && d.footprint.places) || []).map(function (p) {
+        var foot = p.href ? '<div class="foot"><a href="' + esc(p.href) + '">' + esc(p.hrefLabel || '回看经历') + ' →</a></div>' : '';
+        return '<article class="card"><div class="card-tag">' + esc(p.year) + ' · ' + esc(p.role) + '</div><h3>' + esc(p.city) + '</h3><p>' + esc(p.note) + '</p>' + foot + '</article>';
+      }).join('');
+      document.getElementById('ridingGrid').innerHTML = ((d.footprint && d.footprint.riding) || []).map(function (r) {
+        var foot = r.href ? '<div class="foot"><a href="' + esc(r.href) + '">看沿途记录 →</a></div>' : '';
+        return '<article class="card"><div class="card-tag">' + esc(r.stat) + '</div><h3>' + esc(r.title) + '</h3><p>' + esc(r.note) + '</p>' + foot + '</article>';
+      }).join('');
+
+      document.getElementById('usesIntro').textContent = (d.uses && d.uses.intro) || '';
+      document.getElementById('usesMount').innerHTML = ((d.uses && d.uses.groups) || []).map(function (g) {
+        return '<div class="use-group"><h2>' + esc(g.name) + '</h2><div class="grid">' +
+          (g.items || []).map(function (it) {
+            return '<article class="card"><div class="use-top"><h3>' + esc(it.name) + '</h3><span class="use-role">' + esc(it.role) + '</span></div><p>' + esc(it.note) + '</p></article>';
+          }).join('') + '</div></div>';
+      }).join('');
+    });
+
+  var btn = document.getElementById('toTop');
+  function limit() { return Math.max(320, Math.min(520, Math.round(window.innerHeight * 0.45))); }
+  function sync() { btn.hidden = window.scrollY <= limit(); }
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
