@@ -106,6 +106,13 @@ a.who:hover{color:var(--lamp)}
 .qcard .qt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink3)}
 .qcard .qcat{color:var(--accent);font-weight:700;letter-spacing:.08em}
 .qcard blockquote{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.65;color:#F8EFE1;flex:1}
+.qcard.mcard{padding:0;overflow:hidden}
+.qcard .mthumb{position:relative;aspect-ratio:16/9;background:#0B0F17;overflow:hidden}
+.qcard .mthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.qcard .mplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(14,19,28,.74);border:1.5px solid rgba(255,232,200,.72);color:#FFE9BE;font-size:15px;padding-left:2px}
+.qcard .mbody{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.qcard .mbody .mtitle{margin-top:6px;font-family:var(--serif);font-size:18px;font-weight:900;color:var(--ink)}
+.qcard .mbody .mdesc{margin-top:4px;font-size:13.5px;color:var(--ink2);flex:1}
 .qcard .qfoot{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink3)}
 .qcard .qfoot span:last-child{color:var(--lamp2)}
 .section-more{margin-top:16px;text-align:right;font-size:13.5px}
@@ -176,7 +183,7 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="./"><span class="seal">磊</span>我的一生</a>
-    <nav class="nav"><a href="#timeline">前半生</a><a href="/memoir/#work">分卷</a><a href="/thoughts/">观点</a><a href="/media/">影与乐</a><a href="#works">作品</a><a class="hide-m" href="#closing">结语</a></nav>
+    <nav class="nav"><a href="#timeline">前半生</a><a href="/memoir/#work">分卷</a><a href="/thoughts/">记录</a><a href="/media/">影与乐</a><a href="#works">作品</a><a class="hide-m" href="#closing">结语</a></nav>
   </div>
 
   <header class="hero">
@@ -260,29 +267,37 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
     </div>
   </section>
 
-  <p class="to-memoir"><a id="memoirLink" href="/memoir/#work">人生分卷</a><a id="eduLink" href="/memoir/#education">求学</a><a id="thoughtsLink" href="/thoughts/">观点与奇思</a><a id="mediaLink" href="/media/">影与乐</a><span>上面的时间线仍只记里程碑。</span></p>
+  <p class="to-memoir"><a id="memoirLink" href="/memoir/#work">人生分卷</a><a id="eduLink" href="/memoir/#education">求学</a><a id="thoughtsLink" href="/thoughts/">我的记录</a><a id="mediaLink" href="/media/">影与乐</a><span>上面的时间线仍只记里程碑。</span></p>
 
   <section id="thoughts">
-    <div class="sh"><div class="kk">02 · 正在想</div><h2>观点与奇思妙想</h2><p>从《我留文字在人间》和日常写作对话里，挑出最像我自己的念头。</p></div>
+    <div class="sh"><div class="kk">02 · 正在记</div><h2>我的记录</h2><p>文字随想、实拍风景与抖音（Monkey2080）不同年份的风景视频。</p></div>
     <div class="quotes">
       <a class="qcard" href="/thoughts/#whim" style="--accent:#F2B661">
-        <div class="qt"><span class="qcat">奇思妙想</span><span>2026-12</span></div>
+        <div class="qt"><span class="qcat">文字 · 奇思妙想</span><span>2026-12</span></div>
         <blockquote>所谓敏感，不是毛病，是你长在背上的翅膀，是用来触摸生活颗粒度的筛子。</blockquote>
-        <div class="qfoot"><span>心里的「小孔筛子」与背上的翅膀</span><span>读更多 →</span></div></a>
+        <div class="qfoot"><span>心里的「小孔筛子」与背上的翅膀</span><span>看文字 →</span></div></a>
       <a class="qcard" href="/thoughts/#ai" style="--accent:#9FC3DA">
-        <div class="qt"><span class="qcat">AI 与思考</span><span>2026-12</span></div>
+        <div class="qt"><span class="qcat">文字 · AI 与思考</span><span>2026-12</span></div>
         <blockquote>可以 AI First，但一定不能 AI Only——模型每周更新，日子还得一天一天慢慢过。</blockquote>
-        <div class="qfoot"><span>《头号玩家》与「关服开关」</span><span>读更多 →</span></div></a>
-      <a class="qcard" href="/thoughts/#life" style="--accent:#93BE9C">
-        <div class="qt"><span class="qcat">生活与人间</span><span>2026-12</span></div>
-        <blockquote>以前向外求，用嘴和腿表达；现在进厨房，用菜肉和锅碗瓢盆表达自己。</blockquote>
-        <div class="qfoot"><span>带饭的「中值」活法与时间折叠</span><span>读更多 →</span></div></a>
-      <a class="qcard" href="/thoughts/#growth" style="--accent:#E9A1A6">
-        <div class="qt"><span class="qcat">自省与养育</span><span>2026-12</span></div>
-        <blockquote>去「幕后」，去「生产端」，见「真实面」——别只站在台前看涂脂抹粉后的布景。</blockquote>
-        <div class="qfoot"><span>消费端看繁华，生产端看劳动</span><span>读更多 →</span></div></a>
+        <div class="qfoot"><span>《头号玩家》与「关服开关」</span><span>看文字 →</span></div></a>
+      <a class="qcard mcard" href="/thoughts/#photos" style="--accent:#93BE9C">
+        <div class="mthumb"><img src="/assets/photos/longdong-snow-gorge.webp" alt="龙洞雪晨山谷" loading="lazy"></div>
+        <div class="mbody">
+          <div class="qt"><span class="qcat">图片 · 实拍风景</span><span>2026-12-13</span></div>
+          <div class="mtitle">走出树林，眼前一下子开阔了</div>
+          <div class="mdesc">龙洞雪晨、济南街角与雨后黄昏，共 6 张实拍。</div>
+          <div class="qfoot"><span>点击可放大看图</span><span>看图片 →</span></div>
+        </div></a>
+      <a class="qcard mcard" href="/thoughts/#videos" style="--accent:#9FC3DA">
+        <div class="mthumb"><img src="/assets/videos/dy-202601-jingshi-dusk.webp" alt="经十路暮色视频封面" loading="lazy"><span class="mplay" aria-hidden="true">▶</span></div>
+        <div class="mbody">
+          <div class="qt"><span class="qcat">视频 · 抖音风景</span><span>2023 — 2026</span></div>
+          <div class="mtitle">经十路 17:45 暮色 · 山村与雪景</div>
+          <div class="mdesc">精选 12 条不同年份点赞和观看较高的风景视频外链。</div>
+          <div class="qfoot"><span>活在这珍贵的人间 · Monkey2080</span><span>看视频 →</span></div>
+        </div></a>
     </div>
-    <div class="section-more"><a href="/thoughts/">查看全部 36 篇观点与奇思妙想 →</a></div>
+    <div class="section-more"><a href="/thoughts/">查看全部 54 条记录（36 文字 · 6 图片 · 12 视频）→</a></div>
   </section>
 
   <section id="works">
