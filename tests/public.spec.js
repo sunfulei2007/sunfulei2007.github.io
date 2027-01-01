@@ -50,21 +50,31 @@ test('all pages are public with no gate files or password markup', () => {
   expect(home).toContain('href="/thoughts/"');
 });
 
-test('thoughts page loads data/thoughts.json, filters, searches, and expands', async ({ page }) => {
+test('records page loads text, photos, and Douyin videos cleanly', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
 
   await page.goto('/thoughts/');
-  await expect(page.getByRole('heading', { name: '观点与奇思妙想' })).toBeVisible();
-  await expect(page.locator('#grid .card')).toHaveCount(36);
+  await expect(page.getByRole('heading', { name: '我的记录' })).toBeVisible();
+  await expect(page.locator('#grid .card')).toHaveCount(54);
 
-  await page.locator('#tabs button', { hasText: '奇思妙想' }).click();
+  await page.locator('#mainTabs button', { hasText: '文字' }).click();
+  await expect(page.locator('#grid .card')).toHaveCount(36);
+  await page.locator('#subFilters button', { hasText: '奇思妙想' }).click();
   await expect(page).toHaveURL(/\/thoughts\/#whim$/);
   await expect(page.locator('#grid .card')).toHaveCount(9);
   await expect(page.locator('#grid')).toContainText('小孔筛子');
-  await expect(page.locator('#grid')).toContainText('吃米粉');
 
-  await page.locator('#tabs button', { hasText: '全部' }).click();
+  await page.locator('#mainTabs button', { hasText: '图片' }).click();
+  await expect(page).toHaveURL(/\/thoughts\/#photos$/);
+  await expect(page.locator('#grid .card')).toHaveCount(6);
+
+  await page.locator('#mainTabs button', { hasText: '视频' }).click();
+  await expect(page).toHaveURL(/\/thoughts\/#videos$/);
+  await expect(page.locator('#grid .card')).toHaveCount(12);
+  await expect(page.locator('#douyinBannerMount')).toContainText('Monkey2080');
+
+  await page.locator('#mainTabs button', { hasText: '全部' }).click();
   await page.locator('#search').fill('陀螺');
   await expect(page.locator('#grid .card')).toHaveCount(1);
   await page.locator('#grid summary').first().click();
