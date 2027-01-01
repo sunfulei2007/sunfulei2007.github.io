@@ -58,9 +58,11 @@ h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter
 .subfilters{display:flex;gap:8px;flex-wrap:wrap}
 .subfilters button{font-size:13px;color:var(--ink2);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:4px 13px;min-height:34px}
 .subfilters button[aria-pressed="true"]{color:var(--lamp2);border-color:rgba(242,182,97,.55);background:rgba(242,182,97,.12)}
-.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .stat{font-size:12.5px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.03)}
 .stat b{color:var(--lamp2);font-weight:700}
+.sort-btn{font:inherit;cursor:pointer;font-size:12.5px;color:var(--lamp2);background:rgba(242,182,97,.08);border:1px solid rgba(242,182,97,.36);border-radius:999px;padding:3px 12px;min-height:30px}
+.sort-btn:hover{background:rgba(242,182,97,.16)}
 
 .douyin-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
   margin:0 0 18px;padding:16px 20px;border-radius:18px;
@@ -175,7 +177,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 
   <div class="kicker">个人思悟 · 图片 · 视频</div>
   <h1>我的记录</h1>
-  <p class="lede">把想明白的个人思悟、拍下的风景和走过的路放在一起：48 条来自得到大脑、公众号、小红书与写作手记的原创思悟，6 张本地实拍风景照，以及抖音「活在这珍贵的人间」精选的 17 条 2022–2026 年风景视频。</p>
+  <p class="lede">把想明白的个人思悟、拍下的风景和走过的路放在一起：68 条来自得到大脑（2018—2026）、公众号、小红书与写作手记的原创思悟，6 张本地实拍风景照，以及抖音「活在这珍贵的人间」精选的 17 条 2022–2026 年风景视频。</p>
 
   <div class="bar">
     <div class="tabs" role="tablist" aria-label="记录类型" id="mainTabs"></div>
@@ -207,7 +209,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 
 <script>
 (function () {
-  var state = { tab: 'all', sub: 'all', year: 'all', q: '' };
+  var state = { tab: 'all', sub: 'all', year: 'all', q: '', order: 'desc' };
   var thoughtsData = { categories: [], items: [] };
   var mediaData = { douyinProfile: {}, photos: [], videos: [] };
   var catMap = {};
@@ -230,7 +232,9 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
     (mediaData.videos || []).forEach(function (v) {
       out.push({ kind: 'video', date: v.date || '', raw: v });
     });
-    out.sort(function (a, b) { return b.date.localeCompare(a.date); });
+    out.sort(function (a, b) {
+      return state.order === 'asc' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
+    });
     return out;
   }
 
@@ -382,7 +386,14 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
       return matchesQuery(e, q);
     });
     var total = (thoughtsData.items || []).length + (mediaData.photos || []).length + (mediaData.videos || []).length;
-    document.getElementById('stats').innerHTML = '<span class="stat">当前 <b>' + list.length + '</b> / ' + total + ' 条</span>';
+    var statsEl = document.getElementById('stats');
+    statsEl.innerHTML =
+      '<span class="stat">当前 <b>' + list.length + '</b> / ' + total + ' 条</span>' +
+      '<button type="button" class="sort-btn" id="toggleOrder">' + (state.order === 'asc' ? '时间：最早→最新 ⇅' : '时间：最新→最早 ⇅') + '</button>';
+    document.getElementById('toggleOrder').onclick = function () {
+      state.order = state.order === 'asc' ? 'desc' : 'asc';
+      render();
+    };
 
     var grid = document.getElementById('grid');
     grid.className = (state.tab === 'photo' || state.tab === 'video') ? 'grid media-grid' : 'grid';
