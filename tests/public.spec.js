@@ -24,7 +24,15 @@ test('all pages are public with no gate files or password markup', () => {
     expect(html, file).not.toContain('请先验证');
   }
 
-  for (const file of ['index.html', 'memoir/index.html', 'media/index.html', 'data/media.json', 'thoughts/index.html', 'data/thoughts.json']) {
+  for (const file of [
+    'index.html',
+    'memoir/index.html',
+    'media/index.html',
+    'data/books.json',
+    'data/media.json',
+    'thoughts/index.html',
+    'data/thoughts.json',
+  ]) {
     const text = fs.readFileSync(file, 'utf8');
     expect(text, file).not.toContain('赵媛媛');
     expect(text, file).not.toContain('孙嘉妍');
@@ -32,6 +40,10 @@ test('all pages are public with no gate files or password markup', () => {
     expect(text, file).not.toContain('友谊苑');
     expect(text, file).not.toContain('窑头小区');
     expect(text, file).not.toContain('xsec_token');
+    expect(text, file).not.toContain('biji.com');
+    expect(text, file).not.toContain('oss-accelerate.aliyuncs.com');
+    expect(text, file).not.toContain('get-notes.umiwi.com');
+    expect(text, file).not.toContain('Signature=');
     expect(text, file).not.toContain('person-zhaoyuanyuan');
     expect(text, file).not.toContain('person-sunjiayan');
     expect(text, file).not.toContain('65 万');
@@ -46,24 +58,26 @@ test('all pages are public with no gate files or password markup', () => {
   expect(home).toContain('南菜园村');
   expect(home).toContain('ZYY');
   expect(home).toContain('SJY');
+  expect(home).toContain('精神食粮');
   expect(home).toContain('href="/media/"');
   expect(home).toContain('href="/thoughts/"');
 });
 
-test('records page loads text, photos, and Douyin videos cleanly', async ({ page }) => {
+test('records page loads personal reflections, photos, and Douyin videos cleanly', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
 
   await page.goto('/thoughts/');
   await expect(page.getByRole('heading', { name: '我的记录' })).toBeVisible();
-  await expect(page.locator('#grid .card')).toHaveCount(59);
+  await expect(page.locator('#grid .card')).toHaveCount(71);
 
-  await page.locator('#mainTabs button', { hasText: '文字' }).click();
-  await expect(page.locator('#grid .card')).toHaveCount(36);
+  await page.locator('#mainTabs button', { hasText: '个人思悟' }).click();
+  await expect(page.locator('#grid .card')).toHaveCount(48);
   await page.locator('#subFilters button', { hasText: '奇思妙想' }).click();
   await expect(page).toHaveURL(/\/thoughts\/#whim$/);
-  await expect(page.locator('#grid .card')).toHaveCount(9);
+  await expect(page.locator('#grid .card')).toHaveCount(12);
   await expect(page.locator('#grid')).toContainText('小孔筛子');
+  await expect(page.locator('#grid')).toContainText('养龙虾');
 
   await page.locator('#mainTabs button', { hasText: '图片' }).click();
   await expect(page).toHaveURL(/\/thoughts\/#photos$/);
@@ -87,19 +101,31 @@ test('records page loads text, photos, and Douyin videos cleanly', async ({ page
   expect(errors).toEqual([]);
 });
 
-test('media page loads data/media.json and switches tabs & filters', async ({ page }) => {
+test('brain food page loads books, movies, and NetEase playlist cleanly', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
 
   await page.goto('/media/');
-  await expect(page.getByRole('heading', { name: '我看过的 · 我听过的' })).toBeVisible();
-  await expect(page.locator('#watchedGrid .item')).toHaveCount(14);
+  await expect(page.getByRole('heading', { name: '精神食粮' })).toBeVisible();
+  await expect(page.locator('#booksGrid .book-card')).toHaveCount(39);
+  await expect(page.locator('#bookCatalogDetails')).toContainText('365 本');
 
+  await page.locator('#booksFilters button', { hasText: '饮食与身体' }).click();
+  await expect(page.locator('#booksGrid .book-card')).toHaveCount(5);
+  await expect(page.locator('#booksGrid')).toContainText('你是你吃出来的');
+
+  await page.locator('#bookSearch').fill('京瓷');
+  await expect(page.locator('#bookCatalogDetails')).toHaveAttribute('open', '');
+  await expect(page.locator('#bookCatalogDetails')).toContainText('京瓷哲学');
+
+  await page.getByRole('tab', { name: /我看过的/ }).click();
+  await expect(page).toHaveURL(/\/media\/#watched$/);
+  await expect(page.locator('#watchedGrid .item')).toHaveCount(18);
   await page.locator('#watchedFilters button', { hasText: '反复重温' }).click();
   await expect(page.locator('#watchedGrid .item')).toHaveCount(4);
   await expect(page.locator('#watchedGrid')).toContainText('三傻大闹宝莱坞');
 
-  await page.getByRole('tab', { name: '我听过的' }).click();
+  await page.getByRole('tab', { name: /我听过的/ }).click();
   await expect(page).toHaveURL(/\/media\/#listened$/);
   await expect(page.locator('#neteaseMount')).toContainText('Ashitaka00喜欢的音乐');
   await expect(page.locator('#neteaseMount iframe')).toHaveAttribute('src', /id=12510407/);
@@ -119,7 +145,7 @@ test('homepage, memoir, huozhe, and cooking open directly without gate', async (
   await expect(page.locator('.hero h1')).toContainText('孙福磊');
   await expect(page.locator('#timeline .stage')).toHaveCount(6);
   await expect(page.locator('#scenic-timeline .ev.scenic')).toHaveCount(17);
-  await expect(page.locator('a.card[href="/media/"]')).toBeVisible();
+  await expect(page.locator('a.card[href="/media/"]')).toContainText('精神食粮');
 
   await page.goto('/memoir/#person-zyy');
   await expect(page.locator('#panel-qinggan')).toBeVisible();

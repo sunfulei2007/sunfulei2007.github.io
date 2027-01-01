@@ -12,7 +12,10 @@
     {
       "title": "三傻大闹宝莱坞",
       "category": "电影",
-      "tags": ["反复重温", "电影"],
+      "tags": [
+        "反复重温",
+        "电影"
+      ],
       "year": "重温",
       "note": "差不多每年都要看一次。",
       "memoirHref": "/memoir/#hobby-film",
@@ -21,7 +24,10 @@
     {
       "title": "怒海潜将",
       "category": "电影",
-      "tags": ["反复重温", "电影"],
+      "tags": [
+        "反复重温",
+        "电影"
+      ],
       "year": "国外电影",
       "note": "真实故事改编，讲述的是黑人被歧视的时代。",
       "memoirHref": "/memoir/#hobby-film",
@@ -30,7 +36,10 @@
     {
       "title": "天道",
       "category": "剧集",
-      "tags": ["反复重温", "剧集"],
+      "tags": [
+        "反复重温",
+        "剧集"
+      ],
       "year": "连续剧",
       "note": "前几天刚又重新看了一遍，里面重点说的就是强势文化和弱势文化。",
       "memoirHref": "/memoir/#hobby-film",
@@ -39,7 +48,10 @@
     {
       "title": "疑犯追踪",
       "category": "剧集",
-      "tags": ["反复重温", "剧集"],
+      "tags": [
+        "反复重温",
+        "剧集"
+      ],
       "year": "美剧",
       "note": "印象很深、挺好看的一部美剧。",
       "memoirHref": "/memoir/#hobby-film",
@@ -48,16 +60,67 @@
     {
       "title": "宋康昊 · 河正宇 · 黄政民",
       "category": "影人",
-      "tags": ["影人", "电影"],
+      "tags": [
+        "影人",
+        "电影"
+      ],
       "year": "韩国电影",
       "note": "他们拍的一些韩国电影都挺好看，值得一部部慢慢刷。",
       "memoirHref": "/memoir/#hobby-film",
       "memoirLabel": "爱好 · 影视"
     },
     {
+      "title": "珠穆朗玛：云中彼岸",
+      "category": "纪录片",
+      "tags": [
+        "电影",
+        "近年观影"
+      ],
+      "year": "2026",
+      "note": "爱好是最好的筛选器——真正热爱的事，不需要靠意志力硬扛，也能自然筛出同频的人。",
+      "memoirHref": "/thoughts/#xhs-everest-two-things",
+      "memoirLabel": "读观影随记"
+    },
+    {
+      "title": "给阿嬷的情书",
+      "category": "电影",
+      "tags": [
+        "电影",
+        "近年观影"
+      ],
+      "year": "2026",
+      "note": "遗憾反而成全了一种永恒——温暖与感动里，也是在看见自己、接住两代人之间的情感传递。"
+    },
+    {
+      "title": "人生一世",
+      "category": "电影",
+      "tags": [
+        "电影",
+        "近年观影"
+      ],
+      "year": "2026",
+      "note": "一个人和一座山、八十年、沉默与生命终点的赤裸对话——没有然后，这就是全部的完成感。",
+      "memoirHref": "/thoughts/#gn-four-levels-happiness",
+      "memoirLabel": "读「幸福的四个层次」"
+    },
+    {
+      "title": "心灵奇旅",
+      "category": "动画",
+      "tags": [
+        "动画",
+        "电影",
+        "近年观影"
+      ],
+      "year": "2025",
+      "note": "每个灵魂来到地球之前都要找到属于自己的「火花」——点亮胸前的通行证，开启自己的生命之旅。"
+    },
+    {
       "title": "阿凡达",
       "category": "电影",
-      "tags": ["电影", "岁月烙印"],
+      "tags": [
+        "电影",
+        "岁月烙印"
+      ],
       "year": "2010",
       "note": "第一部上映那年去影院看过，也专门去网吧下载过。",
       "memoirHref": "/memoir/#ybefore",
@@ -66,7 +129,10 @@
     {
       "title": "2012",
       "category": "电影",
-      "tags": ["电影", "岁月烙印"],
+      "tags": [
+        "电影",
+        "岁月烙印"
+      ],
       "year": "2012",
       "note": "因为这部电影，还曾重新联系过一位旧人。",
       "memoirHref": "/memoir/#emo-after",
@@ -75,7 +141,10 @@
     {
       "title": "山楂树之恋",
       "category": "电影",
-      "tags": ["电影", "岁月烙印"],
+      "tags": [
+        "电影",
+        "岁月烙印"
+      ],
       "year": "记忆关联",
       "note": "每当听到这个名字，就会想起高中外出写生时河边的那棵山楂树。",
       "memoirHref": "/memoir/#emo-lj",
@@ -84,7 +153,10 @@
     {
       "title": "地雷战 · 地道战",
       "category": "电影",
-      "tags": ["电影", "童年记忆"],
+      "tags": [
+        "电影",
+        "童年记忆"
+      ],
       "year": "小学",
       "note": "山上的小学把桌子搬空只留长条凳放电影，片子断了拿胶带粘起来接着放。",
       "memoirHref": "/memoir/#edu-primary",
@@ -93,7 +165,10 @@
     {
       "title": "西游记",
       "category": "动画",
-      "tags": ["动画", "童年记忆"],
+      "tags": [
+        "动画",
+        "童年记忆"
+      ],
       "year": "小学",
       "note": "家里竖起红色旋转天线后最入迷的动画片，过年看着看着都不愿意去串门。",
       "memoirHref": "/memoir/#edu-primary",
@@ -102,7 +177,10 @@
     {
       "title": "海尔兄弟",
       "category": "动画",
-      "tags": ["动画", "童年记忆"],
+      "tags": [
+        "动画",
+        "童年记忆"
+      ],
       "year": "小学",
       "note": "家里有了电视之后，印象最深的动画片之一。",
       "memoirHref": "/memoir/#edu-primary",
@@ -111,7 +189,10 @@
     {
       "title": "白眉大侠",
       "category": "剧集",
-      "tags": ["剧集", "童年记忆"],
+      "tags": [
+        "剧集",
+        "童年记忆"
+      ],
       "year": "小学",
       "note": "去三大娘家的黑白小电视上看，先问这一伙是好人还是坏人。",
       "memoirHref": "/memoir/#edu-primary",
@@ -120,7 +201,10 @@
     {
       "title": "新白娘子传奇",
       "category": "剧集",
-      "tags": ["剧集", "童年记忆"],
+      "tags": [
+        "剧集",
+        "童年记忆"
+      ],
       "year": "小学",
       "note": "在另一家邻居家看的黑白电视。",
       "memoirHref": "/memoir/#edu-primary",
@@ -129,7 +213,10 @@
     {
       "title": "笑傲江湖",
       "category": "剧集",
-      "tags": ["剧集", "童年记忆"],
+      "tags": [
+        "剧集",
+        "童年记忆"
+      ],
       "year": "初中",
       "note": "初中中午跟同桌 DGF 回家看过的电视剧。",
       "memoirHref": "/memoir/#edu-junior",
