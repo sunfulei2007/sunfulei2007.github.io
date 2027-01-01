@@ -45,6 +45,7 @@ test('all pages are public with no gate files or password markup', () => {
     expect(text, file).not.toContain('oss-accelerate.aliyuncs.com');
     expect(text, file).not.toContain('get-notes.umiwi.com');
     expect(text, file).not.toContain('Signature=');
+    expect(text, file).not.toContain('wrk-');
     expect(text, file).not.toContain('person-zhaoyuanyuan');
     expect(text, file).not.toContain('person-sunjiayan');
     expect(text, file).not.toContain('65 万');
@@ -70,13 +71,13 @@ test('records page loads personal reflections, photos, and Douyin videos cleanly
 
   await page.goto('/thoughts/');
   await expect(page.getByRole('heading', { name: '我的记录' })).toBeVisible();
-  await expect(page.locator('#grid .card')).toHaveCount(71);
+  await expect(page.locator('#grid .card')).toHaveCount(91);
 
   await page.locator('#mainTabs button', { hasText: '个人思悟' }).click();
-  await expect(page.locator('#grid .card')).toHaveCount(48);
+  await expect(page.locator('#grid .card')).toHaveCount(68);
   await page.locator('#subFilters button', { hasText: '奇思妙想' }).click();
   await expect(page).toHaveURL(/\/thoughts\/#whim$/);
-  await expect(page.locator('#grid .card')).toHaveCount(12);
+  await expect(page.locator('#grid .card')).toHaveCount(17);
   await expect(page.locator('#grid')).toContainText('小孔筛子');
   await expect(page.locator('#grid')).toContainText('养龙虾');
 
@@ -108,11 +109,11 @@ test('brain food page loads books, movies, and NetEase playlist cleanly', async 
 
   await page.goto('/media/');
   await expect(page.getByRole('heading', { name: '精神食粮' })).toBeVisible();
-  await expect(page.locator('#booksGrid .book-card')).toHaveCount(39);
-  await expect(page.locator('#bookCatalogDetails')).toContainText('365 本');
+  await expect(page.locator('#booksGrid .book-card')).toHaveCount(50);
+  await expect(page.locator('#bookCatalogDetails')).toContainText('381 本');
 
   await page.locator('#booksFilters button', { hasText: '饮食与身体' }).click();
-  await expect(page.locator('#booksGrid .book-card')).toHaveCount(5);
+  await expect(page.locator('#booksGrid .book-card')).toHaveCount(6);
   await expect(page.locator('#booksGrid')).toContainText('你是你吃出来的');
 
   await page.locator('#bookSearch').fill('京瓷');
@@ -121,7 +122,9 @@ test('brain food page loads books, movies, and NetEase playlist cleanly', async 
 
   await page.getByRole('tab', { name: /我学过的/ }).click();
   await expect(page).toHaveURL(/\/media\/#learned$/);
-  await expect(page.locator('#coursesGrid .course-card')).toHaveCount(33);
+  await expect(page.locator('#coursesGrid .course-card')).toHaveCount(34);
+  await expect(page.locator('#coursesGrid .course-card').nth(1)).toContainText('全球创新260讲');
+  await expect(page.locator('#coursesGrid .course-card').nth(1)).toContainText('王煜全');
   await expect(page.locator('#courseCatalogDetails')).toContainText('131 门');
   await page.locator('#coursesFilters button', { hasText: '心理与关系' }).click();
   await expect(page.locator('#coursesGrid .course-card')).toHaveCount(5);

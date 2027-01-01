@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0E131C">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src https://music.163.com; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'">
-<meta name="description" content="孙福磊（猴哥）的精神食粮：我读过的 365 本书、在得到学过的 131 门课程（71 位老师）、我看过的影视与我听过的网易云歌单。">
+<meta name="description" content="孙福磊（猴哥）的精神食粮：我读过的 381 本书（得到大脑 + 微信读书）、在得到学过的 131 门课程（71 位老师，2017–2026）、我看过的影视与我听过的网易云歌单。">
 <title>精神食粮 · 我读过的 · 我学过的 · 我看过的 · 我听过的 · 孙福磊</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B5452F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23FCEFE2' font-family='serif' font-weight='900'%3E%E7%B2%AE%3C/text%3E%3C/svg%3E">
 <style>
@@ -59,6 +59,11 @@ h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter
 .search-wrap{flex:0 0 250px}
 .search{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;min-height:36px}
 .search::placeholder{color:var(--ink3)}
+.sort-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 16px;font-size:12.5px;color:var(--ink3)}
+.sort-bar button{font:inherit;cursor:pointer;font-size:12.5px;color:var(--ink2);background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:999px;padding:3px 11px;min-height:30px;transition:all .16s}
+.sort-bar button[aria-pressed="true"]{color:var(--lamp2);border-color:rgba(242,182,97,.55);background:rgba(242,182,97,.12);font-weight:600}
+.src-tag{display:inline-block;margin-left:8px;font-size:11px;color:var(--sky);border:1px solid rgba(159,195,218,.34);background:rgba(159,195,218,.08);border-radius:999px;padding:0 7px;vertical-align:1px}
+.src-tag.wr{color:var(--sage);border-color:rgba(147,190,156,.38);background:rgba(147,190,156,.1)}
 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .item{--accent:var(--lamp);display:flex;flex-direction:column;padding:19px 21px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s}
@@ -178,7 +183,7 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
   </div>
   <div class="kicker">我读过的 · 我学过的 · 我看过的 · 我听过的</div>
   <h1>精神食粮</h1>
-  <p class="lede">大脑吃过的东西，决定了一个人看世界的底色。这里整理了我读过的 365 本书、在得到学过并记过笔记的 131 门课程（71 位老师，2017–2026）、反复重温的电影剧集，以及开车路上听的网易云歌单。</p>
+  <p class="lede">大脑吃过的东西，决定了一个人看世界的底色。这里整理了我读过的 381 本书（得到大脑 + 微信读书，按笔记数量排列）、在得到学过并记过笔记的 131 门课程（71 位老师，按 2017–2026 学习时间排列）、反复重温的电影剧集，以及开车路上听的网易云歌单。</p>
 
   <div class="tabs" role="tablist" aria-label="精神食粮">
     <button type="button" role="tab" id="tab-read" aria-controls="panel-read" aria-selected="true" tabindex="0">我读过的<span class="tc" id="tc-read"></span></button>
@@ -207,6 +212,7 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
         <input type="search" class="search" id="courseSearch" placeholder="搜课程名、老师、课节或批注…" aria-label="搜索我学过的得到课程">
       </div>
     </div>
+    <div class="sort-bar" id="courseSortBar" role="group" aria-label="课程排序方式"></div>
     <div class="grid" id="coursesGrid"></div>
     <div id="courseCatalogWrap"></div>
   </section>
@@ -224,7 +230,7 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
   </section>
 
   <footer>
-    书目与课程笔记均追溯自个人「得到大脑」真实记录；也可去读<a href="/thoughts/">我的记录 · 个人思悟</a>，或回到<a href="/#timeline">首页前半生</a>、<a href="/memoir/#hobby-film">人生分卷 · 爱好</a>。
+    书目与笔记摘录同步自个人「得到大脑」与「微信读书」，课程记录追溯自「得到 App」；也可去读<a href="/thoughts/">我的记录 · 个人思悟</a>，或回到<a href="/#timeline">首页前半生</a>、<a href="/memoir/#hobby-film">人生分卷 · 爱好</a>。
   </footer>
 </div>
 
@@ -241,6 +247,7 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
   var booksData = null;
   var bookCatMap = {};
   var currentCourseCat = 'all';
+  var courseSort = 'time_asc';
   var courseQuery = '';
   var coursesData = null;
   var courseCatMap = {};
@@ -306,14 +313,16 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
       '<span class="stat">做过笔记 <b>' + esc(data.totalBooks || catalog.length) + '</b> 本</span>' +
       '<span class="stat">累计读书笔记 <b>' + Number(data.totalNotes || 0).toLocaleString('zh-CN') + '</b> 条</span>' +
       '<span class="stat">精选含批注摘录 <b>' + featured.length + '</b> 本</span>' +
-      '<span class="stat">来源 <b>' + esc(data.source || '得到大脑') + '</b></span>';
+      '<span class="stat">来源 <b>' + esc(data.source || '得到大脑 · 微信读书') + '</b></span>' +
+      '<span class="stat">排序 <b>按笔记数降序</b></span>';
 
     var filterBox = document.getElementById('booksFilters');
+    var wrCount = featured.filter(function (b) { return (b.source || '').indexOf('微信读书') >= 0; }).length;
     var defs = [{ id: 'all', name: '全部精选', count: featured.length }].concat(
       (data.categories || []).map(function (c) {
         return { id: c.id, name: c.name, count: featured.filter(function (b) { return b.category === c.id; }).length };
       })
-    );
+    ).concat([{ id: '__weread', name: '微信读书', count: wrCount }]);
     filterBox.innerHTML = defs.map(function (d) {
       return '<button type="button" data-bcat="' + esc(d.id) + '" aria-pressed="' + (currentBookCat === d.id ? 'true' : 'false') + '">' +
         esc(d.name) + ' ' + d.count + '</button>';
@@ -327,12 +336,18 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
 
     var q = bookQuery.trim().toLowerCase();
     var matchedFeatured = featured.filter(function (b) {
-      if (currentBookCat !== 'all' && b.category !== currentBookCat) return false;
+      if (currentBookCat === '__weread') {
+        if ((b.source || '').indexOf('微信读书') < 0) return false;
+      } else if (currentBookCat !== 'all' && b.category !== currentBookCat) {
+        return false;
+      }
       if (!q) return true;
-      var hay = [b.title, b.author, (bookCatMap[b.category] && bookCatMap[b.category].name) || ''].concat(
+      var hay = [b.title, b.author, b.source || '', (bookCatMap[b.category] && bookCatMap[b.category].name) || ''].concat(
         (b.excerpts || []).map(function (ex) { return (ex.quote || '') + ' ' + (ex.comment || ''); })
       ).join(' ').toLowerCase();
       return hay.indexOf(q) >= 0;
+    }).slice().sort(function (a, b) {
+      return (Number(b.noteCount) || 0) - (Number(a.noteCount) || 0);
     });
 
     var grid = document.getElementById('booksGrid');
@@ -350,10 +365,13 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
         var footHtml = b.siteHref
           ? '<div class="item-foot"><a href="' + esc(b.siteHref) + '">' + esc(b.siteLabel || '站内关联') + ' →</a><span></span></div>'
           : '';
+        var srcBadge = b.source
+          ? '<span class="src-tag' + (b.source.indexOf('微信读书') >= 0 ? ' wr' : '') + '">' + esc(b.source) + '</span>'
+          : '';
         return '<article class="item book-card" id="' + esc(b.id) + '" data-bcat="' + esc(b.category) + '">' +
           '<div class="item-top"><span class="badge">' + esc(b.noteBadge || (b.noteCount + ' 条笔记')) + '</span><span class="cat">' + esc(catName) + '</span></div>' +
           '<h3>《' + esc(b.title) + '》</h3>' +
-          '<div class="artist">' + esc(b.author) + '</div>' +
+          '<div class="artist">' + esc(b.author) + srcBadge + '</div>' +
           firstHtml +
           restHtml +
           footHtml +
@@ -361,16 +379,18 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
       }).join('');
     }
 
-    var matchedCatalog = q
-      ? catalog.filter(function (c) { return ((c.t || '') + ' ' + (c.a || '')).toLowerCase().indexOf(q) >= 0; })
-      : catalog;
+    var matchedCatalog = catalog.filter(function (c) {
+      if (currentBookCat === '__weread' && (c.s || '').indexOf('微信读书') < 0) return false;
+      if (!q) return true;
+      return ((c.t || '') + ' ' + (c.a || '') + ' ' + (c.s || '')).toLowerCase().indexOf(q) >= 0;
+    });
     var wrap = document.getElementById('bookCatalogWrap');
     var existingDetails = document.getElementById('bookCatalogDetails');
     var wasOpen = existingDetails ? existingDetails.open : false;
     var shouldOpen = wasOpen || (!!q && matchedCatalog.length > 0);
     var headSub = q
-      ? ('在全部 ' + catalog.length + ' 本书目中匹配到 ' + matchedCatalog.length + ' 本')
-      : ('按得到大脑里的笔记条数从高到低排列，保留全部 ' + catalog.length + ' 本做过笔记的书名');
+      ? ('在全部 ' + catalog.length + ' 本书目中匹配到 ' + matchedCatalog.length + ' 本（按笔记数降序）')
+      : ('按记笔记条数从高到低排列，合并得到大脑与微信读书全部 ' + catalog.length + ' 本书名');
 
     wrap.innerHTML =
       '<details class="catalog-box" id="bookCatalogDetails"' + (shouldOpen ? ' open' : '') + '>' +
@@ -379,11 +399,12 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
           '<span class="cat-toggle"><span class="cat-toggle-open">展开全部书名</span><span class="cat-toggle-close">收起目录</span></span>' +
         '</summary>' +
         '<div class="catalog-body">' +
-          '<p class="catalog-note">同步自「得到大脑」书籍库与长篇手动读书摘录（已略去杂志期刊与零散查阅类目）。上方搜索框可同时检索全部书名与作者。</p>' +
+          '<p class="catalog-note">同步自「得到大脑」书籍库与「微信读书」笔记本（已去重合并并略去杂志期刊与零散查阅类目），严格按笔记数量从高到低排序。</p>' +
           (matchedCatalog.length
             ? '<div class="catalog-grid">' + matchedCatalog.map(function (c) {
                 var authorPart = c.a ? '<span class="cbook-a">' + esc(c.a) + '</span>' : '';
-                return '<div class="cbook"><span class="cbook-main"><span class="cbook-t">《' + esc(c.t) + '》</span>' + authorPart + '</span><span class="cbook-meta"><span class="cbook-n">' + esc(c.n) + ' 条</span></span></div>';
+                var srcPart = c.s && c.s.indexOf('微信读书') >= 0 ? '<span class="cbook-y">微信读书</span>' : '';
+                return '<div class="cbook"><span class="cbook-main"><span class="cbook-t">《' + esc(c.t) + '》</span>' + authorPart + '</span><span class="cbook-meta">' + srcPart + '<span class="cbook-n">' + esc(c.n) + ' 条</span></span></div>';
               }).join('') + '</div>'
             : '<div class="empty" style="margin-top:8px">全部书目中未找到「' + esc(bookQuery) + '」。</div>') +
         '</div>' +
@@ -422,14 +443,34 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
       renderCourses(data);
     };
 
+    var sortBar = document.getElementById('courseSortBar');
+    var sortDefs = [
+      { id: 'time_asc', name: '学习时间：2017 → 2026' },
+      { id: 'time_desc', name: '学习时间：2026 → 2017' },
+      { id: 'notes', name: '按笔记数从多到少' }
+    ];
+    sortBar.innerHTML = '<span>排序：</span>' + sortDefs.map(function (s) {
+      return '<button type="button" data-csort="' + s.id + '" aria-pressed="' + (courseSort === s.id ? 'true' : 'false') + '">' + s.name + '</button>';
+    }).join('');
+    sortBar.onclick = function (e) {
+      var b = e.target.closest('button[data-csort]');
+      if (!b) return;
+      courseSort = b.getAttribute('data-csort');
+      renderCourses(data);
+    };
+
     var q = courseQuery.trim().toLowerCase();
     var matchedFeatured = featured.filter(function (c) {
       if (currentCourseCat !== 'all' && c.category !== currentCourseCat) return false;
       if (!q) return true;
-      var hay = [c.title, c.author, c.span || '', (courseCatMap[c.category] && courseCatMap[c.category].name) || ''].concat(
+      var hay = [c.title, c.author, c.span || '', c.firstDate || '', (courseCatMap[c.category] && courseCatMap[c.category].name) || ''].concat(
         (c.excerpts || []).map(function (ex) { return (ex.lesson || '') + ' ' + (ex.quote || '') + ' ' + (ex.comment || ''); })
       ).join(' ').toLowerCase();
       return hay.indexOf(q) >= 0;
+    }).slice().sort(function (a, b) {
+      if (courseSort === 'notes') return (Number(b.noteCount) || 0) - (Number(a.noteCount) || 0);
+      if (courseSort === 'time_desc') return (b.firstDate || '').localeCompare(a.firstDate || '');
+      return (a.firstDate || '9999').localeCompare(b.firstDate || '9999');
     });
 
     var grid = document.getElementById('coursesGrid');
@@ -458,16 +499,22 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
       }).join('');
     }
 
-    var matchedCatalog = q
-      ? catalog.filter(function (c) { return ((c.t || '') + ' ' + (c.a || '') + ' ' + (c.y || '')).toLowerCase().indexOf(q) >= 0; })
-      : catalog;
+    var matchedCatalog = (q
+      ? catalog.filter(function (c) { return ((c.t || '') + ' ' + (c.a || '') + ' ' + (c.y || '') + ' ' + (c.d1 || '')).toLowerCase().indexOf(q) >= 0; })
+      : catalog
+    ).slice().sort(function (a, b) {
+      if (courseSort === 'notes') return (Number(b.n) || 0) - (Number(a.n) || 0);
+      if (courseSort === 'time_desc') return (b.d1 || '').localeCompare(a.d1 || '');
+      return (a.d1 || '9999').localeCompare(b.d1 || '9999');
+    });
     var wrap = document.getElementById('courseCatalogWrap');
     var existingDetails = document.getElementById('courseCatalogDetails');
     var wasOpen = existingDetails ? existingDetails.open : false;
     var shouldOpen = wasOpen || (!!q && matchedCatalog.length > 0);
+    var sortDesc = courseSort === 'notes' ? '按笔记条数排序' : (courseSort === 'time_desc' ? '按学习时间从新到旧排序' : '按学习开始时间（2017 → 2026）排序');
     var headSub = q
-      ? ('在全部 ' + catalog.length + ' 门课程中匹配到 ' + matchedCatalog.length + ' 门')
-      : ('从 2017 年起在得到记过笔记的全部 ' + catalog.length + ' 门课程与主讲老师，按笔记条数排序');
+      ? ('在全部 ' + catalog.length + ' 门课程中匹配到 ' + matchedCatalog.length + ' 门（' + sortDesc + '）')
+      : ('从 2017 年起在得到记过笔记的全部 ' + catalog.length + ' 门课程与主讲老师，' + sortDesc);
 
     wrap.innerHTML =
       '<details class="catalog-box" id="courseCatalogDetails"' + (shouldOpen ? ' open' : '') + '>' +
@@ -476,11 +523,12 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
           '<span class="cat-toggle"><span class="cat-toggle-open">展开全部课程</span><span class="cat-toggle-close">收起清单</span></span>' +
         '</summary>' +
         '<div class="catalog-body">' +
-          '<p class="catalog-note">直接追溯自个人「得到大脑」课程划线与随感元数据，保留每门课的课程名称、主讲老师、学习年份跨度与笔记条数。上方搜索框可按课名或老师检索。</p>' +
+          '<p class="catalog-note">直接追溯自个人「得到大脑」课程划线与随感元数据，保留每门课的课程名称、主讲老师、开始学习时间与笔记条数。上方搜索框可按课名或老师检索。</p>' +
           (matchedCatalog.length
             ? '<div class="catalog-grid">' + matchedCatalog.map(function (c) {
                 var authorPart = c.a ? '<span class="cbook-a">' + esc(c.a) + '</span>' : '';
-                var yrPart = c.y ? '<span class="cbook-y">' + esc(c.y) + '</span>' : '';
+                var timeLabel = c.d1 ? c.d1.slice(0, 7).replace('-', '.') : (c.y || '');
+                var yrPart = timeLabel ? '<span class="cbook-y">' + esc(timeLabel) + '</span>' : '';
                 return '<div class="cbook"><span class="cbook-main"><span class="cbook-t">' + esc(c.t) + '</span>' + authorPart + '</span><span class="cbook-meta">' + yrPart + '<span class="cbook-n">' + esc(c.n) + ' 条</span></span></div>';
               }).join('') + '</div>'
             : '<div class="empty" style="margin-top:8px">全部课程中未找到「' + esc(courseQuery) + '」。</div>') +
