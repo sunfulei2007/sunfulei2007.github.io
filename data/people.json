@@ -1,0 +1,221 @@
+{
+  "title": "影响过我的人",
+  "subtitle": "读过的书和学过的课塑造认知，而走过同一段路的亲人、恩师、同学和伙伴，塑造了底色。这里按人生阶段记下几位深刻影响过我的人（继续沿用缩写与称谓，点击可回看回忆录原文）。",
+  "groups": [
+    { "id": "family", "name": "至亲与灯火", "desc": "最初的来处，也是一路往前的托底。" },
+    { "id": "teacher", "name": "领路恩师", "desc": "几句不经意的话、几场并肩的课，照亮很久以后。" },
+    { "id": "friend", "name": "同学与挚友", "desc": "少年同桌、寒冬同床、异乡帮一把的情分。" },
+    { "id": "companion", "name": "近年同路人", "desc": "步入中年之后，在学习与 AI 路上重新结伴的人。" }
+  ],
+  "items": [
+    {
+      "id": "p-niang",
+      "group": "family",
+      "stage": "童年 · 南菜园村",
+      "name": "娘",
+      "role": "母亲",
+      "story": "赶集时牵着我去买粽子；生病的早晨煎一个鸡蛋撒上白糖端到被窝边；买不起陀螺就拿斧头和菜刀替我削一个；五年级那年带我第一次去了青岛看海。",
+      "gift": "教会我最朴素的烟火气，也把踏实过日子的底气刻进了骨子里。",
+      "memoirHref": "/memoir/#person-niang",
+      "memoirLabel": "回看回忆录 · 娘"
+    },
+    {
+      "id": "p-ba",
+      "group": "family",
+      "stage": "童年 · 成长",
+      "name": "爸",
+      "role": "父亲",
+      "story": "早年常在外打工撑起家里，回家时会带回外面世界的新鲜物件与故事，默默把一个农村家庭托举起来。",
+      "gift": "沉默寡言里的责任感，让我长大后懂得什么是扛事。",
+      "memoirHref": "/memoir/#person-niang",
+      "memoirLabel": "回看回忆录 · 家里的人"
+    },
+    {
+      "id": "p-laoniang",
+      "group": "family",
+      "stage": "小学 · 初中",
+      "name": "姥娘",
+      "role": "外祖母",
+      "story": "过年和元宵节总会备好叫「滴滴金」的小礼物；初中在她所在的村子上学，口渴饿了就往姥娘家跑，总有备好的吃食等着。初一那年她离开了，成了少年时期最早记住的告别。",
+      "gift": "给过我一段无条件被疼爱、随时有热饭吃的中转港湾。",
+      "memoirHref": "/memoir/#person-laoniang",
+      "memoirLabel": "回看回忆录 · 姥娘"
+    },
+    {
+      "id": "p-nainai-yeye",
+      "group": "family",
+      "stage": "童年 · 少年",
+      "name": "爷爷与奶奶",
+      "role": "祖父母",
+      "story": "小时候爱听爷爷奶奶讲旧事；奶奶每年三月三去海浮山赶庙会，总记得给我求个戴在身上的物件，念叨着想去泰山。",
+      "gift": "让我从小听见家族和土地的故事，知道自己从哪里来。",
+      "memoirHref": "/memoir/#person-daye-chaoshi",
+      "memoirLabel": "回看回忆录 · 爷爷奶奶"
+    },
+    {
+      "id": "p-siyifu",
+      "group": "family",
+      "stage": "2006 · 2009",
+      "name": "四姨夫",
+      "role": "带我初识工地的长辈",
+      "story": "2006 年高考后的暑假，跟着他在潍坊建筑工地打了人生第一份工；2009 年春节前又在烟台芝罘区二马路的工地帮他放了约一个月电缆。",
+      "gift": "让我最早摸到真实工地的泥土与钢筋，埋下后来扎根工程行业的伏笔。",
+      "memoirHref": "/memoir/#person-yeye",
+      "memoirLabel": "回看回忆录 · 四姨夫"
+    },
+    {
+      "id": "p-zyy",
+      "group": "family",
+      "stage": "2011 — 至今",
+      "name": "ZYY",
+      "role": "伴侣 · 画图启蒙人",
+      "story": "2011 到 2013 年间出差济南工地时相识，她过来帮忙画图，也耐心教会我画图。2014 年农历正月十一成家，从此扎根济南一起把小家一点点撑起来。",
+      "gift": "从教我画图到并肩过日子，是后半生最踏实的同行者。",
+      "memoirHref": "/memoir/#person-zyy",
+      "memoirLabel": "回看回忆录 · 与 ZYY"
+    },
+    {
+      "id": "p-sjy",
+      "group": "family",
+      "stage": "2016 — 至今",
+      "name": "女儿 SJY",
+      "role": "最好的「小老师」",
+      "story": "2016 年 12 月 7 日出生，和我同一天公历生日。为了当好她的爸爸，我从 2017 年 3 月在得到记下第一条育儿笔记，带她去绘本馆换书，陪她用 AI 把古诗画成画，看她默默学会收拾餐桌。",
+      "gift": "她让我一次次反思「做园丁不做木匠」，也成了我持续学习最温柔的动力。",
+      "memoirHref": "/memoir/#person-sjy",
+      "memoirLabel": "回看回忆录 · SJY"
+    },
+    {
+      "id": "p-sun-teacher",
+      "group": "teacher",
+      "stage": "初中",
+      "name": "姓孙的老师",
+      "role": "初中老师",
+      "story": "在他的课堂上，他曾很坦然地说过一句话：可以不听、学别的，但不能影响别人。",
+      "gift": "在最强调整齐划一的年纪，给了我关于「自由与边界」的第一次启蒙。",
+      "memoirHref": "/memoir/#person-sun",
+      "memoirLabel": "回看回忆录 · 姓孙的老师"
+    },
+    {
+      "id": "p-bzr",
+      "group": "teacher",
+      "stage": "初中 · 七年级",
+      "name": "初中语文班主任",
+      "role": "语文老师",
+      "story": "初一换班后教我们语文，手指和牙齿常被烟熏得发黄，后来调去镇上教高中，却在几年后的一个冬天意外离世。",
+      "gift": "他让我早早记住，普通乡镇讲台上的严格与烟火气，以及生命的无常。",
+      "memoirHref": "/memoir/#person-qiyi",
+      "memoirLabel": "回看回忆录 · 班主任"
+    },
+    {
+      "id": "p-wj",
+      "group": "teacher",
+      "stage": "大学 · 2006 — 2009",
+      "name": "WJ 老师",
+      "role": "大学班主任",
+      "story": "在德州华宇读装潢艺术设计时的班主任。毕业十多年后，2023 年我专门去淄博周村看他，他开着画室，那天晚上师徒俩喝了不少。",
+      "gift": "一份能跨越十几年、毕业后依然愿意坐下来喝酒聊天的师生情。",
+      "memoirHref": "/memoir/#person-cj",
+      "memoirLabel": "回看回忆录 · WJ 老师"
+    },
+    {
+      "id": "p-ghy",
+      "group": "teacher",
+      "stage": "大学 · 2006 — 2009",
+      "name": "GHY 老师",
+      "role": "大学 CAD 老师",
+      "story": "教我们画 CAD 的专业课老师。在她的课上看过不少 3D 电影，也和老师们一起包过饺子。",
+      "gift": "把专业技能和校园里的温暖人情味连在了一起，CAD 成了后来谋生的重要本事。",
+      "memoirHref": "/memoir/#person-ghy",
+      "memoirLabel": "回看回忆录 · GHY 老师"
+    },
+    {
+      "id": "p-jk",
+      "group": "friend",
+      "stage": "初中",
+      "name": "JK",
+      "role": "每天一起上学的伙伴",
+      "story": "住在同楼最东边单元，学播音编导也爱音乐，每天早上我去找他，俩人结伴去上学。",
+      "gift": "少年时代最规律的陪伴，让我最早近距离感受到艺术与表达的魅力。",
+      "memoirHref": "/memoir/#person-sun",
+      "memoirLabel": "回看回忆录 · JK"
+    },
+    {
+      "id": "p-yxy-yqq",
+      "group": "friend",
+      "stage": "初中 · 高中",
+      "name": "YXY 与 YQQ",
+      "role": "初高中老同学",
+      "story": "转学后初中的同班同学，分班后和 YXY 高中又在一个班；高一以后还曾给 YQQ 写过信。",
+      "gift": "在转学、换环境的动荡青春里，留住了难得的连续与熟悉感。",
+      "memoirHref": "/memoir/#person-yqq",
+      "memoirLabel": "回看回忆录 · YXY / YQQ"
+    },
+    {
+      "id": "p-zh",
+      "group": "friend",
+      "stage": "大学 · 德州",
+      "name": "ZH",
+      "role": "大学室友",
+      "story": "德州本地人，宿舍里最先到的室友，热心照应外地同学，十多年后宿舍群里依然常有联系。",
+      "gift": "出门求学时，本地室友的仗义让陌生的城市一下子暖了起来。",
+      "memoirHref": "/memoir/#person-hq",
+      "memoirLabel": "回看回忆录 · ZH"
+    },
+    {
+      "id": "p-college-mates",
+      "group": "friend",
+      "stage": "大学 · 2006 — 2009",
+      "name": "ZHC · WF · CJ",
+      "role": "大学同窗",
+      "story": "来自山东各地的同窗，大二国庆假期 WF 和 CJ 还曾一起去临朐家里玩过。",
+      "gift": "青春里一起走过校园、登过家门的纯粹友情。",
+      "memoirHref": "/memoir/#person-zhc",
+      "memoirLabel": "回看回忆录 · 大学同学"
+    },
+    {
+      "id": "p-lx",
+      "group": "friend",
+      "stage": "2010 · 威海",
+      "name": "LX",
+      "role": "毕业初期收留我的同学",
+      "story": "2010 年春节刚过，我独自去威海闯荡找他。胶东海边的冬天冷得刺骨，我俩挤在一张床上扛过那段迷茫的日子。",
+      "gift": "年轻时落脚异乡、一无所有之际，一张能挤得下的床就是最大的江湖义气。",
+      "memoirHref": "/memoir/#person-lx",
+      "memoirLabel": "回看回忆录 · LX"
+    },
+    {
+      "id": "p-zhp",
+      "group": "friend",
+      "stage": "2010 年底",
+      "name": "ZHP",
+      "role": "过渡期拉一把的同学",
+      "story": "2010 年底从保险离职、到 2011 年重新做设计之前的空档期，经他介绍送了大约三个月饼干，帮我稳稳渡过过渡期。",
+      "gift": "人在低谷换道时，一句实在的介绍胜过千句空泛安慰。",
+      "memoirHref": "/memoir/#person-sq",
+      "memoirLabel": "回看回忆录 · ZHP"
+    },
+    {
+      "id": "p-dedao-ai",
+      "group": "companion",
+      "stage": "2023 — 至今",
+      "name": "一起用 AI 的得到学友",
+      "role": "同频学习伙伴",
+      "story": "从 2017 年在得到听课记笔记结识的一群爱琢磨的朋友，2023 年 2 月起直接在群里一块上手用 GPT、折腾新工具、交流心得，一用就是好几年。",
+      "gift": "一个人的梦想只是梦想，一群同频的人一起折腾，让中年重新长出了好奇心。",
+      "memoirHref": "/memoir/#hobby-ai",
+      "memoirLabel": "回看回忆录 · AI"
+    },
+    {
+      "id": "p-ai-parents",
+      "group": "companion",
+      "stage": "2026 — 至今",
+      "name": "济南「AI 家长联盟」伙伴",
+      "role": "本地共创同路人",
+      "story": "2026 年在济南聚起的一群关心孩子成长、又愿意亲手用 AI 工具赋能家庭教育的父母，一起交流怎么把新技术用进真实生活里。",
+      "gift": "从自己埋头用工具，走到和身边的家长一起「摸着石头造桥」。",
+      "memoirHref": "/#timeline",
+      "memoirLabel": "回到首页 · 伍 · 用 AI"
+    }
+  ]
+}

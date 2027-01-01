@@ -14,6 +14,7 @@ test('all pages are public with no gate files or password markup', () => {
     'huozhe/index.html',
     'media/index.html',
     'thoughts/index.html',
+    'profile/index.html',
   ];
   for (const file of pages) {
     const html = fs.readFileSync(file, 'utf8');
@@ -31,6 +32,9 @@ test('all pages are public with no gate files or password markup', () => {
     'data/books.json',
     'data/courses.json',
     'data/media.json',
+    'data/people.json',
+    'profile/index.html',
+    'data/profile.json',
     'thoughts/index.html',
     'data/thoughts.json',
   ]) {
@@ -119,8 +123,13 @@ test('brain food page loads books, movies, and NetEase playlist cleanly', async 
   await page.locator('#bookSearch').fill('京瓷');
   await expect(page.locator('#bookCatalogDetails')).toHaveAttribute('open', '');
   await expect(page.locator('#bookCatalogDetails')).toContainText('京瓷哲学');
+  await page.locator('#booksGrid .open-notes-btn').first().click();
+  await expect(page.locator('#notesDrawer')).toBeVisible();
+  await expect(page.locator('#drBody .dr-note').first()).toBeVisible();
+  await page.locator('#drClose').click();
+  await expect(page.locator('#notesDrawer')).toBeHidden();
 
-  await page.getByRole('tab', { name: /我学过的/ }).click();
+  await page.getByRole('tab', { name: /^课/ }).click();
   await expect(page).toHaveURL(/\/media\/#learned$/);
   await expect(page.locator('#coursesGrid .course-card')).toHaveCount(34);
   await expect(page.locator('#coursesGrid .course-card').nth(1)).toContainText('全球创新260讲');
@@ -132,18 +141,43 @@ test('brain food page loads books, movies, and NetEase playlist cleanly', async 
   await expect(page.locator('#courseCatalogDetails')).toHaveAttribute('open', '');
   await expect(page.locator('#courseCatalogDetails')).toContainText('宁向东的管理学课');
 
-  await page.getByRole('tab', { name: /我看过的/ }).click();
+  await page.getByRole('tab', { name: /^影/ }).click();
   await expect(page).toHaveURL(/\/media\/#watched$/);
   await expect(page.locator('#watchedGrid .item')).toHaveCount(18);
   await page.locator('#watchedFilters button', { hasText: '反复重温' }).click();
   await expect(page.locator('#watchedGrid .item')).toHaveCount(4);
   await expect(page.locator('#watchedGrid')).toContainText('三傻大闹宝莱坞');
 
-  await page.getByRole('tab', { name: /我听过的/ }).click();
+  await page.getByRole('tab', { name: /^乐/ }).click();
   await expect(page).toHaveURL(/\/media\/#listened$/);
   await expect(page.locator('#neteaseMount')).toContainText('Ashitaka00喜欢的音乐');
   await expect(page.locator('#neteaseMount iframe')).toHaveAttribute('src', /id=12510407/);
   await expect(page.locator('#listenedGrid .item')).toHaveCount(4);
+
+  await page.getByRole('tab', { name: /^人/ }).click();
+  await expect(page).toHaveURL(/\/media\/#people$/);
+  await expect(page.locator('#peopleGrid .person-card')).toHaveCount(19);
+  await expect(page.locator('#peopleGrid')).toContainText('姓孙的老师');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  expect(errors).toEqual([]);
+});
+
+test('profile page loads now, principles, footprint, and uses cleanly', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+
+  await page.goto('/profile/');
+  await expect(page.getByRole('heading', { name: '立体的我' })).toBeVisible();
+  await expect(page.locator('#nowGrid .card')).toHaveCount(6);
+  await page.getByRole('tab', { name: '原则' }).click();
+  await expect(page.locator('#prinGrid .card')).toHaveCount(12);
+  await page.getByRole('tab', { name: '足迹' }).click();
+  await expect(page.locator('#placesGrid .card')).toHaveCount(8);
+  await page.getByRole('tab', { name: '装备' }).click();
+  await expect(page.locator('#usesMount .card')).toHaveCount(11);
 
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
