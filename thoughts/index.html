@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0E131C">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src 'none'; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'">
-<meta name="description" content="孙福磊（猴哥）的个人记录：文字观点、风景照片与抖音（Monkey2080）精选风景视频。">
-<title>我的记录 · 文字、图片与视频 · 孙福磊</title>
+<meta name="description" content="孙福磊（猴哥）的个人记录：得到大脑个人思悟、公众号与小红书文字、风景照片及抖音（Monkey2080）精选风景视频。">
+<title>我的记录 · 个人思悟、图片与视频 · 孙福磊</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B5452F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23FCEFE2' font-family='serif' font-weight='900'%3E%E8%AE%B0%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -167,20 +167,20 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
   <div class="top">
     <a class="brand" href="/"><span class="seal">记</span>我的记录</a>
     <nav class="nav-links" aria-label="导航">
-      <a href="/media/">影与乐</a>
+      <a href="/media/">精神食粮</a>
       <a href="/memoir/#work">人生分卷</a>
       <a id="homeLink" href="/">返回首页</a>
     </nav>
   </div>
 
-  <div class="kicker">文字 · 图片 · 视频</div>
+  <div class="kicker">个人思悟 · 图片 · 视频</div>
   <h1>我的记录</h1>
-  <p class="lede">把想明白的文字、拍下的风景和走过的路放在一起：36 条来自公众号、小红书与写作对话的观点随想，6 张本地实拍风景照，以及抖音「活在这珍贵的人间」精选的 17 条 2022–2026 年风景视频。</p>
+  <p class="lede">把想明白的个人思悟、拍下的风景和走过的路放在一起：48 条来自得到大脑、公众号、小红书与写作手记的原创思悟，6 张本地实拍风景照，以及抖音「活在这珍贵的人间」精选的 17 条 2022–2026 年风景视频。</p>
 
   <div class="bar">
     <div class="tabs" role="tablist" aria-label="记录类型" id="mainTabs"></div>
     <div class="search-wrap">
-      <input type="search" class="search" id="search" placeholder="搜关键词：筛子、龙洞、经十路" aria-label="搜索我的记录">
+      <input type="search" class="search" id="search" placeholder="搜关键词：龙虾、筛子、龙洞、经十路" aria-label="搜索我的记录">
     </div>
   </div>
 
@@ -193,7 +193,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
   <main class="grid" id="grid" aria-live="polite"></main>
 
   <footer>
-    文字来自公众号《我留文字在人间》、小红书「<a href="https://www.xiaohongshu.com/user/profile/5830016a5e87e706c3a8e0e3" target="_blank" rel="noopener">活在这珍贵的人间</a>」（227041854）与写作手记；视频外链跳至抖音「<a href="https://www.douyin.com/user/MS4wLjABAAAAD9mvWYfUcxbuLdu7h2WpPhI6JVgbIvJekEGovnQdGZywMZ-K2iLnpeBBa4FnKOdN" target="_blank" rel="noopener">活在这珍贵的人间</a>」（Monkey2080）。回到<a href="/#timeline">首页前半生</a>或<a href="/memoir/#work">人生分卷</a>。
+    个人思悟整理自「得到大脑」、公众号《我留文字在人间》、小红书「<a href="https://www.xiaohongshu.com/user/profile/5830016a5e87e706c3a8e0e3" target="_blank" rel="noopener">活在这珍贵的人间</a>」（227041854）与写作手记；视频外链跳至抖音「<a href="https://www.douyin.com/user/MS4wLjABAAAAD9mvWYfUcxbuLdu7h2WpPhI6JVgbIvJekEGovnQdGZywMZ-K2iLnpeBBa4FnKOdN" target="_blank" rel="noopener">活在这珍贵的人间</a>」（Monkey2080）。也可去逛<a href="/media/">精神食粮</a>，或回到<a href="/#timeline">首页前半生</a>、<a href="/memoir/#work">人生分卷</a>。
   </footer>
 </div>
 
@@ -254,7 +254,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
     var vc = (mediaData.videos || []).length;
     var defs = [
       { id: 'all', name: '全部', count: tc + pc + vc },
-      { id: 'text', name: '文字', count: tc },
+      { id: 'text', name: '个人思悟', count: tc },
       { id: 'photo', name: '图片', count: pc },
       { id: 'video', name: '视频', count: vc }
     ];
@@ -271,7 +271,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
     if (state.tab === 'text') {
       mount.innerHTML = '';
       var items = thoughtsData.items || [];
-      var defs = [{ id: 'all', name: '全部文字', count: items.length }].concat(
+      var defs = [{ id: 'all', name: '全部思悟', count: items.length }].concat(
         (thoughtsData.categories || []).map(function (c) {
           return { id: c.id, name: c.name, count: items.filter(function (x) { return x.category === c.id; }).length };
         })
@@ -311,7 +311,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
       box.onclick = null;
     } else {
       mount.innerHTML = '';
-      box.innerHTML = '<span style="font-size:13.5px;color:var(--ink2)">按时间倒序混排全部文字、图片与抖音视频记录，也可点上方标签分类查看。</span>';
+      box.innerHTML = '<span style="font-size:13.5px;color:var(--ink2)">按时间倒序混排全部个人思悟、实拍照片与抖音视频记录，也可点上方标签分类查看。</span>';
       box.onclick = null;
     }
   }
@@ -399,12 +399,21 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 
   function applyHash() {
     var h = (location.hash || '').replace(/^#/, '');
+    var deepTarget = null;
     if (h === 'photos' || h === 'photo') state.tab = 'photo';
     else if (h === 'videos' || h === 'video') state.tab = 'video';
     else if (h === 'text') { state.tab = 'text'; state.sub = 'all'; }
     else if (h && catMap[h]) { state.tab = 'text'; state.sub = h; }
-    else state.tab = 'all';
+    else { state.tab = 'all'; if (h) deepTarget = h; }
     render();
+    if (deepTarget) {
+      var el = document.getElementById(deepTarget);
+      if (el) {
+        var det = el.querySelector('details.more');
+        if (det) det.open = true;
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      }
+    }
   }
 
   document.getElementById('mainTabs').addEventListener('click', function (e) {
