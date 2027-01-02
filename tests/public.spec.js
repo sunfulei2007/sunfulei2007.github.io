@@ -15,6 +15,8 @@ test('all pages are public with no gate files or password markup', () => {
     'media/index.html',
     'thoughts/index.html',
     'profile/index.html',
+    'tips/index.html',
+    'future/index.html',
   ];
   for (const file of pages) {
     const html = fs.readFileSync(file, 'utf8');
@@ -35,6 +37,10 @@ test('all pages are public with no gate files or password markup', () => {
     'data/people.json',
     'profile/index.html',
     'data/profile.json',
+    'tips/index.html',
+    'data/tips.json',
+    'future/index.html',
+    'data/future.json',
     'thoughts/index.html',
     'data/thoughts.json',
   ]) {
@@ -201,6 +207,45 @@ test('profile page loads now, principles, footprint, uses, and follows cleanly',
   expect(errors).toEqual([]);
 });
 
+test('tips and future pages load cleanly with filters, search, and zero overflow', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+
+  await page.goto('/tips/');
+  await expect(page.getByRole('heading', { name: '我的小窍门' })).toBeVisible();
+  await expect(page.locator('#tipsGrid .tip-card')).toHaveCount(29);
+  await page.getByRole('tab', { name: /^行车/ }).click();
+  await expect(page).toHaveURL(/\/tips\/#driving$/);
+  await expect(page.locator('#tipsGrid .tip-card')).toHaveCount(5);
+  await expect(page.locator('#tipsGrid')).toContainText('天黑之前下高速');
+  await page.getByRole('tab', { name: /^避坑/ }).click();
+  await expect(page.locator('#tipsGrid .tip-card')).toHaveCount(7);
+  await expect(page.locator('#tipsGrid')).toContainText('二手');
+  await page.getByRole('tab', { name: /^全部/ }).click();
+  await page.locator('#tipSearch').fill('鸡蛋羹');
+  await expect(page.locator('#tipsGrid .tip-card')).toHaveCount(1);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  let overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/future/');
+  await expect(page.getByRole('heading', { name: '慢时光 · 给未来' })).toBeVisible();
+  await expect(page.locator('#joysGrid .joy-card')).toHaveCount(10);
+  await page.getByRole('tab', { name: '后半生清单' }).click();
+  await expect(page).toHaveURL(/\/future\/#wishlist$/);
+  await expect(page.locator('#wishGrid .wcard')).toHaveCount(7);
+  await expect(page.locator('#wishGrid')).toContainText('Apple Park');
+  await page.getByRole('tab', { name: '写给未来' }).click();
+  await expect(page.locator('#lettersList .letter')).toHaveCount(3);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  expect(errors).toEqual([]);
+});
+
 test('homepage, memoir, huozhe, and cooking open directly without gate', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
@@ -210,6 +255,11 @@ test('homepage, memoir, huozhe, and cooking open directly without gate', async (
   await expect(page.locator('#timeline .stage')).toHaveCount(6);
   await expect(page.locator('#scenic-timeline .ev.scenic')).toHaveCount(17);
   await expect(page.locator('a.card[href="/media/"]')).toContainText('精神食粮');
+  await expect(page.locator('a.card[href="/tips/"]')).toContainText('我的小窍门');
+  await expect(page.locator('a.card[href="/future/"]')).toContainText('慢时光');
+  await expect(page.locator('#contact')).toContainText('我留文字在人间');
+  await page.locator('#wechatQrDetails summary').click();
+  await expect(page.locator('#wechatQrDetails img')).toBeVisible();
 
   await page.goto('/memoir/#person-zyy');
   await expect(page.locator('#panel-qinggan')).toBeVisible();

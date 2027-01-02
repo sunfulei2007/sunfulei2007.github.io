@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E131C">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src 'none'; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'">
+<meta name="description" content="孙福磊（猴哥）的小窍门：安全驾驶与三阳飞度 150 养护、厨房煮蛋与微波炉鸡蛋羹、十二年工程实操心法、AI 效率工作流，以及花钱三原则与避坑账。">
+<title>我的小窍门 · 行车 · 厨房 · 工程 · AI · 避坑 · 孙福磊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B5452F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23FCEFE2' font-family='serif' font-weight='900'%3E%E7%AA%8D%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg0:#0E131C;--panel:#18202D;--panel2:#1E2737;
+  --ink:#F1E8DA;--ink2:#BDB2A2;--ink3:#857F78;
+  --line:rgba(255,232,200,.09);--line2:rgba(255,232,200,.16);
+  --lamp:#F2B661;--lamp2:#FFD592;--ember:#E5894A;--sage:#93BE9C;--rose:#E9A1A6;--sky:#9FC3DA;--lav:#C5B4E3;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg0);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(1100px 620px at 78% -8%,rgba(242,182,97,.15),transparent 60%),radial-gradient(800px 600px at -10% 35%,rgba(147,190,156,.08),transparent 60%),linear-gradient(180deg,#121926,#0E131C 42%)}
+a{color:var(--lamp2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:900;letter-spacing:.16em;font-size:18px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.seal{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#C9573A,#9C3A26);color:#FCEFE2;font-size:21px;box-shadow:0 6px 18px -6px rgba(201,87,58,.6)}
+.nav-links{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{color:var(--ink2)}
+.nav-links a:hover{color:var(--lamp2);text-decoration:none}
+
+.kicker{margin-top:24px;font-size:12px;letter-spacing:.34em;color:var(--ember);font-weight:600}
+h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter-spacing:.12em;line-height:1.25;
+  background:linear-gradient(100deg,#FFE9BE,var(--lamp) 50%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:12px 0 22px;color:var(--ink2);font-size:15.5px;max-width:48em}
+
+.tabs{position:sticky;top:0;z-index:8;display:flex;gap:8px;flex-wrap:wrap;margin:0 -28px;padding:max(8px,env(safe-area-inset-top)) 28px 10px;
+  background:rgba(18,25,38,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,232,200,.09)}
+.tabs button{font:inherit;cursor:pointer;font-size:14.5px;color:var(--ink2);background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:999px;padding:8px 17px;min-height:40px;white-space:nowrap;transition:all .18s}
+.tabs button:hover{color:var(--ink);border-color:rgba(255,213,146,.35)}
+.tabs button[aria-selected="true"]{color:#24170E;background:linear-gradient(180deg,#F2A55E,#E0803F);border-color:transparent;font-weight:700}
+.tabs button .tc{font-size:11.5px;opacity:.76;margin-left:5px;font-variant-numeric:tabular-nums}
+.tabs button:focus-visible,.search:focus-visible{outline:2px solid var(--lamp2);outline-offset:2px}
+
+.bar{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:18px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{font-size:13px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums}
+.stat b{color:var(--lamp2);font-weight:700}
+.search-wrap{flex:0 0 260px}
+.search{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;min-height:36px}
+.search::placeholder{color:var(--ink3)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tip-card{--accent:var(--lamp);display:flex;flex-direction:column;padding:20px 22px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.tip-card:hover{border-color:color-mix(in srgb,var(--accent) 46%,transparent);transform:translateY(-2px)}
+.tip-card[data-tcat="driving"]{--accent:#93BE9C}
+.tip-card[data-tcat="kitchen"]{--accent:#F2B661}
+.tip-card[data-tcat="work"]{--accent:#E5894A}
+.tip-card[data-tcat="ai"]{--accent:#9FC3DA}
+.tip-card[data-tcat="pitfalls"]{--accent:#E9A1A6}
+
+.tip-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tip-badge{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.tip-cat{font-size:11.5px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tip-card h3{margin:8px 0 0;font-family:var(--serif);font-size:20px;font-weight:900;color:var(--ink);line-height:1.38}
+.tldr{margin:8px 0 0;padding:8px 12px;border-radius:11px;background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:2px solid var(--accent);font-size:13.8px;color:#F6ECDC;line-height:1.68}
+.steps{margin:12px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--ink2);line-height:1.72;flex:1}
+.steps li{margin-bottom:6px}
+.steps li:last-child{margin-bottom:0}
+.caution{margin-top:12px;padding:8px 12px;border-radius:11px;background:rgba(233,161,166,.08);border:1px solid rgba(233,161,166,.26);font-size:13.2px;color:#F4D9DC;line-height:1.65}
+.caution b{color:#F2B661;font-weight:700;margin-right:5px}
+.tip-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink3)}
+.tip-foot a{color:var(--lamp2);border-bottom:1px dashed rgba(255,213,146,.45)}
+.tip-foot a:hover{text-decoration:none;border-bottom-color:var(--lamp)}
+.empty{grid-column:1/-1;padding:18px 20px;border-radius:16px;border:1px solid rgba(233,161,166,.35);background:rgba(233,161,166,.08);color:var(--ink2);font-size:14.5px;text-align:center}
+
+footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;line-height:1.75}
+.to-top{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:rgba(24,32,45,.94);color:var(--lamp2);box-shadow:0 10px 22px -14px rgba(0,0,0,.9);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.to-top[hidden]{display:none !important}
+@media (max-width:760px){
+  .wrap{padding:0 16px 64px}
+  h1{font-size:34px;letter-spacing:.1em}
+  .tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;gap:6px}
+  .search-wrap{flex:1 1 100%}
+  .grid{grid-template-columns:1fr}
+  .tip-card{padding:17px 16px}
+}
+@media (max-width:560px){
+  .top{gap:8px}
+  .brand{font-size:15px;letter-spacing:.06em;gap:7px;white-space:nowrap}
+  .seal{width:30px;height:30px;font-size:17px;border-radius:8px}
+  .nav-links{gap:10px;font-size:12.5px;flex-wrap:nowrap}
+  .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .tabs button{padding:7px 2px;text-align:center;font-size:12.5px;min-height:38px}
+  .tabs button .tc{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><span class="seal">窍</span>我的小窍门</a>
+    <nav class="nav-links" aria-label="导航">
+      <a href="/profile/">立体的我</a>
+      <a href="/future/">慢时光</a>
+      <a href="/thoughts/">个人思悟</a>
+      <a href="/">首页</a>
+    </nav>
+  </div>
+
+  <div class="kicker">行车 · 厨房 · 工程 · AI · 避坑</div>
+  <h1>我的小窍门</h1>
+  <p class="lede">亲测好使的生活与工作土办法，加上一份真金白银换来的花钱三原则与避坑账——不讲虚理，打开就能照着干。</p>
+
+  <div class="tabs" role="tablist" aria-label="窍门分类" id="tabsMount">
+    <button type="button" role="tab" id="tab-all" aria-selected="true" tabindex="0">全部<span class="tc" id="tc-all"></span></button>
+    <button type="button" role="tab" id="tab-driving" aria-selected="false" tabindex="-1">行车<span class="tc" id="tc-driving"></span></button>
+    <button type="button" role="tab" id="tab-kitchen" aria-selected="false" tabindex="-1">厨房<span class="tc" id="tc-kitchen"></span></button>
+    <button type="button" role="tab" id="tab-work" aria-selected="false" tabindex="-1">工程<span class="tc" id="tc-work"></span></button>
+    <button type="button" role="tab" id="tab-ai" aria-selected="false" tabindex="-1">AI<span class="tc" id="tc-ai"></span></button>
+    <button type="button" role="tab" id="tab-pitfalls" aria-selected="false" tabindex="-1">避坑<span class="tc" id="tc-pitfalls"></span></button>
+  </div>
+
+  <div class="bar">
+    <div class="stats" id="statsMount"></div>
+    <div class="search-wrap">
+      <input type="search" class="search" id="tipSearch" placeholder="搜鸡蛋、飞度、高速、二手、样板…" aria-label="搜索我的小窍门">
+    </div>
+  </div>
+
+  <main class="grid" id="tipsGrid" aria-live="polite"></main>
+
+  <footer>
+    整理自个人日常生活亲测、本机备忘录与 2014–2026 年工程复盘（已彻底脱敏，仅保留通用方法论）。也可去逛<a href="/future/">慢时光 · 给未来</a>、<a href="/profile/">立体的我</a>或<a href="/cooking/">七大营养素家常菜</a>。
+  </footer>
+</div>
+
+<button type="button" class="to-top" id="toTop" hidden aria-label="返回顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<script>
+(function () {
+  var order = ['all', 'driving', 'kitchen', 'work', 'ai', 'pitfalls'];
+  var tabs = order.map(function (id) { return document.getElementById('tab-' + id); });
+  var state = { cat: 'all', q: '' };
+  var tipsData = null;
+  var catMap = {};
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function selectTab(id, focus, keepHash) {
+    if (order.indexOf(id) < 0) id = 'all';
+    state.cat = id;
+    order.forEach(function (k, i) {
+      var on = k === id;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+    });
+    if (focus) { try { document.getElementById('tab-' + id).focus({ preventScroll: true }); } catch (e) {} }
+    if (!keepHash) {
+      var target = id === 'all' ? '' : '#' + id;
+      if (location.hash !== target) history.replaceState(null, '', target || location.pathname);
+    }
+    if (tipsData) render();
+  }
+
+  document.getElementById('tabsMount').addEventListener('click', function (e) {
+    var b = e.target.closest('[role="tab"]');
+    if (!b) return;
+    selectTab(b.id.replace('tab-', ''), false, false);
+  });
+  document.getElementById('tabsMount').addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    selectTab(order[next], true, false);
+  });
+
+  function render() {
+    var items = (tipsData && tipsData.items) || [];
+    document.getElementById('tc-all').textContent = String(items.length);
+    (tipsData.categories || []).forEach(function (c) {
+      var el = document.getElementById('tc-' + c.id);
+      if (el) el.textContent = String(items.filter(function (x) { return x.category === c.id; }).length);
+    });
+
+    var q = state.q.trim().toLowerCase();
+    var matched = items.filter(function (x) {
+      if (state.cat !== 'all' && x.category !== state.cat) return false;
+      if (!q) return true;
+      var hay = [x.title, x.badge, x.tldr, x.caution || '', x.source || '', (catMap[x.category] && catMap[x.category].name) || '']
+        .concat(x.steps || []).join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+
+    document.getElementById('statsMount').innerHTML =
+      '<span class="stat">共收录 <b>' + items.length + '</b> 条实用锦囊</span>' +
+      '<span class="stat">当前显示 <b>' + matched.length + '</b> 条</span>' +
+      '<span class="stat">更新于 <b>' + esc(tipsData.updated || '2027-01') + '</b></span>';
+
+    var grid = document.getElementById('tipsGrid');
+    if (!matched.length) {
+      grid.innerHTML = '<div class="empty">暂未搜到包含「' + esc(state.q) + '」的小窍门，换个关键词或点「全部」看看。</div>';
+      return;
+    }
+
+    grid.innerHTML = matched.map(function (x) {
+      var catName = (catMap[x.category] && catMap[x.category].name) || x.category;
+      var stepsHtml = (x.steps && x.steps.length)
+        ? '<ol class="steps">' + x.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol>'
+        : '';
+      var cautionHtml = x.caution ? '<div class="caution"><b>提醒：</b>' + esc(x.caution) + '</div>' : '';
+      var linkHtml = x.siteHref ? '<a href="' + esc(x.siteHref) + '">' + esc(x.siteLabel || '站内关联') + ' →</a>' : '';
+      return '<article class="tip-card" id="' + esc(x.id) + '" data-tcat="' + esc(x.category) + '">' +
+        '<div class="tip-top"><span class="tip-badge">' + esc(x.badge) + '</span><span class="tip-cat">' + esc(catName) + '</span></div>' +
+        '<h3>' + esc(x.title) + '</h3>' +
+        '<div class="tldr">' + esc(x.tldr) + '</div>' +
+        stepsHtml +
+        cautionHtml +
+        '<div class="tip-foot"><span>' + esc(x.source || '个人实操经验') + '</span>' + linkHtml + '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  document.getElementById('tipSearch').addEventListener('input', function (e) {
+    state.q = e.target.value || '';
+    if (tipsData) render();
+  });
+
+  function applyHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    selectTab(order.indexOf(h) >= 0 ? h : 'all', false, !!h);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+
+  fetch('/data/tips.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) {
+      tipsData = d;
+      catMap = {};
+      (d.categories || []).forEach(function (c) { catMap[c.id] = c; });
+      render();
+    })
+    .catch(function () {
+      document.getElementById('tipsGrid').innerHTML = '<div class="empty">暂时没能读取小窍门数据，请刷新重试。</div>';
+    });
+
+  var btn = document.getElementById('toTop');
+  function limit() { return Math.max(320, Math.min(520, Math.round(window.innerHeight * 0.45))); }
+  function sync() { btn.hidden = window.scrollY <= limit(); }
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

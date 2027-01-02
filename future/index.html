@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E131C">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src 'none'; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'">
+<meta name="description" content="孙福磊（猴哥）的慢时光与未来角落：人间小确幸清单、后半生愿望清单（去美国看 Apple Park、接触大自然与不同的人），以及写给未来女儿 SJY 与未来自己的时间胶囊。">
+<title>慢时光 · 给未来 · 小确幸 · 愿望清单 · 家书 · 孙福磊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B5452F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23FCEFE2' font-family='serif' font-weight='900'%3E%E6%85%A2%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg0:#0E131C;--panel:#18202D;--panel2:#1E2737;
+  --ink:#F1E8DA;--ink2:#BDB2A2;--ink3:#857F78;
+  --line:rgba(255,232,200,.09);--line2:rgba(255,232,200,.16);
+  --lamp:#F2B661;--lamp2:#FFD592;--ember:#E5894A;--sage:#93BE9C;--rose:#E9A1A6;--sky:#9FC3DA;--lav:#C5B4E3;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg0);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(1100px 620px at 78% -8%,rgba(233,161,166,.12),transparent 60%),radial-gradient(800px 600px at -10% 35%,rgba(242,182,97,.11),transparent 60%),linear-gradient(180deg,#121926,#0E131C 42%)}
+a{color:var(--lamp2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:900;letter-spacing:.16em;font-size:18px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.seal{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#C9573A,#9C3A26);color:#FCEFE2;font-size:21px;box-shadow:0 6px 18px -6px rgba(201,87,58,.6)}
+.nav-links{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{color:var(--ink2)}
+.nav-links a:hover{color:var(--lamp2);text-decoration:none}
+
+.kicker{margin-top:24px;font-size:12px;letter-spacing:.34em;color:var(--ember);font-weight:600}
+h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter-spacing:.12em;line-height:1.25;
+  background:linear-gradient(100deg,#FFE9BE,var(--lamp) 50%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:12px 0 22px;color:var(--ink2);font-size:15.5px;max-width:48em}
+
+.tabs{position:sticky;top:0;z-index:8;display:flex;gap:8px;flex-wrap:wrap;margin:0 -28px;padding:max(8px,env(safe-area-inset-top)) 28px 10px;
+  background:rgba(18,25,38,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,232,200,.09)}
+.tabs button{font:inherit;cursor:pointer;font-size:15px;color:var(--ink2);background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:999px;padding:8px 22px;min-height:42px;white-space:nowrap;transition:all .18s}
+.tabs button:hover{color:var(--ink);border-color:rgba(255,213,146,.35)}
+.tabs button[aria-selected="true"]{color:#24170E;background:linear-gradient(180deg,#F2A55E,#E0803F);border-color:transparent;font-weight:700}
+.tabs button:focus-visible{outline:2px solid var(--lamp2);outline-offset:2px}
+
+.panel{margin-top:24px}
+.panel[hidden]{display:none}
+.panel-intro{margin:0 0 18px;color:var(--ink2);font-size:14.8px;max-width:52em}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;padding:20px 22px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(242,182,97,.36);transform:translateY(-2px)}
+.card-tag{font-size:12px;color:var(--ember);font-weight:700;letter-spacing:.05em}
+.card h3{margin:7px 0 0;font-family:var(--serif);font-size:19.5px;font-weight:900;color:var(--ink);line-height:1.42}
+.card p{margin:8px 0 0;font-size:14.2px;color:var(--ink2);flex:1}
+.card .foot{margin-top:14px;font-size:13px}
+.card .foot a{color:var(--lamp2);border-bottom:1px dashed rgba(255,213,146,.45)}
+.card .foot a:hover{text-decoration:none;border-bottom-color:var(--lamp)}
+
+/* 愿望清单状态卡片 */
+.wish-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.stat{font-size:13px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums}
+.stat b{color:var(--lamp2);font-weight:700}
+.wcard{--accent:var(--lamp);position:relative}
+.wcard[data-st="dream"]{--accent:#C5B4E3}
+.wcard[data-st="doing"]{--accent:#F2B661}
+.wcard[data-st="planned"]{--accent:#9FC3DA}
+.wcard[data-st="done"]{--accent:#93BE9C}
+.wcard:hover{border-color:color-mix(in srgb,var(--accent) 48%,transparent)}
+.w-pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;font-size:11.5px;font-weight:700;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:2px 10px}
+.w-pill i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* 写给未来 · 书信卡片 */
+.letter-list{display:flex;flex-direction:column;gap:18px}
+.letter{padding:24px 26px;border-radius:20px;background:linear-gradient(155deg,rgba(242,182,97,.07),rgba(233,161,166,.04) 60%),var(--panel);border:1px solid rgba(242,182,97,.22)}
+.letter-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.letter-to{color:var(--lamp2);font-weight:700;letter-spacing:.08em}
+.letter-date{color:var(--ink3);font-variant-numeric:tabular-nums}
+.letter h3{margin:10px 0 0;font-family:var(--serif);font-size:23px;font-weight:900;color:var(--ink);line-height:1.4}
+.letter-body{margin:14px 0 0;font-size:15px;color:#EAE0D0;line-height:1.9;white-space:pre-line}
+
+.teaser{margin-top:22px;padding:18px 22px;border-radius:18px;border:1px dashed rgba(159,195,218,.35);background:rgba(159,195,218,.05)}
+.teaser h4{margin:0;font-family:var(--serif);font-size:17px;color:var(--sky)}
+.teaser p{margin:6px 0 0;font-size:13.8px;color:var(--ink2)}
+
+footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;line-height:1.75}
+.to-top{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:rgba(24,32,45,.94);color:var(--lamp2);box-shadow:0 10px 22px -14px rgba(0,0,0,.9);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.to-top[hidden]{display:none !important}
+@media (max-width:760px){
+  .wrap{padding:0 16px 64px}
+  h1{font-size:34px;letter-spacing:.1em}
+  .tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .grid{grid-template-columns:1fr}
+  .card,.letter{padding:18px 16px}
+}
+@media (max-width:560px){
+  .top{gap:8px}
+  .brand{font-size:15px;letter-spacing:.06em;gap:7px;white-space:nowrap}
+  .seal{width:30px;height:30px;font-size:17px;border-radius:8px}
+  .nav-links{gap:10px;font-size:12.5px;flex-wrap:nowrap}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .tabs button{padding:7px 4px;text-align:center;font-size:13.5px;min-height:38px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><span class="seal">慢</span>慢时光 · 给未来</a>
+    <nav class="nav-links" aria-label="导航">
+      <a href="/tips/">小窍门</a>
+      <a href="/profile/">立体的我</a>
+      <a href="/thoughts/">个人思悟</a>
+      <a href="/">首页</a>
+    </nav>
+  </div>
+
+  <div class="kicker">小确幸 · 后半生清单 · 写给未来</div>
+  <h1>慢时光 · 给未来</h1>
+  <p class="lede">如果说「我的小窍门」是把日子干顺手的理性和手艺，这一页留给最柔软的部分：已经握在手里的小欢喜、后半生还想去看看的世界，以及写给未来女儿 SJY 与未来自己的时间胶囊。</p>
+
+  <div class="tabs" role="tablist" aria-label="慢时光与未来">
+    <button type="button" role="tab" id="tab-joys" aria-controls="panel-joys" aria-selected="true" tabindex="0">人间小确幸</button>
+    <button type="button" role="tab" id="tab-wishlist" aria-controls="panel-wishlist" aria-selected="false" tabindex="-1">后半生清单</button>
+    <button type="button" role="tab" id="tab-letters" aria-controls="panel-letters" aria-selected="false" tabindex="-1">写给未来</button>
+  </div>
+
+  <section class="panel" id="panel-joys" role="tabpanel" aria-labelledby="tab-joys">
+    <p class="panel-intro" id="joysIntro"></p>
+    <div class="grid" id="joysGrid"></div>
+  </section>
+
+  <section class="panel" id="panel-wishlist" role="tabpanel" aria-labelledby="tab-wishlist" hidden>
+    <p class="panel-intro" id="wishIntro"></p>
+    <div class="wish-stats" id="wishStats"></div>
+    <div class="grid" id="wishGrid"></div>
+  </section>
+
+  <section class="panel" id="panel-letters" role="tabpanel" aria-labelledby="tab-letters" hidden>
+    <p class="panel-intro" id="lettersIntro"></p>
+    <div class="letter-list" id="lettersList"></div>
+    <div class="teaser" id="almanacTeaser"></div>
+  </section>
+
+  <footer>
+    这一页会慢慢长大——以后每逢年末、每实现一个小念头、每录进一段 2003 年起的老日记，都会留在这里。也可去逛<a href="/tips/">我的小窍门</a>、<a href="/profile/">立体的我</a>，或回到<a href="/#contact">首页交个朋友</a>。
+  </footer>
+</div>
+
+<button type="button" class="to-top" id="toTop" hidden aria-label="返回顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<script>
+(function () {
+  var order = ['joys', 'wishlist', 'letters'];
+  var tabs = order.map(function (id) { return document.getElementById('tab-' + id); });
+  var panels = order.map(function (id) { return document.getElementById('panel-' + id); });
+
+  function show(id, focus, keepHash) {
+    if (order.indexOf(id) < 0) id = 'joys';
+    order.forEach(function (k, i) {
+      var on = k === id;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+    });
+    if (focus) { try { document.getElementById('tab-' + id).focus({ preventScroll: true }); } catch (e) {} }
+    if (!keepHash && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  }
+
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[role="tab"]');
+    if (!b) return;
+    show(b.id.replace('tab-', ''), false, false);
+  });
+  document.querySelector('.tabs').addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    show(order[next], true, false);
+  });
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function applyHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    show(order.indexOf(h) >= 0 ? h : 'joys', false, !!h);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+
+  fetch('/data/future.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) {
+      document.getElementById('joysIntro').textContent = (d.joys && d.joys.intro) || '';
+      document.getElementById('joysGrid').innerHTML = ((d.joys && d.joys.items) || []).map(function (x) {
+        var foot = x.href ? '<div class="foot"><a href="' + esc(x.href) + '">' + esc(x.hrefLabel || '查看关联') + ' →</a></div>' : '';
+        return '<article class="card joy-card"><div class="card-tag">' + esc(x.tag) + '</div><h3>' + esc(x.title) + '</h3><p>' + esc(x.note) + '</p>' + foot + '</article>';
+      }).join('');
+
+      var wItems = (d.wishlist && d.wishlist.items) || [];
+      var doneCnt = wItems.filter(function (x) { return x.status === 'done'; }).length;
+      var doingCnt = wItems.filter(function (x) { return x.status === 'doing'; }).length;
+      document.getElementById('wishIntro').textContent = (d.wishlist && d.wishlist.intro) || '';
+      document.getElementById('wishStats').innerHTML =
+        '<span class="stat">清单共 <b>' + wItems.length + '</b> 项</span>' +
+        '<span class="stat">正在路上 <b>' + doingCnt + '</b> 项</span>' +
+        '<span class="stat">已实现 <b>' + doneCnt + '</b> 项</span>';
+      document.getElementById('wishGrid').innerHTML = wItems.map(function (w) {
+        return '<article class="card wcard" data-st="' + esc(w.status) + '"><span class="w-pill"><i></i>' + esc(w.statusLabel) + '</span><h3>' + esc(w.title) + '</h3><p>' + esc(w.note) + '</p></article>';
+      }).join('');
+
+      document.getElementById('lettersIntro').textContent = (d.letters && d.letters.intro) || '';
+      document.getElementById('lettersList').innerHTML = ((d.letters && d.letters.items) || []).map(function (l) {
+        return '<article class="letter"><div class="letter-meta"><span class="letter-to">' + esc(l.to) + '</span><span class="letter-date">' + esc(l.date) + '</span></div><h3>' + esc(l.title) + '</h3><div class="letter-body">' + esc(l.body) + '</div></article>';
+      }).join('');
+
+      var t = d.letters && d.letters.almanacTeaser;
+      if (t) {
+        document.getElementById('almanacTeaser').innerHTML = '<h4>' + esc(t.title) + '</h4><p>' + esc(t.desc) + '</p>';
+      }
+    });
+
+  var btn = document.getElementById('toTop');
+  function limit() { return Math.max(320, Math.min(520, Math.round(window.innerHeight * 0.45))); }
+  function sync() { btn.hidden = window.scrollY <= limit(); }
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

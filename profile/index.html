@@ -111,6 +111,21 @@ h1{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:48px;letter
 .creator-card p{margin:7px 0 0;font-size:14px}
 .empty{grid-column:1/-1;padding:18px 20px;border-radius:16px;border:1px solid rgba(233,161,166,.35);background:rgba(233,161,166,.08);color:var(--ink2);font-size:14.5px;text-align:center}
 
+/* 交个朋友名片卡 */
+.contact-box{margin-top:36px;padding:22px 24px;border-radius:20px;background:var(--panel);border:1px solid var(--line2)}
+.contact-box h2{margin:0;font-family:var(--serif);font-size:21px;font-weight:900;color:var(--lamp2);letter-spacing:.08em}
+.contact-box .csub{margin:6px 0 14px;font-size:13.5px;color:var(--ink2)}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px}
+.clink{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:13px;color:var(--ink);background:rgba(255,255,255,.035);border:1px solid var(--line2)}
+.clink:hover{border-color:rgba(242,182,97,.45);color:var(--lamp2);text-decoration:none}
+.qr-toggle{margin-top:14px;border-radius:14px;background:rgba(242,182,97,.05);border:1px solid rgba(242,182,97,.22)}
+.qr-toggle summary{cursor:pointer;list-style:none;padding:11px 16px;font-size:13.5px;font-weight:600;color:var(--lamp2);display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
+.qr-toggle summary::-webkit-details-marker{display:none}
+.qr-toggle summary span:last-child{font-size:12px;color:var(--ink3);font-weight:400}
+.qr-inner{padding:16px;border-top:1px dashed var(--line2);display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}
+.qr-inner img{width:184px;max-width:100%;height:auto;border-radius:12px;background:#fff;padding:6px}
+.qr-inner p{margin:0;max-width:22em;font-size:13.2px;color:var(--ink2);line-height:1.72}
+
 footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;line-height:1.75}
 .to-top{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:rgba(24,32,45,.94);color:var(--lamp2);box-shadow:0 10px 22px -14px rgba(0,0,0,.9);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .to-top[hidden]{display:none !important}
@@ -254,8 +269,25 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div class="grid" id="followsGrid"></div>
   </section>
 
+  <section class="contact-box" id="contact" aria-labelledby="profileContactTitle">
+    <h2 id="profileContactTitle">交个朋友 · 找到我</h2>
+    <p class="csub">如果你也在用 AI、爱琢磨生活、或是老朋友路过，欢迎通过这些地方联系我。</p>
+    <div class="contact-links">
+      <span class="clink">公众号：《我留文字在人间》</span>
+      <a class="clink" href="https://www.xiaohongshu.com/user/profile/5830016a5e87e706c3a8e0e3" target="_blank" rel="noopener">小红书：227041854 ↗</a>
+      <a class="clink" href="https://www.douyin.com/user/MS4wLjABAAAAD9mvWYfUcxbuLdu7h2WpPhI6JVgbIvJekEGovnQdGZywMZ-K2iLnpeBBa4FnKOdN" target="_blank" rel="noopener">抖音：Monkey2080 ↗</a>
+    </div>
+    <details class="qr-toggle" id="profileWechatQr">
+      <summary><span>加我微信聊聊（点击展开二维码 ▾）</span><span>备注来处即可</span></summary>
+      <div class="qr-inner">
+        <img src="/assets/wechat-qr.webp" alt="孙福磊微信二维码" loading="lazy" width="184" height="234">
+        <p>加好友请备注来处（如「sunfulei.com 读者」「AI 家长」「老朋友」）。平时白天在现场或忙项目，看到消息一定会回；谢绝广告推销。</p>
+      </div>
+    </details>
+  </section>
+
   <footer>
-    这一页会随着生活和折腾持续更新；也可以去翻翻<a href="/media/">精神食粮（书 · 课 · 影 · 乐 · 人）</a>、<a href="/thoughts/">我的记录 · 个人思悟</a>，或回到<a href="/#timeline">首页前半生</a>。
+    这一页会随着生活和折腾持续更新；也可以去翻翻<a href="/tips/">我的小窍门</a>、<a href="/future/">慢时光 · 给未来</a>、<a href="/media/">精神食粮</a>、<a href="/thoughts/">我的记录 · 个人思悟</a>，或回到<a href="/#timeline">首页前半生</a>。
   </footer>
 </div>
 

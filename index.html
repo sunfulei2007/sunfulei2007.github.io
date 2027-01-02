@@ -144,6 +144,27 @@ a.who:hover{color:var(--lamp)}
 .card .go span{color:var(--ink3)}
 .card .ext{font-size:11px;color:var(--ink3);border:1px solid var(--line2);border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
 
+/* 客厅迎客 · 交个朋友 */
+.contact{margin:34px 0 0;padding:28px 28px 24px;border-radius:24px;background:var(--panel);border:1px solid var(--line2)}
+.contact-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.contact-head h2{font-family:var(--serif);font-size:24px;font-weight:900;letter-spacing:.1em;color:var(--lamp2)}
+.contact-head p{font-size:13.5px;color:var(--ink2)}
+.contact-grid{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.citem{display:flex;flex-direction:column;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.citem:hover{border-color:rgba(242,182,97,.42);transform:translateY(-2px)}
+.citem .ck{font-size:11.5px;color:var(--ember);font-weight:700;letter-spacing:.08em}
+.citem .cv{margin-top:4px;font-family:var(--serif);font-size:17px;font-weight:900;color:var(--ink)}
+.citem .cs{margin-top:2px;font-size:12.5px;color:var(--ink3)}
+.qr-box{margin-top:14px;border-radius:16px;background:rgba(242,182,97,.05);border:1px solid rgba(242,182,97,.22);overflow:hidden}
+.qr-box summary{cursor:pointer;list-style:none;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--lamp2);font-weight:600;user-select:none}
+.qr-box summary::-webkit-details-marker{display:none}
+.qr-box summary .qr-tip{font-size:12px;color:var(--ink3);font-weight:400}
+.qr-box[open] summary{border-bottom:1px dashed var(--line2)}
+.qr-body{padding:18px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}
+.qr-body img{width:200px;max-width:100%;height:auto;border-radius:14px;background:#fff;padding:6px;box-shadow:0 12px 28px -14px rgba(0,0,0,.85)}
+.qr-note{max-width:24em;font-size:13.5px;color:var(--ink2);line-height:1.75}
+.qr-note b{color:var(--lamp2)}
+
 /* 结语 */
 .closing{margin:90px 0 0;padding:64px 28px;text-align:center;border-radius:28px;position:relative;overflow:hidden;
   background:radial-gradient(600px 260px at 50% 0%,rgba(242,182,97,.22),transparent 70%),var(--panel);border:1px solid rgba(242,182,97,.25)}
@@ -158,6 +179,7 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
   .facts{grid-template-columns:repeat(2,1fr)}
   .quotes{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
   .stage{grid-template-columns:1fr;gap:12px}
   .stage-h{position:static;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
   .stage-h .no{font-size:30px}
@@ -165,8 +187,11 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
 }
 @media (max-width:560px){
   .wrap{padding:0 16px}
-  .nav{gap:12px;font-size:13px}
+  .brand{font-size:15.5px;letter-spacing:.1em;gap:8px;white-space:nowrap}
+  .seal{width:32px;height:32px;font-size:18px;border-radius:8px}
+  .nav{gap:9px;font-size:12.5px}
   .nav a.hide-m{display:none}
+  .contact{padding:20px 16px}
   h1{font-size:44px}
   h1 small{font-size:22px;display:block;margin-top:2px}
   .intro{font-size:15px}
@@ -196,7 +221,7 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="./"><span class="seal">磊</span>我的一生</a>
-    <nav class="nav"><a href="#timeline">前半生</a><a href="/memoir/#work">分卷</a><a href="/thoughts/">记录</a><a href="/media/">食粮</a><a href="/profile/">档案</a><a class="hide-m" href="#works">作品</a><a class="hide-m" href="#closing">结语</a></nav>
+    <nav class="nav"><a class="hide-m" href="#timeline">前半生</a><a href="/memoir/#work">分卷</a><a href="/thoughts/">记录</a><a href="/media/">食粮</a><a href="/profile/">档案</a><a href="/tips/">窍门</a><a href="/future/">慢时光</a><a class="hide-m" href="#contact">联系</a></nav>
   </div>
 
   <header class="hero">
@@ -337,7 +362,7 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
     </div>
   </section>
 
-  <p class="to-memoir"><a id="memoirLink" href="/memoir/#work">人生分卷</a><a id="eduLink" href="/memoir/#education">求学</a><a id="thoughtsLink" href="/thoughts/">我的记录</a><a id="mediaLink" href="/media/">精神食粮</a><a id="profileLink" href="/profile/">立体的我</a><span>上面的时间线仍只记里程碑。</span></p>
+  <p class="to-memoir"><a id="memoirLink" href="/memoir/#work">人生分卷</a><a id="eduLink" href="/memoir/#education">求学</a><a id="thoughtsLink" href="/thoughts/">我的记录</a><a id="mediaLink" href="/media/">精神食粮</a><a id="profileLink" href="/profile/">立体的我</a><a id="tipsLink" href="/tips/">我的小窍门</a><a id="futureLink" href="/future/">慢时光</a><span>上面的时间线仍只记里程碑。</span></p>
 
   <section id="thoughts">
     <div class="sh"><div class="kk">02 · 正在记</div><h2>我的记录</h2><p>个人思悟、实拍风景与抖音（Monkey2080）不同年份的风景视频。</p></div>
@@ -385,6 +410,12 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
       <a class="card" href="http://kanban.sunfulei.com/" target="_blank" rel="noopener" style="--glow:rgba(159,195,218,.25);--icbg:linear-gradient(145deg,#D8EBF5,#9FC3DA)">
         <div class="ic">S3</div><h3>S3 装修项目进度看板<span class="ext">外部</span></h3><p>装修项目的进度看板，在新窗口打开。</p>
         <div class="go">新窗口打开 ↗<span>kanban.sunfulei.com</span></div></a>
+      <a class="card" href="/tips/" style="--glow:rgba(242,182,97,.26);--icbg:linear-gradient(145deg,#FFE4B5,#E5894A)">
+        <div class="ic">窍</div><h3>我的小窍门</h3><p>防御性驾驶与三阳飞度 150 养护、冷水焖蛋与微波炉鸡蛋羹、十二年工程实操心法、AI 工具流，以及花钱三原则与避坑账（29 条）。</p>
+        <div class="go">翻翻锦囊 →<span>/tips/</span></div></a>
+      <a class="card" href="/future/" style="--glow:rgba(197,180,227,.24);--icbg:linear-gradient(145deg,#E7DEF9,#B59EE0)">
+        <div class="ic">慢</div><h3>慢时光 · 给未来</h3><p>人间小确幸清单、后半生愿望清单（想去美国看 Apple Park、接触大自然与不同的人），以及写给未来的年度家书封存位。</p>
+        <div class="go">坐会儿看看 →<span>/future/</span></div></a>
     </div>
   </section>
 
@@ -414,6 +445,40 @@ footer{padding:40px 0 50px;text-align:center;font-size:12.5px;color:var(--ink3)}
     <blockquote>好好活吧，<br>后半生继续好好活。</blockquote>
     <div class="sig">—— 孙福磊（猴哥）</div>
   </div>
+
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="contact-head">
+      <h2 id="contactTitle">客厅迎客 · 交个朋友</h2>
+      <p>看风景和接触不同的人本质相通——如果你也在用 AI、爱琢磨生活、或是老朋友路过，欢迎打个招呼。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="citem">
+        <span class="ck">微信公众号</span>
+        <span class="cv">《我留文字在人间》</span>
+        <span class="cs">微信搜一搜关注，看完整长文</span>
+      </div>
+      <a class="citem" href="https://www.xiaohongshu.com/user/profile/5830016a5e87e706c3a8e0e3" target="_blank" rel="noopener">
+        <span class="ck">小红书 · 227041854</span>
+        <span class="cv">活在这珍贵的人间 ↗</span>
+        <span class="cs">日常随记、实拍风景与生活切片</span>
+      </a>
+      <a class="citem" href="https://www.douyin.com/user/MS4wLjABAAAAD9mvWYfUcxbuLdu7h2WpPhI6JVgbIvJekEGovnQdGZywMZ-K2iLnpeBBa4FnKOdN" target="_blank" rel="noopener">
+        <span class="ck">抖音 · Monkey2080</span>
+        <span class="cv">活在这珍贵的人间 ↗</span>
+        <span class="cs">2022–2026 风景视频与骑行随拍</span>
+      </a>
+    </div>
+    <details class="qr-box" id="wechatQrDetails">
+      <summary><span>加我微信聊聊（点击展开二维码 ▾）</span><span class="qr-tip">防爬虫默认折叠 · 欢迎同频朋友</span></summary>
+      <div class="qr-body">
+        <img src="/assets/wechat-qr.webp" alt="孙福磊微信二维码" loading="lazy" width="200" height="255">
+        <div class="qr-note">
+          <b>加好友请备注来处</b>（例如：「sunfulei.com 读者」「AI 家长」「老朋友」），方便第一时间认出您。<br>
+          平时白天常在工地或忙项目，看到消息一定会回复；谢绝广告与推销。
+        </div>
+      </div>
+    </details>
+  </section>
 </div>
 <footer>© <span id="yr">2026</span> 孙福磊 · sunfulei.com<br>本页数字由浏览器按出生日期实时计算，不收集任何访问数据。</footer>
 <button type="button" class="to-top" id="toTop" hidden aria-label="返回顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
